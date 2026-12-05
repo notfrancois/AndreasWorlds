@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "WorldSave/CWorldSaveManager.h"
 
 #if defined(_WIN32)
 #pragma comment(lib, "ws2_32.lib")
@@ -60,6 +61,7 @@ int main(int argc, char* argv[])
 #endif
 
     CConfigManager::Init();
+    CWorldSaveManager::Init(exeDir);
     CServerTime::Init();
 
     CNetwork::Init(CConfigManager::GetConfigPort());

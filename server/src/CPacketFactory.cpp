@@ -5,6 +5,7 @@
 #include "serialize.h"
 #include "stdafx.h"
 #include "CPacketFactory.h"
+#include "WorldSave/CWorldSaveManager.h"
 
 static uint8_t packetBuffer[10 * 1024];
 
@@ -83,6 +84,16 @@ void CPacketFactory::ReceivePacketNoAuth_ENet(const uint8_t* data, int dataSize,
     }
 
     ePacketType packetType = static_cast<ePacketType>(tempPacketType);
+    if (packetType == ePacketType::WORLD_SAVE_REQUEST)
+    {
+        WorldSaveRequestPacket request{};
+        if (request.SerializeRead(readStream))
+        {
+            CWorldSaveManager::HandleDownloadRequest(pENetPeer, request);
+        }
+        return;
+    }
+
     if (packetType != ePacketType::PLAYER_CONNECTED)
     {
         logger::warn("An unauthorized player is trying to send a packet type #%d %i.%i.%i.%i:%u", tempPacketType,

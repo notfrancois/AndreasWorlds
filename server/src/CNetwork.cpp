@@ -9,6 +9,7 @@
 #include <network/packets/vehicles.h>
 #include <network/packets/peds.h>
 #include <network/packets/scripts.h>
+#include "WorldSave/CWorldSaveManager.h"
 
 bool CNetwork::Init(unsigned short port)
 {
@@ -24,8 +25,8 @@ bool CNetwork::Init(unsigned short port)
     address.port = port;           // bind server port
 
     // TODO: `ConfigManager::GetConfigMaxPlayers`
-    ENetHost* pENetHost =
-        enet_host_create(&address, Config::MAX_SERVER_PLAYERS, (int)ePacketChannel::COUNT, 0, 0);  // create enet host
+    const size_t peerCount = Config::MAX_SERVER_PLAYERS + WorldSave::FETCH_PEERS;
+    ENetHost* pENetHost = enet_host_create(&address, peerCount, (int)ePacketChannel::COUNT, 0, 0);
 
     if (pENetHost == nullptr)
     {
@@ -91,6 +92,7 @@ void CNetwork::HandlePeerConnected(ENetEvent& event)
         (event.peer->address.host >> 24) & 0xFF, event.peer->address.port);
 
     enet_peer_timeout(event.peer, 0, 30000, 60000);  // timeoutLimit, timeoutMinimum, timeoutMaximum
+    event.peer->data = nullptr;
 }
 
 void CNetwork::HandlePlayerDisconnected(ENetEvent& event)
@@ -118,6 +120,7 @@ void CNetwork::HandlePlayerDisconnected(ENetEvent& event)
     CNetworkVehicleManager::RemoveAllHostedAndNotify(pNetworkPlayer);
     CNetworkObjectManager::RemoveAllHostedAndNotify(pNetworkPlayer);
 
+    CWorldSaveManager::OnPlayerLeft(pNetworkPlayer);
     CNetworkPlayerManager::Remove(pNetworkPlayer);
 
     Packets::System::PlayerDisconnected playerDisconnected{};
@@ -132,6 +135,16 @@ void CNetwork::HandlePlayerDisconnected(ENetEvent& event)
 
 void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::PlayerConnected& playerConnected)
 {
+    if (CNetworkPlayerManager::m_pPlayers.size() >= Config::MAX_SERVER_PLAYERS)
+    {
+        Packets::System::PlayerDisconnected playerDisconnected{};
+        playerDisconnected.payload.playerid = -1;
+        playerDisconnected.payload.reason = Packets::System::PlayerDisconnected::DISCONNECTION_REASON_SERVER_FULL;
+        GetPacketFactory().SendPacketNoAuth_ENet(playerDisconnected, pENetPeer);
+        enet_peer_disconnect_later(pENetPeer, 0);
+        return;
+    }
+
 #ifndef _DEBUG
     for (auto* pNetworkPlayer : CNetworkPlayerManager::m_pPlayers)
     {
@@ -180,6 +193,7 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
     Packets::System::PlayerHandshake playerHandshake{};
     playerHandshake.yourid = newPlayerId;
     GetPacketFactory().Send(playerHandshake, pNewNetworkPlayer);
+    CWorldSaveManager::OnPlayerJoined(pNewNetworkPlayer);
 
     // Send OLD players TO the NEW one
     Packets::System::PlayerConnected oldPlayerConnected{};

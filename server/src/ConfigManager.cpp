@@ -30,6 +30,7 @@ void CConfigManager::CreateConfig()
 	{
 		file << key << " = " << value << "\n";
 	}
+	file << "world = " << ms_sDefaultWorldName << "\n";
 }
 
 uint16_t CConfigManager::GetConfigPort()
@@ -40,4 +41,20 @@ uint16_t CConfigManager::GetConfigPort()
 uint16_t CConfigManager::GetConfigMaxPlayers()
 {
 	return (uint16_t)ms_pReader->GetUnsigned("", "maxplayers", ms_umDefaultConfig.at("maxplayers"));
+}
+
+std::string CConfigManager::GetConfigWorldName()
+{
+	return ms_pReader->Get("", "world", ms_sDefaultWorldName);
+}
+
+uint32_t CConfigManager::GetConfigWorldBackups()
+{
+	const unsigned long fallback = ms_umDefaultConfig.at("world_backups");
+	return static_cast<uint32_t>(ms_pReader->GetUnsigned("", "world_backups", fallback));
+}
+
+bool CConfigManager::GetConfigWorldAutosave()
+{
+	return ms_pReader->GetBoolean("", "world_autosave", ms_umDefaultConfig.at("world_autosave") != 0);
 }

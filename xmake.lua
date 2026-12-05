@@ -270,3 +270,17 @@ target("launcher", function ()
         set_strip("all")
     end
 end)
+target("world_tests", function ()
+    set_kind("binary")
+    set_arch("x86")
+    set_languages("c++17")
+    set_default(false)
+
+    add_files("tests/world_tests.cpp")
+    add_files("server/src/WorldSave/CWorldSaveStore.cpp")
+    add_files("server/src/WorldSave/CWorldSaveUpload.cpp")
+
+    add_headerfiles("tests/*.h")
+    add_includedirs("tests", "server/src", "shared", "third_party")
+    add_defines("NOMINMAX", "_CRT_SECURE_NO_WARNINGS")
+end)
