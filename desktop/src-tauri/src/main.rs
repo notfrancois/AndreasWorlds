@@ -1,5 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
+mod art;
 mod beta;
 mod game;
 mod launch;
@@ -88,6 +89,23 @@ fn set_game_dir(state: State<'_, AppState>, dir: String) -> Result<game::GameSta
 }
 
 #[tauri::command]
+async fn game_art(state: State<'_, AppState>) -> Result<Vec<art::ArtEntry>, String> {
+    let dir = state.snapshot().game_dir;
+    tauri::async_runtime::spawn_blocking(move || art::list(Path::new(&dir)))
+        .await
+        .map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+async fn game_art_image(state: State<'_, AppState>, index: usize) -> Result<tauri::ipc::Response, String> {
+    let dir = state.snapshot().game_dir;
+    let bmp = tauri::async_runtime::spawn_blocking(move || art::image(Path::new(&dir), index))
+        .await
+        .map_err(|e| e.to_string())??;
+    Ok(tauri::ipc::Response::new(bmp))
+}
+
+#[tauri::command]
 fn beta_key() -> Result<beta::BetaKey, String> {
     beta::load()
 }
@@ -143,6 +161,8 @@ fn main() {
             query_server,
             detect_game,
             set_game_dir,
+            game_art,
+            game_art_image,
             beta_key,
             set_beta_key,
             launch,
