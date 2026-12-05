@@ -12,3 +12,4 @@ vsxmake2022/
 vsxmake2026/
 output/
 compile_commands.json
+tmp/
