@@ -2,6 +2,7 @@
 #include "CWorldSaveSync.h"
 #include "CWorldSaveSlots.h"
 #include "network/packets/worldsave.h"
+#include <CGangWars.h>
 #include <CTimer.h>
 
 static constexpr uint32_t kAutosaveDelayMs = 5000;
@@ -117,9 +118,17 @@ bool CWorldSaveSync::CanAutosaveNow()
     {
         return false;
     }
+    if (CGangWars::State != NOT_IN_WAR || CGangWars::State2 != NO_ATTACK)
+    {
+        return false;
+    }
 
     CPlayerPed* pPlayer = FindPlayerPed(0);
     if (pPlayer == nullptr || pPlayer->m_fHealth <= 0.0f || pPlayer->m_nPedFlags.bInVehicle)
+    {
+        return false;
+    }
+    if (pPlayer->GetWantedLevel() > 0)
     {
         return false;
     }

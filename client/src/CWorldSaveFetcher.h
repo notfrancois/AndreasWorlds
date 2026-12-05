@@ -40,6 +40,7 @@ private:
     static void HandleInfo(serialize::ReadStream& stream);
     static void HandleChunk(serialize::ReadStream& stream);
     static void Finish(eWorldFetchState state);
+    static eWorldFetchState GetFailureState();
 
     inline static CNetworkThread ms_thread;
     inline static std::string ms_sHost;
@@ -51,6 +52,7 @@ private:
     inline static std::atomic<bool> ms_bAutosave = false;
     inline static uint32_t ms_nExpectedCrc = 0;
     inline static bool ms_bInfoReceived = false;
+    inline static bool ms_bConnected = false;
     inline static std::mutex ms_dataMutex;
     inline static std::vector<uint8_t> ms_data;
 };

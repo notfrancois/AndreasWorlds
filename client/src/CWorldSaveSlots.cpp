@@ -15,6 +15,7 @@ static constexpr size_t kLoadFileNameCapacity = 104;
 static constexpr char kCoopFolder[] = "CoopAndreas";
 static constexpr char kSavePrefix[] = "GTASAsf";
 static constexpr char kScreenLoadFirstSave = 13;
+static bool s_bUsingCoopFolder = false;
 
 static_assert(offsetof(CMenuManager, m_bShutDownFrontEndRequested) == 0x32, "m_bDontDrawFrontEnd offset");
 static_assert(offsetof(CMenuManager, m_bGameNotLoaded) == 0xE9, "m_bMainMenuSwitch offset");
@@ -35,11 +36,13 @@ static void __cdecl C_PcSave__SetSaveDirectory_Hook(const char* path)
     if (coopPrefix.size() + sizeof("8.b") <= kLoadFileNameCapacity)
     {
         CreateDirectoryA(coopDirectory.c_str(), nullptr);
+        s_bUsingCoopFolder = true;
         snprintf(GetDefaultPcSaveFileName(), MAX_PATH, "%s", coopPrefix.c_str());
         return;
     }
 
     logger::warn("Save path too long for a separate coop folder, using %s", path);
+    s_bUsingCoopFolder = false;
     snprintf(GetDefaultPcSaveFileName(), MAX_PATH, "%s\\%s", path, kSavePrefix);
 }
 
@@ -100,8 +103,17 @@ bool CWorldSaveSlots::ReadSave(const char* path, std::vector<uint8_t>& out)
     return !file.bad() && WorldSave::IsGameSave(out.data(), out.size());
 }
 
+bool CWorldSaveSlots::IsUsingCoopFolder()
+{
+    return s_bUsingCoopFolder;
+}
+
 bool CWorldSaveSlots::WriteWorldSlot(const std::vector<uint8_t>& data)
 {
+    if (!s_bUsingCoopFolder)
+    {
+        return false;
+    }
     const std::string path = GetSlotPath(WorldSave::WORLD_SLOT);
     const std::string temp = path + ".tmp";
     {
@@ -129,6 +141,10 @@ void CWorldSaveSlots::LoadWorldSlot(CMenuManager* pMenu)
 
 bool CWorldSaveSlots::SaveWorldSlotNow()
 {
+    if (!s_bUsingCoopFolder)
+    {
+        return false;
+    }
     CGenericGameStorage::MakeValidSaveName(WorldSave::WORLD_SLOT);
     CFileMgr::SetDirMyDocuments();
     CPickups::RemovePickupObjects();

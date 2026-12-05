@@ -109,7 +109,9 @@ bool CWorldSaveMenu::Complete(CMenuManager* pMenu)
         {
             if (!CWorldSaveSlots::WriteWorldSlot(CWorldSaveFetcher::TakeData()))
             {
-                SetNotice("Could not write the world to your save folder.");
+                const bool coopFolder = CWorldSaveSlots::IsUsingCoopFolder();
+                SetNotice(coopFolder ? "Could not write the world to your save folder."
+                                     : "Your save folder path is too long for coop saves.");
                 return false;
             }
             CWorldSaveSync::OnWorldLoaded(revision, autosave, true);

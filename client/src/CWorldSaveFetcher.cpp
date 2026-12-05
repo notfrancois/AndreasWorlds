@@ -18,6 +18,7 @@ void CWorldSaveFetcher::Start(const char* host, uint16_t port)
     ms_bAutosave = false;
     ms_nExpectedCrc = 0;
     ms_bInfoReceived = false;
+    ms_bConnected = false;
     ms_state = eWorldFetchState::RUNNING;
     ms_thread.Start(Run);
 }
@@ -45,6 +46,15 @@ void CWorldSaveFetcher::Finish(eWorldFetchState state)
     {
         ms_state = state;
     }
+}
+
+eWorldFetchState CWorldSaveFetcher::GetFailureState()
+{
+    if (ms_bConnected && !ms_bInfoReceived)
+    {
+        return eWorldFetchState::UNSUPPORTED;
+    }
+    return eWorldFetchState::FAILED;
 }
 
 void CWorldSaveFetcher::SendRequest(ENetPeer* pPeer)
@@ -192,7 +202,7 @@ DWORD WINAPI CWorldSaveFetcher::Run(LPVOID)
     {
         if (GetTickCount() - lastActivity > WorldSave::FETCH_TIMEOUT_MS)
         {
-            Finish(ms_bInfoReceived ? eWorldFetchState::FAILED : eWorldFetchState::UNSUPPORTED);
+            Finish(GetFailureState());
             break;
         }
 
@@ -201,6 +211,7 @@ DWORD WINAPI CWorldSaveFetcher::Run(LPVOID)
             lastActivity = GetTickCount();
             if (event.type == ENET_EVENT_TYPE_CONNECT)
             {
+                ms_bConnected = true;
                 SendRequest(pPeer);
             }
             else if (event.type == ENET_EVENT_TYPE_RECEIVE)
@@ -211,7 +222,7 @@ DWORD WINAPI CWorldSaveFetcher::Run(LPVOID)
             else if (event.type == ENET_EVENT_TYPE_DISCONNECT)
             {
                 pPeer = nullptr;
-                Finish(ms_bInfoReceived ? eWorldFetchState::FAILED : eWorldFetchState::UNSUPPORTED);
+                Finish(GetFailureState());
             }
         }
     }
