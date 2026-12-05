@@ -80,6 +80,11 @@ xmake --build launcher
    - Default port: `6767`
 
 
+### Persistent worlds (notfrancois fork)
+
+The server keeps the story world on disk and every player loads it on connect.
+Setup, backups and restore: [docs/worlds.md](docs/worlds.md).
+
 ## Building Server on GNU/Linux
 
 TODO

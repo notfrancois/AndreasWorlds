@@ -1,0 +1,57 @@
+# Persistent worlds
+
+The server keeps one story-mode world on disk. Every player loads that world
+when connecting, and the host's saves become the world's next revision. It
+works like a Minecraft server: whoever starts the server holds the world, and
+anyone can be the host.
+
+## Server
+
+`server-config.ini` (missing keys fall back to these defaults):
+
+```ini
+world = default
+world_backups = 10
+world_autosave = 1
+```
+
+Files, next to `server.exe`:
+
+```
+worlds/
+  default/
+    world.b          current save (a regular GTA SA save file)
+    world.ini        revision, size, crc, saved_by, saved_at
+    backups/
+      world-41.b     the previous revisions, newest kept
+```
+
+- **New world**: point `world` at a new name, or delete the folder.
+- **Restore**: stop the server and copy a `backups/world-<rev>.b` over
+  `world.b`. Then delete the `crc` line from `world.ini`, or set it to the
+  file's CRC32.
+- **Seed from an existing save**: start the server with an empty world.
+  The first player to connect gets the Start Game menu and picks Load Game.
+  Their first save as host becomes revision 1.
+- If `world.b` is corrupt on start, the newest valid backup is used.
+
+## Client
+
+1. Start Game, fill in nickname, IP and port, then Connect.
+2. The world downloads before the game starts and loads by itself.
+3. Coop saves live in `Documents\GTA San Andreas User Files\CoopAndreas\`,
+   so single-player saves are never touched. Slot 8 there holds the last
+   downloaded world.
+4. When the host saves at a save point, the save goes to the server. The
+   host also autosaves about five seconds after a mission is passed,
+   once they are on foot and outside interiors.
+5. Saves from other players stay local.
+
+## Rules that protect progress
+
+- Only the current host can upload, and only on top of the revision they
+  loaded. If someone else saved in between, the upload is refused and the
+  chat says to reconnect (Start Game, then Connect) to load the latest world.
+- Every upload is checked: size, CRC32 and the game's own checksum.
+- A server without world support still works. The client falls back to the
+  regular New Game / Load Game menu.
