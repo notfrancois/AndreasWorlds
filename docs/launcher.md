@@ -4,6 +4,8 @@
 lists their servers with live status, checks the game install and the beta
 key, then starts San Andreas already pointed at the chosen world.
 
+![Launcher with a server selected](images/launcher-home.png)
+
 ## For players
 
 1. Copy CoopAndreas into your GTA San Andreas 1.0 US folder as before
@@ -25,6 +27,10 @@ motion for integrated graphics.
 Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`. The
 PC id and the beta key stay where the old launcher kept them
 (`HKCU\Software\CoopAndreas`), so the two launchers share them.
+
+![First run](images/launcher-welcome.png)
+
+![Settings](images/launcher-settings.png)
 
 ## What it checks before Play
 
