@@ -7,7 +7,7 @@ const MAX_NAME: usize = 40;
 const MAX_ADDRESS: usize = 80;
 const MAX_NICKNAME: usize = 24;
 
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ServerEntry {
     pub id: String,
@@ -15,18 +15,6 @@ pub struct ServerEntry {
     pub address: String,
     pub favorite: bool,
     pub last_played: Option<i64>,
-}
-
-impl Default for ServerEntry {
-    fn default() -> Self {
-        ServerEntry {
-            id: String::new(),
-            name: String::new(),
-            address: String::new(),
-            favorite: false,
-            last_played: None,
-        }
-    }
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
