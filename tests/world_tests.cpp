@@ -201,8 +201,7 @@ static void TestStoreLifecycle()
         std::ofstream manual(root / "w" / "world.b", std::ios::binary | std::ios::trunc);
         manual.write(reinterpret_cast<const char*>(third.data()), static_cast<std::streamsize>(third.size()));
         std::ofstream meta(root / "w" / "world.ini", std::ios::trunc);
-        meta << "revision = 4
-";
+        meta << "revision = 4\n";
     }
     CWorldSaveStore restored;
     CHECK(restored.Open(root, "w", 1));
