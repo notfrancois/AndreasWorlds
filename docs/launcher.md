@@ -40,7 +40,7 @@ PC id and the beta key stay where the old launcher kept them
 | `CoopAndreasSA.dll`, `eax.dll` and `eax_orig.dll` are present | same |
 | Beta key matches this PC (same rule as `client/src/CLaunchManager.cpp`) | `beta.rs` |
 | Nickname uses letters, digits, `_`, `[`, `]` (up to 24) | `settings.rs` |
-| Server answers the status query and runs the same version | `query.rs`, `docs/server-query.md` |
+| Server runs the same version. A server that does not answer the query only warns, since the game can still join it | `query.rs`, `docs/server-query.md` |
 
 ## For developers
 

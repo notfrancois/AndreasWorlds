@@ -38,8 +38,13 @@
       {/if}
       <span class="text">{label}</span>
     </button>
-    <p class="why" class:bad={launcher.notice?.tone === "bad"} class:good={launcher.notice?.tone === "good"}>
-      {launcher.notice?.text ?? launcher.blocker ?? "Downloads the world, then drops you in."}
+    <p
+      class="why"
+      class:bad={launcher.notice?.tone === "bad"}
+      class:good={launcher.notice?.tone === "good"}
+      class:warn={!launcher.notice && !launcher.blocker && launcher.caution !== null}
+    >
+      {launcher.notice?.text ?? launcher.blocker ?? launcher.caution ?? "Downloads the world, then drops you in."}
     </p>
   </div>
 </div>
@@ -216,5 +221,9 @@
 
   .why.good {
     color: var(--good);
+  }
+
+  .why.warn {
+    color: var(--warn);
   }
 </style>

@@ -82,12 +82,20 @@ class Launcher {
       return "Checking the server";
     }
     if (!status.online) {
-      return this.probing[this.selected.id] ? "Checking the server" : "The server is not answering";
+      return this.probing[this.selected.id] ? "Checking the server" : null;
     }
     if (!status.compatible) {
       return `The server runs ${status.version}; you have ${this.info.version}`;
     }
     return null;
+  });
+
+  caution = $derived.by((): string | null => {
+    const status = this.selectedStatus;
+    if (this.blocker || !status || status.online) {
+      return null;
+    }
+    return "No answer yet. The game will still try to join.";
   });
 
   async init(): Promise<void> {
