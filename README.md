@@ -89,7 +89,7 @@ The launcher in `desktop/` shows each server and its world before you join:
 
 ## Building Server on GNU/Linux
 
-TODO
+Build and run it with Docker: [docs/docker.md](docs/docker.md).
 
 ## Donate
 
