@@ -48,64 +48,72 @@
 <svelte:window onkeydown={(event) => event.key === "Escape" && (launcher.settingsOpen = false)} />
 
 <div class="scrim" role="presentation" onclick={() => (launcher.settingsOpen = false)}></div>
-<aside class="panel" aria-label="Settings">
+<aside class="sheet panel paper" aria-label="Settings">
   <header>
-    <h2>Settings</h2>
-    <button class="btn ghost icon" aria-label="Close settings" onclick={() => (launcher.settingsOpen = false)}>
-      <Icon name="close" />
+    <h2 class="gothic">Settings</h2>
+    <button class="btn bare icon" aria-label="Close settings" onclick={() => (launcher.settingsOpen = false)}>
+      <Icon name="close" size={18} />
     </button>
   </header>
 
   <div class="scroll">
     <section>
       <div class="section-head">
-        <span class="num mono">01</span>
+        <span class="num gothic">1</span>
         <div>
           <h3>Game folder</h3>
           <p>Your GTA San Andreas 1.0 US install with CoopAndreas copied into it.</p>
         </div>
       </div>
-      <div class="path mono" title={launcher.game?.dir}>{launcher.game?.dir ? shortPath(launcher.game.dir) : "No folder selected"}</div>
+      <div class="path cond" title={launcher.game?.dir}>
+        {launcher.game?.dir ? shortPath(launcher.game.dir) : "No folder selected"}
+      </div>
       <ul class="checks">
         <li class:ok={launcher.game?.exe === "ok"}>
-          <Icon name={launcher.game?.exe === "ok" ? "check" : "alert"} size={14} />
+          <span class="dot" class:good={launcher.game?.exe === "ok"} class:bad={launcher.game?.exe !== "ok"}></span>
           {exeText}
         </li>
         <li class:ok={launcher.game?.modInstalled}>
-          <Icon name={launcher.game?.modInstalled ? "check" : "alert"} size={14} />
+          <span class="dot" class:good={launcher.game?.modInstalled} class:bad={!launcher.game?.modInstalled}></span>
           {launcher.game?.modInstalled
             ? "CoopAndreas files installed"
             : `Missing: ${launcher.game?.missingFiles.join(", ") || "CoopAndreas files"}`}
         </li>
+        <li class:ok={launcher.art.length > 0}>
+          <span class="dot" class:good={launcher.art.length > 0}></span>
+          {launcher.art.length > 0
+            ? `${launcher.art.length} loading screens found for the artwork`
+            : "No loading screens found in models\\txd\\loadscs.txd"}
+        </li>
       </ul>
       <div class="row">
-        <button class="btn" onclick={() => launcher.pickGameDir()}><Icon name="folder" size={15} />Browse</button>
-        <button class="btn ghost" disabled={checking} onclick={redetect}><Icon name="refresh" size={15} />Check again</button>
+        <button class="btn solid" onclick={() => launcher.pickGameDir()}><Icon name="folder" size={15} />Browse</button>
+        <button class="btn" disabled={checking} onclick={redetect}><Icon name="refresh" size={15} />Check again</button>
       </div>
     </section>
 
     <section>
       <div class="section-head">
-        <span class="num mono">02</span>
+        <span class="num gothic">2</span>
         <div>
           <h3>Beta key</h3>
           <p>Alpha builds need a free key. Send this command to the bot in the CoopAndreas Discord.</p>
         </div>
       </div>
       <div class="command">
-        <span class="mono">{launcher.key?.command ?? "/gen"}</span>
-        <button class="btn ghost small" onclick={copyCommand}>
+        <span class="cond">{launcher.key?.command ?? "/gen"}</span>
+        <button class="btn bare" onclick={copyCommand}>
           <Icon name={copied ? "check" : "copy"} size={14} />{copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <button class="btn ghost link" onclick={() => launcher.open(DISCORD_URL)}>
-        Open Discord <Icon name="external" size={13} />
+      <button class="link" onclick={() => launcher.open(DISCORD_URL)}>
+        Open the CoopAndreas Discord <Icon name="external" size={13} />
       </button>
       <label class="field">
-        <span>Key from the bot</span>
+        <span class="label">Key from the bot</span>
         <span class="key-row">
           <input
-            class="input mono"
+            class="input cond"
             class:invalid={!!keyDraft && launcher.key?.key === keyDraft.trim() && !launcher.keyReady}
             bind:value={keyDraft}
             maxlength="10"
@@ -113,10 +121,12 @@
             placeholder="10 characters"
             onkeydown={(event) => event.key === "Enter" && saveKey()}
           />
-          <button class="btn" disabled={checking || keyDraft.trim() === launcher.key?.key} onclick={saveKey}>Verify</button>
+          <button class="btn solid" disabled={checking || keyDraft.trim() === launcher.key?.key} onclick={saveKey}>
+            Verify
+          </button>
         </span>
         {#if launcher.keyReady}
-          <span class="hint ok"><Icon name="check" size={13} /> Key matches this PC</span>
+          <span class="hint ok"><span class="dot good"></span>Key matches this PC</span>
         {:else if launcher.key?.key}
           <span class="hint bad">This key belongs to another PC or has a typo.</span>
         {/if}
@@ -125,7 +135,7 @@
 
     <section>
       <div class="section-head">
-        <span class="num mono">03</span>
+        <span class="num gothic">3</span>
         <div>
           <h3>Launcher</h3>
           <p>Keep the game as light as possible on older PCs.</p>
@@ -146,7 +156,7 @@
       <label class="toggle">
         <span>
           <strong>Reduce effects</strong>
-          <small>No blur or motion. Best for integrated graphics.</small>
+          <small>No fades, no slideshow. Best for integrated graphics.</small>
         </span>
         <input
           type="checkbox"
@@ -159,8 +169,8 @@
   </div>
 
   <footer>
-    <span class="mono">CoopAndreas {launcher.info.version}</span>
-    <button class="btn ghost small" onclick={() => launcher.open(REPO_URL)}>
+    <span class="cond">CoopAndreas {launcher.info.version}</span>
+    <button class="link" onclick={() => launcher.open(REPO_URL)}>
       Source <Icon name="external" size={13} />
     </button>
   </footer>
@@ -169,126 +179,119 @@
 <style>
   .scrim {
     position: fixed;
-    inset: 44px 0 0;
-    z-index: 30;
-    background: rgba(5, 4, 8, 0.45);
-    animation: fade 200ms var(--ease) both;
+    inset: 40px 0 0;
+    z-index: 20;
+    background: rgba(22, 19, 16, 0.55);
+    animation: show 180ms var(--ease) both;
   }
 
-  .panel {
+  .sheet {
     position: fixed;
-    top: 44px;
+    top: 40px;
     right: 0;
     bottom: 0;
-    z-index: 31;
+    z-index: 21;
     display: flex;
     flex-direction: column;
-    width: 440px;
-    background: linear-gradient(180deg, #15111d, #0f0c15);
-    border-left: 1px solid var(--line-strong);
-    box-shadow: -30px 0 80px -30px rgba(0, 0, 0, 0.9);
-    animation: slide 280ms var(--ease) both;
+    width: 430px;
+    border-left: 2px solid var(--ink);
+    animation: slide 220ms var(--ease) both;
   }
 
-  header,
-  footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 16px 16px 24px;
+  @keyframes show {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes slide {
+    from {
+      transform: translateX(40px);
+      opacity: 0;
+    }
   }
 
   header {
-    border-bottom: 1px solid var(--line);
-  }
-
-  footer {
-    border-top: 1px solid var(--line);
-    font-size: 12px;
-    color: var(--faint);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 16px 10px 24px;
   }
 
   h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 680;
+    font-size: 40px;
   }
 
   .scroll {
     flex: 1;
     overflow-y: auto;
-    padding: 8px 24px 24px;
+    padding: 4px 24px 20px;
     scrollbar-width: thin;
-    scrollbar-color: var(--line-strong) transparent;
   }
 
   section {
     display: grid;
     gap: 12px;
-    padding: 20px 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  section:last-child {
-    border-bottom: 0;
+    padding: 18px 0;
+    border-top: 2px solid var(--ink);
   }
 
   .section-head {
-    display: flex;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    gap: 12px;
   }
 
   .num {
-    font-size: 12px;
-    color: var(--orange);
-    padding-top: 2px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 24px;
   }
 
   h3 {
-    margin: 0;
-    font-size: 14.5px;
-    font-weight: 650;
+    font-size: 16px;
+    font-weight: 600;
   }
 
   .section-head p {
-    margin: 3px 0 0;
-    font-size: 12.5px;
-    color: var(--muted);
+    font-size: 13px;
+    opacity: 0.75;
   }
 
   .path {
-    padding: 10px 12px;
-    border-radius: var(--radius-s);
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--line);
-    font-size: 12px;
-    color: var(--muted);
-    white-space: nowrap;
+    padding: 9px 12px;
+    background: var(--paper-dim);
+    font-size: 14px;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .checks {
-    list-style: none;
-    margin: 0;
-    padding: 0;
     display: grid;
     gap: 6px;
-    font-size: 12.5px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13.5px;
   }
 
   .checks li {
     display: flex;
     align-items: center;
-    gap: 8px;
-    color: var(--warn);
+    gap: 9px;
   }
 
-  .checks li.ok {
-    color: var(--good);
+  .checks .dot:not(.good):not(.bad) {
+    opacity: 0.35;
   }
 
-  .row {
+  .row,
+  .key-row {
     display: flex;
     gap: 8px;
   }
@@ -297,37 +300,34 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 6px 6px 6px 14px;
-    border-radius: var(--radius-s);
-    background: var(--sunset-soft);
-    border: 1px solid rgba(255, 138, 61, 0.22);
-    font-size: 15px;
-    user-select: text;
-  }
-
-  .small {
-    height: 30px;
-    font-size: 12.5px;
+    padding: 6px 6px 6px 12px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 17px;
+    --fg: var(--paper);
+    --bg: var(--ink);
   }
 
   .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     justify-self: start;
-    height: 28px;
-    padding: 0 8px;
-    color: var(--orange);
-    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
   }
 
-  .key-row {
-    display: flex;
-    gap: 8px;
+  .link:hover {
+    color: var(--accent);
   }
 
   .hint.ok {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    color: var(--good);
+    gap: 8px;
+    opacity: 1;
   }
 
   .toggle {
@@ -336,26 +336,21 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 14px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border: 1px solid var(--line);
     cursor: pointer;
   }
 
   .toggle span {
     display: grid;
-    gap: 2px;
   }
 
   .toggle strong {
+    font-size: 14.5px;
     font-weight: 600;
-    font-size: 13.5px;
   }
 
   .toggle small {
-    color: var(--muted);
-    font-size: 12px;
+    font-size: 12.5px;
+    opacity: 0.75;
   }
 
   .toggle input {
@@ -367,12 +362,10 @@
   .toggle i {
     position: relative;
     flex: none;
-    width: 40px;
+    width: 44px;
     height: 24px;
-    border-radius: 999px;
-    background: var(--surface-strong);
-    border: 1px solid var(--line-strong);
-    transition: background 180ms var(--ease);
+    border: 2px solid var(--ink);
+    transition: background 140ms var(--ease);
   }
 
   .toggle i::after {
@@ -380,38 +373,31 @@
     position: absolute;
     top: 3px;
     left: 3px;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background: var(--text);
-    transition: transform 180ms var(--ease);
+    width: 14px;
+    height: 14px;
+    background: var(--ink);
+    transition: transform 160ms var(--ease);
   }
 
   .toggle input:checked + i {
-    background: var(--sunset);
-    border-color: transparent;
+    background: var(--accent);
   }
 
   .toggle input:checked + i::after {
-    transform: translateX(16px);
-    background: #1d0a10;
+    transform: translateX(20px);
   }
 
   .toggle input:focus-visible + i {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
 
-  @keyframes fade {
-    from {
-      opacity: 0;
-    }
-  }
-
-  @keyframes slide {
-    from {
-      transform: translateX(40px);
-      opacity: 0;
-    }
+  footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    border-top: 2px solid var(--ink);
+    font-size: 13px;
   }
 </style>

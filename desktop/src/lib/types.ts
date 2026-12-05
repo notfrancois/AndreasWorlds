@@ -56,6 +56,11 @@ export interface BetaKey {
   valid: boolean;
 }
 
+export interface ArtImage {
+  name: string;
+  url: string;
+}
+
 export interface AppInfo {
   version: string;
 }
@@ -67,6 +72,7 @@ export interface Backend {
   queryServer(address: string): Promise<ServerStatus>;
   detectGame(): Promise<GameStatus>;
   setGameDir(dir: string): Promise<GameStatus>;
+  gameArt(): Promise<ArtImage[]>;
   pickGameDir(): Promise<string | null>;
   betaKey(): Promise<BetaKey>;
   setBetaKey(key: string): Promise<BetaKey>;

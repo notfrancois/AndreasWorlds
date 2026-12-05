@@ -20,13 +20,17 @@
     | "trash"
     | "pencil"
     | "user"
-    | "globe";
+    | "globe"
+    | "left"
+    | "right";
 
   let { name, size = 16, filled = false }: { name: Name; size?: number; filled?: boolean } = $props();
 
   const paths: Record<Name, string> = {
     gear: "M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z M19.4 13.5l1.6 1.2-2 3.4-1.9-.7a7.6 7.6 0 0 1-1.8 1l-.3 2h-4l-.3-2a7.6 7.6 0 0 1-1.8-1l-1.9.7-2-3.4 1.6-1.2a7.4 7.4 0 0 1 0-3L3 9.3l2-3.4 1.9.7a7.6 7.6 0 0 1 1.8-1l.3-2h4l.3 2a7.6 7.6 0 0 1 1.8 1l1.9-.7 2 3.4-1.6 1.2a7.4 7.4 0 0 1 0 3Z",
     minus: "M5 12h14",
+    left: "M15 5l-7 7 7 7",
+    right: "M9 5l7 7-7 7",
     close: "M6 6l12 12M18 6L6 18",
     plus: "M12 5v14M5 12h14",
     refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6",

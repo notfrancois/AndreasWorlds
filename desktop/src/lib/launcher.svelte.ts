@@ -1,6 +1,7 @@
 import { createBackend } from "./backend";
 import { isValidNickname } from "./format";
-import type { AppInfo, Backend, BetaKey, GameStatus, ServerEntry, ServerStatus, Settings } from "./types";
+import { DEFAULT_PALETTE, extractPalette, type Palette } from "./palette";
+import type { AppInfo, ArtImage, Backend, BetaKey, GameStatus, ServerEntry, ServerStatus, Settings } from "./types";
 
 export type DialogState = { mode: "add" } | { mode: "edit"; id: string } | null;
 
@@ -31,6 +32,7 @@ class Launcher {
   private backend: Backend | null = null;
   private saveTimer: ReturnType<typeof setTimeout> | null = null;
   private refreshTimer: ReturnType<typeof setInterval> | null = null;
+  private palettes = new Map<string, Palette>();
 
   booted = $state(false);
   fatal = $state<string | null>(null);
@@ -52,6 +54,9 @@ class Launcher {
   notice = $state<{ tone: "bad" | "good"; text: string } | null>(null);
   settingsOpen = $state(false);
   dialog = $state<DialogState>(null);
+  art = $state<ArtImage[]>([]);
+  artIndex = $state(0);
+  palette = $state<Palette>(DEFAULT_PALETTE);
 
   servers = $derived(sortServers(this.settings.servers));
   selected = $derived(this.settings.servers.find((s) => s.id === this.settings.selectedServer) ?? null);
@@ -116,6 +121,7 @@ class Launcher {
       }
       this.booted = true;
       void this.refreshAll();
+      void this.loadArt();
       this.refreshTimer = setInterval(() => {
         if (!document.hidden && !this.launching) {
           void this.refreshAll();
@@ -129,6 +135,46 @@ class Launcher {
   dispose(): void {
     if (this.refreshTimer) {
       clearInterval(this.refreshTimer);
+    }
+  }
+
+  async loadArt(): Promise<void> {
+    if (!this.backend) {
+      return;
+    }
+    let images: ArtImage[] = [];
+    try {
+      images = await this.backend.gameArt();
+    } catch {
+      images = [];
+    }
+    for (const image of this.art) {
+      if (image.url.startsWith("blob:")) {
+        URL.revokeObjectURL(image.url);
+      }
+    }
+    this.palettes.clear();
+    this.art = images;
+    this.artIndex = 0;
+    await this.showArt(0);
+  }
+
+  async showArt(index: number): Promise<void> {
+    const count = this.art.length;
+    if (count === 0) {
+      this.palette = DEFAULT_PALETTE;
+      return;
+    }
+    const next = ((index % count) + count) % count;
+    const image = this.art[next];
+    let palette = this.palettes.get(image.url);
+    if (!palette) {
+      palette = await extractPalette(image.url).catch(() => DEFAULT_PALETTE);
+      this.palettes.set(image.url, palette);
+    }
+    if (this.art[next] === image) {
+      this.artIndex = next;
+      this.palette = palette;
     }
   }
 
@@ -218,12 +264,14 @@ class Launcher {
     if (dir) {
       this.game = await this.backend.setGameDir(dir);
       this.settings.gameDir = this.game.dir;
+      void this.loadArt();
     }
   }
 
   async redetectGame(): Promise<void> {
     if (this.backend) {
       this.game = await this.backend.detectGame();
+      void this.loadArt();
     }
   }
 

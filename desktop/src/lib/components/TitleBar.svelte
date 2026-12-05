@@ -5,10 +5,9 @@
 
 <header class="titlebar" data-tauri-drag-region>
   <div class="brand" data-tauri-drag-region>
-    <span class="mark" aria-hidden="true"></span>
-    <span class="word" data-tauri-drag-region>COOP<span class="slash">/</span>ANDREAS</span>
+    <span class="word gothic" data-tauri-drag-region>CoopAndreas</span>
     {#if launcher.info.version}
-      <span class="version mono" data-tauri-drag-region>{launcher.info.version}</span>
+      <span class="version cond" data-tauri-drag-region>v{launcher.info.version}</span>
     {/if}
   </div>
   <div class="actions">
@@ -19,112 +18,78 @@
       aria-label="Settings"
       onclick={() => (launcher.settingsOpen = !launcher.settingsOpen)}
     >
-      <Icon name="gear" />
+      <Icon name="gear" size={17} />
       {#if launcher.booted && !launcher.setupDone}
         <span class="badge" aria-hidden="true"></span>
       {/if}
     </button>
-    <span class="sep" aria-hidden="true"></span>
     <button class="ctl" title="Minimize" aria-label="Minimize" onclick={() => launcher.minimize()}>
-      <Icon name="minus" />
+      <Icon name="minus" size={17} />
     </button>
     <button class="ctl close" title="Close" aria-label="Close" onclick={() => launcher.quit()}>
-      <Icon name="close" />
+      <Icon name="close" size={17} />
     </button>
   </div>
 </header>
 
 <style>
   .titlebar {
-    position: relative;
-    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 44px;
-    padding: 0 6px 0 16px;
-    border-bottom: 1px solid var(--line);
-    background: rgba(9, 8, 13, 0.6);
+    height: 40px;
+    flex: none;
+    padding-left: 12px;
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .brand {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 10px;
   }
 
-  .mark {
-    width: 18px;
-    height: 18px;
-    border-radius: 5px;
-    background: var(--sunset);
-    mask-image: linear-gradient(180deg, #000 0 48%, transparent 48% 58%, #000 58% 72%, transparent 72% 80%, #000 80%);
-  }
-
   .word {
-    font-family: var(--font-display);
-    font-size: 17px;
-    letter-spacing: 0.06em;
-  }
-
-  .slash {
-    color: var(--orange);
-    margin: 0 1px;
+    font-size: 27px;
+    line-height: 1;
   }
 
   .version {
-    font-size: 11px;
-    color: var(--faint);
-    padding: 2px 6px;
-    border: 1px solid var(--line);
-    border-radius: 6px;
+    font-size: 12.5px;
+    opacity: 0.55;
   }
 
   .actions {
     display: flex;
-    align-items: center;
-    gap: 2px;
+    height: 100%;
   }
 
   .ctl {
     position: relative;
     display: grid;
     place-items: center;
-    width: 38px;
-    height: 32px;
-    border-radius: 8px;
-    color: var(--muted);
-    transition:
-      background 140ms var(--ease),
-      color 140ms var(--ease);
+    width: 46px;
+    height: 100%;
+    transition: background 120ms var(--ease);
   }
 
   .ctl:hover,
   .ctl.active {
-    background: var(--surface-strong);
-    color: var(--text);
+    background: var(--paper-dim);
   }
 
   .ctl.close:hover {
-    background: #e5484d;
-    color: #fff;
+    background: var(--bad);
+    color: var(--paper);
   }
 
   .badge {
     position: absolute;
-    top: 6px;
-    right: 8px;
+    top: 9px;
+    right: 11px;
     width: 7px;
     height: 7px;
-    border-radius: 50%;
-    background: var(--orange);
-    box-shadow: 0 0 0 2px var(--bg);
-  }
-
-  .sep {
-    width: 1px;
-    height: 18px;
-    margin: 0 6px;
-    background: var(--line-strong);
+    background: var(--bad);
   }
 </style>

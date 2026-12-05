@@ -1,14 +1,16 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { launcher } from "./lib/launcher.svelte";
-  import Backdrop from "./lib/components/Backdrop.svelte";
-  import PlayBar from "./lib/components/PlayBar.svelte";
+  import ArtPanel from "./lib/components/ArtPanel.svelte";
+  import PlayPanel from "./lib/components/PlayPanel.svelte";
   import ServerDialog from "./lib/components/ServerDialog.svelte";
-  import ServerHero from "./lib/components/ServerHero.svelte";
   import ServerList from "./lib/components/ServerList.svelte";
   import SettingsPanel from "./lib/components/SettingsPanel.svelte";
+  import StatsColumn from "./lib/components/StatsColumn.svelte";
   import TitleBar from "./lib/components/TitleBar.svelte";
-  import Welcome from "./lib/components/Welcome.svelte";
+  import WorldPanel from "./lib/components/WorldPanel.svelte";
+
+  const palette = $derived(launcher.palette);
 
   onMount(() => {
     void launcher.init();
@@ -16,27 +18,33 @@
   });
 </script>
 
-<div class="shell" class:calm={launcher.settings.reducedEffects}>
+<div
+  class="shell"
+  class:calm={launcher.settings.reducedEffects}
+  style:--tone={palette.tone}
+  style:--tone-ink={palette.toneInk}
+  style:--mid={palette.mid}
+  style:--mid-ink={palette.midInk}
+  style:--deep={palette.deep}
+  style:--deep-ink={palette.deepInk}
+  style:--accent={palette.accent}
+  style:--accent-ink={palette.accentInk}
+>
   <TitleBar />
   {#if launcher.fatal}
-    <div class="fatal">
-      <strong>The launcher could not start</strong>
-      <p class="mono">{launcher.fatal}</p>
+    <div class="state">
+      <strong class="gothic">The launcher could not start</strong>
+      <p class="cond">{launcher.fatal}</p>
     </div>
   {:else if launcher.booted}
-    <main class="body">
+    <main class="grid">
       <ServerList />
-      <section class="stage">
-        <Backdrop still={launcher.launching || launcher.settingsOpen || launcher.dialog !== null} />
-        <div class="content">
-          {#if launcher.selected}
-            <ServerHero server={launcher.selected} status={launcher.selectedStatus} />
-          {:else}
-            <Welcome />
-          {/if}
-          <PlayBar />
-        </div>
-      </section>
+      <ArtPanel />
+      <StatsColumn />
+      <div class="deck">
+        <WorldPanel />
+        <PlayPanel />
+      </div>
     </main>
     {#if launcher.settingsOpen}
       <SettingsPanel />
@@ -45,8 +53,8 @@
       <ServerDialog />
     {/if}
   {:else}
-    <div class="boot" aria-label="Loading">
-      <span class="sun"></span>
+    <div class="state" aria-label="Loading">
+      <span class="gothic boot">CoopAndreas</span>
     </div>
   {/if}
 </div>
@@ -56,62 +64,63 @@
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--bg);
+    background: var(--paper);
+    transition:
+      --tone 900ms var(--ease),
+      --tone-ink 900ms var(--ease),
+      --mid 900ms var(--ease),
+      --mid-ink 900ms var(--ease),
+      --deep 900ms var(--ease),
+      --deep-ink 900ms var(--ease),
+      --accent 900ms var(--ease),
+      --accent-ink 900ms var(--ease);
   }
 
-  .body {
-    display: flex;
+  .shell.calm {
+    transition: none;
+  }
+
+  .grid {
     flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 300px 608px 160px;
+    grid-template-rows: 456px minmax(0, 1fr);
+    grid-template-areas:
+      "rail art stats"
+      "rail deck deck";
+    gap: var(--gutter);
+    padding: 0 var(--gutter) var(--gutter);
+  }
+
+  .deck {
+    grid-area: deck;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: var(--gutter);
     min-height: 0;
   }
 
-  .stage {
-    position: relative;
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-  }
-
-  .content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 24px;
-    height: 100%;
-    padding: 28px 36px 32px;
-  }
-
-  .boot,
-  .fatal {
+  .state {
     flex: 1;
     display: grid;
     place-content: center;
     justify-items: center;
-    gap: 8px;
+    gap: 10px;
     text-align: center;
   }
 
-  .fatal p {
+  .state strong {
+    font-size: 34px;
+  }
+
+  .state p {
     max-width: 520px;
     color: var(--bad);
-    font-size: 12.5px;
   }
 
-  .sun {
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: var(--sunset);
-    mask-image: linear-gradient(180deg, #000 0 50%, transparent 50% 58%, #000 58% 70%, transparent 70% 79%, #000 79%);
-    animation: breathe 1.6s ease-in-out infinite;
-  }
-
-  @keyframes breathe {
-    50% {
-      transform: scale(0.9);
-      opacity: 0.6;
-    }
+  .boot {
+    font-size: 54px;
+    animation: fade 1.4s ease-in-out infinite;
   }
 </style>
