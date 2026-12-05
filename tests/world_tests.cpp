@@ -196,6 +196,18 @@ static void TestStoreLifecycle()
 
     CHECK(recovered.Commit(first, "Smoke", 400));
     CHECK(recovered.GetMeta().revision == 4);
+
+    {
+        std::ofstream manual(root / "w" / "world.b", std::ios::binary | std::ios::trunc);
+        manual.write(reinterpret_cast<const char*>(third.data()), static_cast<std::streamsize>(third.size()));
+        std::ofstream meta(root / "w" / "world.ini", std::ios::trunc);
+        meta << "revision = 4
+";
+    }
+    CWorldSaveStore restored;
+    CHECK(restored.Open(root, "w", 1));
+    CHECK(restored.GetData() == third);
+    CHECK(restored.GetMeta().revision == 4);
 }
 
 template <typename PacketT>

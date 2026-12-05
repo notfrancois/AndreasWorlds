@@ -170,9 +170,9 @@ bool CWorldSaveStore::Open(const fs::path& worldsRoot, const std::string& name, 
         return false;
     }
 
-    const bool hasMeta = LoadMeta();
+    const bool checkCrc = LoadMeta() && m_meta.crc != 0;
     std::vector<uint8_t> data;
-    if (ReadFile(m_directory / kSaveFile, data) && IsUsableSave(data, hasMeta, m_meta.crc))
+    if (ReadFile(m_directory / kSaveFile, data) && IsUsableSave(data, checkCrc, m_meta.crc))
     {
         m_data = std::move(data);
         m_meta.size = static_cast<uint32_t>(m_data.size());
