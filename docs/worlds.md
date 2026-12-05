@@ -41,10 +41,12 @@ worlds/
 2. The world downloads before the game starts and loads by itself.
 3. Coop saves live in `Documents\GTA San Andreas User Files\CoopAndreas\`,
    so single-player saves are never touched. Slot 8 there holds the last
-   downloaded world.
+   downloaded world. If that path is too long for the game, world download
+   and autosave are refused instead of falling back to the regular folder.
 4. When the host saves at a save point, the save goes to the server. The
    host also autosaves about five seconds after a mission is passed,
-   once they are on foot and outside interiors.
+   once they are on foot, outside interiors, with no wanted level and no
+   gang war.
 5. Saves from other players stay local.
 
 ## Rules that protect progress
