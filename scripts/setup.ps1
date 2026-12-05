@@ -17,6 +17,8 @@ $tools = [ordered]@{
     "clang-format" = "winget install LLVM.LLVM"
     "cppcheck"     = "winget install Cppcheck.Cppcheck"
     "gh"           = "winget install GitHub.cli"
+    "npm"          = "winget install OpenJS.NodeJS.LTS"
+    "cargo"        = "winget install Rustlang.Rustup"
 }
 foreach ($name in $tools.Keys) {
     if (Get-Command $name -ErrorAction SilentlyContinue) {

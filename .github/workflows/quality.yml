@@ -16,7 +16,7 @@ concurrency:
 jobs:
   gate:
     runs-on: windows-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -24,6 +24,22 @@ jobs:
       - uses: xmake-io/github-action-setup-xmake@3a1a5dddfc7fa625d9a698738334bf55655a861a
         with:
           xmake-version: latest
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        with:
+          workspaces: desktop/src-tauri
       - name: scripts/ci.ps1 full
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ci.ps1 full
+      - name: Upload launcher
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: CoopAndreasLauncher
+          path: desktop/src-tauri/target/release/CoopAndreasLauncher.exe
+          if-no-files-found: error
+          retention-days: 14

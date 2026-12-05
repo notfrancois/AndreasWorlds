@@ -8,7 +8,7 @@ Set-Location (git rev-parse --show-toplevel)
 
 $MaxTokens = 5000
 $BytesPerToken = 4
-$Exempt = '^(third_party/|sdk/|scm/main\.scm$|scm/script\.img$|.*\.(png|ico|aps|img|scm|dll|exe|lib)$)'
+$Exempt = '^(third_party/|sdk/|scm/main\.scm$|scm/script\.img$|.*\.(png|ico|icns|aps|img|scm|dll|exe|lib|woff2?|ttf)$|(.*/)?(package-lock\.json|Cargo\.lock)$)'
 $Secrets = [ordered]@{
     "private key"   = '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
     "Anthropic key" = '\bsk-ant-[A-Za-z0-9_-]{20,}'
@@ -20,6 +20,7 @@ $Secrets = [ordered]@{
 function Remove-StringLiterals([string]$line) {
     $line = [regex]::Replace($line, 'R"([^(\s]*)\((.*?)\)\1"', '""')
     $line = [regex]::Replace($line, '"(\\.|[^"\\])*"', '""')
+    $line = [regex]::Replace($line, '`(\\.|[^`\\])*`', '``')
     return [regex]::Replace($line, "'(\\.|[^'\\])*'", "''")
 }
 
@@ -28,6 +29,13 @@ function Test-Comment([string]$path, [string]$line) {
     if ($path -match '\.(c|cc|cpp|cxx|h|hh|hpp|inl)$') {
         $code = Remove-StringLiterals $line
         return ($code -match '//' -or $code -match '/\*' -or $trimmed -match '^\*/' )
+    }
+    if ($path -match '\.(html|svelte)$' -and $line.Contains("<!--")) {
+        return $true
+    }
+    if ($path -match '\.(rs|ts|tsx|js|mjs|cjs|svelte|css)$') {
+        $code = Remove-StringLiterals $line
+        return ($code -match '//' -or $code -match '/\*' -or $trimmed -match '^\*/')
     }
     if ($path -match '\.(ps1|psm1|psd1)$') {
         $code = Remove-StringLiterals $line

@@ -95,6 +95,37 @@ if (Test-Tool "xmake") {
     Skip-Step "build and tests" "xmake missing (winget install xmake-io.xmake); the Quality workflow builds them"
 }
 
+$desktop = Join-Path $root "desktop"
+$desktopTouched = @(git diff --name-only $base -- desktop shared/config.h).Count + @(git ls-files --others --exclude-standard desktop).Count
+if ($Mode -eq "fast" -and $desktopTouched -eq 0) {
+    Skip-Step "launcher" "no launcher changes"
+} elseif (-not (Test-Tool "npm")) {
+    Skip-Step "launcher" "Node.js missing (winget install OpenJS.NodeJS.LTS)"
+} else {
+    Push-Location $desktop
+    try {
+        if ($env:CI -or -not (Test-Path "node_modules")) {
+            Invoke-Step "launcher: npm ci" { npm ci --no-audit --no-fund }
+        }
+        Invoke-Step "launcher: svelte-check" { npm run check }
+        Invoke-Step "launcher: vite build" { npm run build }
+        if (-not (Test-Tool "cargo")) {
+            Skip-Step "launcher: rust" "Rust missing (winget install Rustlang.Rustup)"
+        } else {
+            Invoke-Step "launcher: cargo fmt" { cargo fmt --manifest-path src-tauri/Cargo.toml --check }
+            if ($Mode -eq "fast") {
+                Skip-Step "launcher: clippy, tests, build" "full mode only; the Quality workflow runs them"
+            } else {
+                Invoke-Step "launcher: clippy" { cargo clippy --manifest-path src-tauri/Cargo.toml --locked --all-targets -- -D warnings }
+                Invoke-Step "launcher: cargo test" { cargo test --manifest-path src-tauri/Cargo.toml --locked }
+                Invoke-Step "launcher: release build" { npm run tauri -- build --no-bundle }
+            }
+        }
+    } finally {
+        Pop-Location
+    }
+}
+
 if ($Mode -eq "gate") {
     $changed = @(git diff --name-only --diff-filter=ACMR $base | Where-Object { $_ -match '\.(cpp|h)$' -and $_ -notmatch '^third_party/' })
     if ($changed.Count -eq 0) {
