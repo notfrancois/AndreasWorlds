@@ -97,7 +97,8 @@ public:
     {
         DISCONNECTION_REASON_NOTHING = 0,           // >=v0.3.0-alpha
         DISCONNECTION_REASON_VERSION_MISMATCH = 1,  // MUST be 1 (thx EOS)
-        DISCONNECTION_REASON_NAME_TAKEN
+        DISCONNECTION_REASON_NAME_TAKEN,
+        DISCONNECTION_REASON_SERVER_FULL
     };
 
     struct Payload
@@ -127,7 +128,8 @@ private:
         if (payload.playerid == -1)
         {
             if (payload.reason != DISCONNECTION_REASON_VERSION_MISMATCH &&
-                payload.reason != DISCONNECTION_REASON_NAME_TAKEN && payload.reason != DISCONNECTION_REASON_NOTHING)
+                payload.reason != DISCONNECTION_REASON_NAME_TAKEN && payload.reason != DISCONNECTION_REASON_NOTHING &&
+                payload.reason != DISCONNECTION_REASON_SERVER_FULL)
             {
                 payload.reason = DISCONNECTION_REASON_NOTHING;
             }
