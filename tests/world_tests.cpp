@@ -209,6 +209,26 @@ static void TestStoreLifecycle()
     CHECK(restored.GetMeta().revision == 4);
 }
 
+static void TestStoreWithoutBackups()
+{
+    const fs::path root = MakeTempRoot("nobackups");
+    std::vector<uint8_t> first = MakeSave(4000, 4);
+    std::vector<uint8_t> second = MakeSave(4000, 5);
+
+    CWorldSaveStore store;
+    CHECK(store.Open(root, "w", 0));
+    CHECK(store.Commit(first, "CJ", 1));
+    {
+        std::ofstream newer(root / "w" / "world.b", std::ios::binary | std::ios::trunc);
+        newer.write(reinterpret_cast<const char*>(second.data()), static_cast<std::streamsize>(second.size()));
+    }
+
+    CWorldSaveStore reopened;
+    CHECK(reopened.Open(root, "w", 0));
+    CHECK(reopened.GetData() == second);
+    CHECK(reopened.GetMeta().revision == 2);
+}
+
 template <typename PacketT>
 static bool RoundTrip(PacketT& in, PacketT& out)
 {
@@ -274,6 +294,7 @@ int main()
         {"upload", TestUpload},
         {"world names", TestWorldNames},
         {"store lifecycle", TestStoreLifecycle},
+        {"store without backups", TestStoreWithoutBackups},
         {"packets", TestPackets},
     };
 

@@ -192,6 +192,15 @@ bool CWorldSaveStore::Open(const fs::path& worldsRoot, const std::string& name, 
         }
     }
 
+    if (ReadFile(m_directory / kSaveFile, data) && IsUsableSave(data, false, 0))
+    {
+        m_data = std::move(data);
+        m_meta.revision += 1;
+        m_meta.size = static_cast<uint32_t>(m_data.size());
+        m_meta.crc = WorldSave::Crc32(m_data.data(), m_data.size());
+        return true;
+    }
+
     m_meta.size = 0;
     m_meta.crc = 0;
     return true;
