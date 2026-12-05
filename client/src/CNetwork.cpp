@@ -2,6 +2,8 @@
 #include "enet/enet.h"
 #include "stdafx.h"
 #include "../shared/semver.h"
+#include "network/packets/access.h"
+#include "CLaunchArgs.h"
 #include <cassert>
 #include <windows.h>
 
@@ -141,6 +143,14 @@ void CNetwork::ProcessReceive()
 {
     if (m_bHandshakePending.exchange(false))
     {
+        const std::string password = CLaunchArgs::PasswordFor(m_IpAddress, m_nPort);
+        if (!password.empty())
+        {
+            JoinPasswordPacket passwordPacket{};
+            JoinPassword::Copy(password, passwordPacket.password);
+            GetPacketFactory().Send(passwordPacket);
+        }
+
         Packets::System::PlayerConnected connectedPacket{};
         connectedPacket.payload.isAlreadyConnected = false;
         connectedPacket.payload.playerid = -1;

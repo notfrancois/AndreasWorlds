@@ -59,6 +59,11 @@ PACKET_HANDLER(ePacketType::PLAYER_DISCONNECTED, Packets::System::PlayerDisconne
         {
             CChat::AddMessage("{63c7e8}[Network] {e8b86d}The server is full.");
         }
+        else if (pPlayerDisconnected->payload.reason ==
+                 Packets::System::PlayerDisconnected::DISCONNECTION_REASON_WRONG_PASSWORD)
+        {
+            CChat::AddMessage("{63c7e8}[Network] {e8b86d}Wrong or missing server password.");
+        }
         CNetwork::Disconnect();
         return;
     }

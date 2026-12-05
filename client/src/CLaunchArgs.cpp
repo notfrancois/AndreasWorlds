@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CLaunchArgs.h"
 #include "CConfigLoader.h"
+#include "join_password.h"
 #include <shellapi.h>
 #include <vector>
 
@@ -80,6 +81,7 @@ void CLaunchArgs::ApplyToConfig()
 {
     std::string endpoint;
     std::string nickname;
+    std::string password;
     const std::vector<std::string> args = ReadArguments();
     for (size_t i = 0; i + 1 < args.size(); i++)
     {
@@ -90,6 +92,10 @@ void CLaunchArgs::ApplyToConfig()
         else if (args[i] == "-nick")
         {
             nickname = args[i + 1];
+        }
+        else if (args[i] == "-password")
+        {
+            password = args[i + 1];
         }
     }
 
@@ -104,6 +110,17 @@ void CLaunchArgs::ApplyToConfig()
         return;
     }
 
+    if (JoinPassword::IsValid(password))
+    {
+        ms_sPassword = password;
+        ms_sPasswordHost = ip;
+        ms_nPasswordPort = port;
+    }
+    else if (!password.empty())
+    {
+        logger::warn("Ignoring the launcher password: use 1 to 32 characters without spaces");
+    }
+
     strncpy_s(CNetwork::m_IpAddress, ip.c_str(), _TRUNCATE);
     CNetwork::m_nPort = port;
     strncpy_s(CLocalPlayer::m_Name, nickname.c_str(), _TRUNCATE);
@@ -116,4 +133,9 @@ bool CLaunchArgs::TakeAutoConnect()
     const bool autoConnect = ms_bAutoConnect;
     ms_bAutoConnect = false;
     return autoConnect;
+}
+
+std::string CLaunchArgs::PasswordFor(const std::string& host, uint16_t port)
+{
+    return host == ms_sPasswordHost && port == ms_nPasswordPort ? ms_sPassword : std::string();
 }

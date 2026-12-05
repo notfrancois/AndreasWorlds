@@ -1,6 +1,8 @@
 #include "stdafx.h"
 #include "CWorldSaveFetcher.h"
 #include "network/packets/worldsave.h"
+#include "network/packets/access.h"
+#include "CLaunchArgs.h"
 #include "../shared/semver.h"
 
 void CWorldSaveFetcher::Start(const char* host, uint16_t port)
@@ -57,17 +59,14 @@ eWorldFetchState CWorldSaveFetcher::GetFailureState()
     return eWorldFetchState::FAILED;
 }
 
-void CWorldSaveFetcher::SendRequest(ENetPeer* pPeer)
+static void SendSystemPacket(ENetPeer* pPeer, Packet& packet)
 {
     uint8_t buffer[64]{};
     serialize::WriteStream stream(buffer, sizeof(buffer));
 
-    uint16_t packetType = static_cast<uint16_t>(ePacketType::WORLD_SAVE_REQUEST);
+    uint16_t packetType = static_cast<uint16_t>(packet.GetType());
     stream.SerializeBits(packetType, 16);
-
-    WorldSaveRequestPacket request{};
-    request.version = semver_parse(COOPANDREAS_VERSION, nullptr);
-    request.SerializeWrite(stream);
+    packet.SerializeWrite(stream);
     stream.Flush();
 
     ENetPacket* pPacket = enet_packet_create(stream.GetData(), stream.GetBytesProcessed(), ENET_PACKET_FLAG_RELIABLE);
@@ -75,6 +74,21 @@ void CWorldSaveFetcher::SendRequest(ENetPeer* pPeer)
     {
         enet_peer_send(pPeer, static_cast<uint8_t>(ePacketChannel::SYSTEM), pPacket);
     }
+}
+
+void CWorldSaveFetcher::SendRequest(ENetPeer* pPeer)
+{
+    const std::string password = CLaunchArgs::PasswordFor(ms_sHost, ms_nPort);
+    if (!password.empty())
+    {
+        JoinPasswordPacket passwordPacket{};
+        JoinPassword::Copy(password, passwordPacket.password);
+        SendSystemPacket(pPeer, passwordPacket);
+    }
+
+    WorldSaveRequestPacket request{};
+    request.version = semver_parse(COOPANDREAS_VERSION, nullptr);
+    SendSystemPacket(pPeer, request);
 }
 
 void CWorldSaveFetcher::HandleInfo(serialize::ReadStream& stream)
@@ -110,6 +124,9 @@ void CWorldSaveFetcher::HandleInfo(serialize::ReadStream& stream)
             break;
         case eWorldSaveStatus::VERSION_MISMATCH:
             Finish(eWorldFetchState::VERSION_MISMATCH);
+            break;
+        case eWorldSaveStatus::WRONG_PASSWORD:
+            Finish(eWorldFetchState::WRONG_PASSWORD);
             break;
         default:
             Finish(eWorldFetchState::UNAVAILABLE);

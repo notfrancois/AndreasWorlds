@@ -126,6 +126,9 @@ bool CWorldSaveMenu::Complete(CMenuManager* pMenu)
         case eWorldFetchState::VERSION_MISMATCH:
             SetNotice("The server runs another CoopAndreas version.");
             return false;
+        case eWorldFetchState::WRONG_PASSWORD:
+            SetNotice("Wrong or missing server password. Set it for this server in the launcher.");
+            return false;
         case eWorldFetchState::UNSUPPORTED:
         case eWorldFetchState::UNAVAILABLE:
             CWorldSaveSync::OnWorldLoaded(0, false, false);
