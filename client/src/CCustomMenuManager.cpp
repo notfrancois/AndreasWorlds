@@ -3,6 +3,7 @@
 #include "CConfigLoader.h"
 #include <CCompatibilityChecker.h>
 #include "CWorldSaveMenu.h"
+#include "CLaunchArgs.h"
 
 #define SCR_NICKNAME_PORT_IP (70)
 
@@ -264,9 +265,24 @@ void DrawCustomScreen_NicknamePortIp(CMenuManager* This)
 	//}
 }
 
+static void EnterConnectScreen(CMenuManager* This)
+{
+	This->m_nPreviousMenuPage = This->m_nCurrentMenuPage;
+	This->field_1AEA = 0;
+	This->ResetHelperText();
+	This->m_nCurrentMenuEntry = 0;
+	This->m_nCurrentMenuPage = SCR_NICKNAME_PORT_IP;
+}
+
 void __fastcall CMenuManager__DrawStandardMenu_Hook(CMenuManager* This, SKIP_EDX, char a1)
 {
 	CCompatibilityChecker::Process();
+
+	if (This->m_bGameNotLoaded && CLaunchArgs::TakeAutoConnect())
+	{
+		EnterConnectScreen(This);
+		CWorldSaveMenu::BeginConnect();
+	}
 
 	This->DrawStandardMenu(a1);
 	

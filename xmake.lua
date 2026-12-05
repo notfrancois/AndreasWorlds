@@ -88,7 +88,7 @@ target("client", function()
         set_optimize("fastest")
     end
 
-    add_syslinks("kernel32", "user32", "ws2_32", "winmm", "Advapi32")
+    add_syslinks("kernel32", "user32", "ws2_32", "winmm", "Advapi32", "shell32")
 
     add_linkdirs(
         "third_party/plugin-sdk/shared/bass",
