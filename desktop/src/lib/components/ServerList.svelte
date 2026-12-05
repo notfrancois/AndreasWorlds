@@ -54,6 +54,11 @@
               {#if server.favorite}
                 <Icon name="star" size={12} filled />
               {/if}
+              {#if status?.online && status.password}
+                <span class="lock" title={server.password ? "Password saved" : "Needs a password"}>
+                  <Icon name="lock" size={12} />
+                </span>
+              {/if}
             </span>
             <span class="meta cond">
               <span class="addr">{server.address}</span>

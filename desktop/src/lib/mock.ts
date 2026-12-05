@@ -17,6 +17,7 @@ const statuses: Record<string, ServerStatus> = {
     savedAt: now() - 2 * 3600,
     savedBy: "Smoke",
     autosave: true,
+    password: false,
   },
   "coop.example.net:6767": {
     online: true,
@@ -32,6 +33,7 @@ const statuses: Record<string, ServerStatus> = {
     savedAt: 0,
     savedBy: "",
     autosave: true,
+    password: true,
   },
   "10.0.0.5:7777": {
     online: true,
@@ -47,6 +49,7 @@ const statuses: Record<string, ServerStatus> = {
     savedAt: now() - 5 * 86400,
     savedBy: "Ryder",
     autosave: false,
+    password: false,
   },
 };
 
@@ -57,10 +60,10 @@ let settings: Settings = {
   reducedEffects: false,
   selectedServer: "lan",
   servers: [
-    { id: "lan", name: "Grove Street crew", address: "192.168.1.20:6767", favorite: true, lastPlayed: now() - 86400 },
-    { id: "net", name: "Weekend world", address: "coop.example.net:6767", favorite: false, lastPlayed: null },
-    { id: "old", name: "Old save", address: "10.0.0.5:7777", favorite: false, lastPlayed: now() - 30 * 86400 },
-    { id: "down", name: "Ryder's PC", address: "10.0.0.9:6767", favorite: false, lastPlayed: null },
+    { id: "lan", name: "Grove Street crew", address: "192.168.1.20:6767", password: "", favorite: true, lastPlayed: now() - 86400 },
+    { id: "net", name: "Weekend world", address: "coop.example.net:6767", password: "", favorite: false, lastPlayed: null },
+    { id: "old", name: "Old save", address: "10.0.0.5:7777", password: "", favorite: false, lastPlayed: now() - 30 * 86400 },
+    { id: "down", name: "Ryder's PC", address: "10.0.0.9:6767", password: "", favorite: false, lastPlayed: null },
   ],
 };
 

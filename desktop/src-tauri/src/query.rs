@@ -21,6 +21,7 @@ pub struct QueryInfo {
     pub max_players: u8,
     pub world_status: u8,
     pub autosave: bool,
+    pub password: bool,
     pub revision: u32,
     pub saved_at: i64,
     pub host_name: String,
@@ -44,6 +45,7 @@ pub struct OnlineStatus {
     saved_at: i64,
     saved_by: String,
     autosave: bool,
+    password: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -117,6 +119,7 @@ pub fn read_response(data: &[u8]) -> Option<(u32, QueryInfo)> {
         max_players: data[17],
         world_status: data[18],
         autosave: data[19] & 1 != 0,
+        password: data[19] & 2 != 0,
         revision: u32_at(20),
         saved_at: i64::from_le_bytes(data[24..32].try_into().unwrap()),
         host_name: String::new(),
@@ -246,6 +249,7 @@ fn describe(ping: u32, info: QueryInfo) -> ServerStatus {
         saved_at: info.saved_at,
         saved_by: info.saved_by,
         autosave: info.autosave,
+        password: info.password,
     })
 }
 
@@ -270,6 +274,7 @@ mod tests {
         assert_eq!(info.version, 0x01020304);
         assert_eq!((info.players, info.max_players, info.world_status), (3, 8, 0));
         assert!(info.autosave);
+        assert!(!info.password);
         assert_eq!((info.revision, info.saved_at), (42, 1764960000));
         assert_eq!(
             (
@@ -279,6 +284,17 @@ mod tests {
             ),
             ("CJ", "default", "Smoke")
         );
+    }
+
+    #[test]
+    fn reads_the_password_flag() {
+        let mut locked = from_hex(GOLDEN);
+        locked[19] = 3;
+        let (_, info) = read_response(&locked).expect("locked response");
+        assert!(info.autosave && info.password);
+        locked[19] = 2;
+        let (_, info) = read_response(&locked).expect("locked response");
+        assert!(!info.autosave && info.password);
     }
 
     #[test]

@@ -22,7 +22,10 @@
     | "user"
     | "globe"
     | "left"
-    | "right";
+    | "right"
+    | "lock"
+    | "eye"
+    | "eyeOff";
 
   let { name, size = 16, filled = false }: { name: Name; size?: number; filled?: boolean } = $props();
 
@@ -31,6 +34,9 @@
     minus: "M5 12h14",
     left: "M15 5l-7 7 7 7",
     right: "M9 5l7 7-7 7",
+    lock: "M6 11h12v9H6Z M8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+    eye: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z M12 14.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z",
+    eyeOff: "M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z M4 4l16 16",
     close: "M6 6l12 12M18 6L6 18",
     plus: "M12 5v14M5 12h14",
     refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6",

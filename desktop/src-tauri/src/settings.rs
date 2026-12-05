@@ -6,6 +6,7 @@ const MAX_SERVERS: usize = 64;
 const MAX_NAME: usize = 40;
 const MAX_ADDRESS: usize = 80;
 const MAX_NICKNAME: usize = 24;
+const MAX_PASSWORD: usize = 32;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
 #[serde(rename_all = "camelCase", default)]
@@ -13,6 +14,7 @@ pub struct ServerEntry {
     pub id: String,
     pub name: String,
     pub address: String,
+    pub password: String,
     pub favorite: bool,
     pub last_played: Option<i64>,
 }
@@ -53,6 +55,10 @@ pub fn is_valid_nickname(name: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '[' || c == ']')
 }
 
+pub fn is_valid_password(password: &str) -> bool {
+    !password.is_empty() && password.len() <= MAX_PASSWORD && password.bytes().all(|b| (b'!'..=b'~').contains(&b))
+}
+
 impl Settings {
     pub fn sanitized(mut self) -> Settings {
         self.nickname = self
@@ -69,6 +75,11 @@ impl Settings {
             .map(|server| ServerEntry {
                 name: clip(&server.name, MAX_NAME),
                 address: clip(&server.address, MAX_ADDRESS),
+                password: if is_valid_password(&server.password) {
+                    server.password
+                } else {
+                    String::new()
+                },
                 ..server
             })
             .filter(|server| !server.name.is_empty() && !server.address.is_empty())
@@ -152,6 +163,39 @@ mod tests {
         assert!(!is_valid_nickname(""));
         assert!(!is_valid_nickname("Big Smoke"));
         assert!(!is_valid_nickname("abcdefghijklmnopqrstuvwxy"));
+    }
+
+    #[test]
+    fn checks_passwords_like_the_server() {
+        assert!(is_valid_password("grove-st_92!"));
+        assert!(is_valid_password(&"x".repeat(32)));
+        assert!(!is_valid_password(""));
+        assert!(!is_valid_password(&"x".repeat(33)));
+        assert!(!is_valid_password("big smoke"));
+        assert!(!is_valid_password("contraseña"));
+    }
+
+    #[test]
+    fn drops_passwords_the_server_would_refuse() {
+        let server = |password: &str| ServerEntry {
+            id: "a".into(),
+            name: "Grove".into(),
+            address: "1.2.3.4:6767".into(),
+            password: password.into(),
+            ..ServerEntry::default()
+        };
+        let keep = Settings {
+            servers: vec![server("ballas")],
+            ..Settings::default()
+        }
+        .sanitized();
+        assert_eq!(keep.servers[0].password, "ballas");
+        let drop = Settings {
+            servers: vec![server("two words")],
+            ..Settings::default()
+        }
+        .sanitized();
+        assert_eq!(drop.servers[0].password, "");
     }
 
     #[test]

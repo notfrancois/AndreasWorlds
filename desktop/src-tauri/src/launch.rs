@@ -1,5 +1,5 @@
 use crate::game::{self, GAME_EXE};
-use crate::settings::{is_valid_nickname, Settings};
+use crate::settings::{is_valid_nickname, is_valid_password, Settings};
 use crate::{beta, query};
 use std::path::Path;
 use std::process::Command;
@@ -16,6 +16,9 @@ pub fn plan(settings: &Settings, server_id: &str) -> Result<LaunchPlan, String> 
     if !is_valid_nickname(&settings.nickname) {
         return Err("Pick a nickname with letters, digits, _ [ or ] (up to 24).".into());
     }
+    if !server.password.is_empty() && !is_valid_password(&server.password) {
+        return Err("The saved password for this server is not valid. Edit the server to fix it.".into());
+    }
 
     let status = game::inspect(Path::new(&settings.game_dir));
     if !status.can_launch() {
@@ -28,19 +31,24 @@ pub fn plan(settings: &Settings, server_id: &str) -> Result<LaunchPlan, String> 
     }
 
     let endpoint = query::resolve(&server.address)?;
+    let mut args: Vec<String> = vec![
+        "--coop".into(),
+        "-id".into(),
+        key.machine_id().into(),
+        "-serial".into(),
+        key.key().into(),
+        "-connect".into(),
+        endpoint.to_string(),
+        "-nick".into(),
+        settings.nickname.clone(),
+    ];
+    if !server.password.is_empty() {
+        args.push("-password".into());
+        args.push(server.password.clone());
+    }
     Ok(LaunchPlan {
         dir: settings.game_dir.clone(),
-        args: vec![
-            "--coop".into(),
-            "-id".into(),
-            key.machine_id().into(),
-            "-serial".into(),
-            key.key().into(),
-            "-connect".into(),
-            endpoint.to_string(),
-            "-nick".into(),
-            settings.nickname.clone(),
-        ],
+        args,
     })
 }
 

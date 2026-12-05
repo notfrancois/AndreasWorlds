@@ -4,6 +4,7 @@ export interface ServerEntry {
   id: string;
   name: string;
   address: string;
+  password: string;
   favorite: boolean;
   lastPlayed: number | null;
 }
@@ -31,6 +32,7 @@ export interface OnlineStatus {
   savedAt: number;
   savedBy: string;
   autosave: boolean;
+  password: boolean;
 }
 
 export interface OfflineStatus {

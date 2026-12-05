@@ -34,6 +34,10 @@ export function isValidNickname(name: string): boolean {
   return /^[A-Za-z0-9_[\]]{1,24}$/.test(name);
 }
 
+export function isValidPassword(password: string): boolean {
+  return /^[!-~]{1,32}$/.test(password);
+}
+
 export function isValidAddress(address: string): boolean {
   const { host, port } = splitAddress(address.trim());
   const portNumber = Number(port);

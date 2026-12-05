@@ -1,13 +1,19 @@
 <script lang="ts">
   import { launcher } from "../launcher.svelte";
-  import { isValidAddress } from "../format";
+  import { isValidAddress, isValidPassword } from "../format";
   import Icon from "./Icon.svelte";
 
   const target = launcher.dialog;
   const editing = target?.mode === "edit" ? launcher.settings.servers.find((s) => s.id === target.id) : undefined;
+  const locked = $derived.by(() => {
+    const status = editing ? launcher.statuses[editing.id] : undefined;
+    return status?.online === true && status.password;
+  });
 
   let name = $state(editing?.name ?? "");
   let address = $state(editing?.address ?? "");
+  let password = $state(editing?.password ?? "");
+  let revealed = $state(false);
   let touched = $state(false);
   let confirmRemove = $state(false);
   let nameInput: HTMLInputElement | undefined = $state();
@@ -17,13 +23,14 @@
   });
 
   const addressOk = $derived(isValidAddress(address));
-  const canSave = $derived(name.trim().length > 0 && addressOk);
+  const passwordOk = $derived(password === "" || isValidPassword(password));
+  const canSave = $derived(name.trim().length > 0 && addressOk && passwordOk);
 
   function submit(event: SubmitEvent) {
     event.preventDefault();
     touched = true;
     if (canSave) {
-      void launcher.upsertServer({ id: editing?.id, name, address });
+      void launcher.upsertServer({ id: editing?.id, name, address, password });
     }
   }
 
@@ -66,6 +73,35 @@
         {touched && !addressOk
           ? "Use host:port, for example 192.168.1.20:6767"
           : "IP or hostname. Port 6767 if you leave it out."}
+      </span>
+    </label>
+
+    <label class="field">
+      <span class="label">Password</span>
+      <span class="secret">
+        <input
+          class="input cond"
+          class:invalid={!passwordOk}
+          type={revealed ? "text" : "password"}
+          bind:value={password}
+          maxlength="32"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder={locked ? "This server asks for one" : "Only if the server asks for one"}
+        />
+        <button
+          type="button"
+          class="btn bare icon"
+          aria-label={revealed ? "Hide password" : "Show password"}
+          onclick={() => (revealed = !revealed)}
+        >
+          <Icon name={revealed ? "eyeOff" : "eye"} size={16} />
+        </button>
+      </span>
+      <span class="hint" class:bad={!passwordOk}>
+        {passwordOk
+          ? "Saved on this PC and sent only to this server."
+          : "Up to 32 letters, digits or symbols, no spaces or accents."}
       </span>
     </label>
 
@@ -136,5 +172,12 @@
 
   .grow {
     flex: 1;
+  }
+
+  .secret {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    align-items: center;
   }
 </style>

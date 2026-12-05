@@ -92,6 +92,9 @@ class Launcher {
     if (!status.compatible) {
       return `The server runs ${status.version}; you have ${this.info.version}`;
     }
+    if (status.password && !this.selected.password) {
+      return "This server needs a password. Edit the server to add it.";
+    }
     return null;
   });
 
@@ -207,7 +210,7 @@ class Launcher {
     void this.refresh(id);
   }
 
-  async upsertServer(entry: { id?: string; name: string; address: string }): Promise<void> {
+  async upsertServer(entry: { id?: string; name: string; address: string; password: string }): Promise<void> {
     const name = entry.name.trim();
     const address = entry.address.trim().includes(":") ? entry.address.trim() : `${entry.address.trim()}:6767`;
     const existing = entry.id ? this.settings.servers.find((s) => s.id === entry.id) : undefined;
@@ -215,12 +218,13 @@ class Launcher {
       const moved = existing.address !== address;
       existing.name = name;
       existing.address = address;
+      existing.password = entry.password;
       if (moved) {
         delete this.statuses[existing.id];
       }
     } else {
       const id = crypto.randomUUID();
-      this.settings.servers.push({ id, name, address, favorite: false, lastPlayed: null });
+      this.settings.servers.push({ id, name, address, password: entry.password, favorite: false, lastPlayed: null });
       this.settings.selectedServer = id;
     }
     this.dialog = null;
