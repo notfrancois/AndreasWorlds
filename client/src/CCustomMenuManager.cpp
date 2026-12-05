@@ -2,6 +2,7 @@
 #include "CCustomMenuManager.h"
 #include "CConfigLoader.h"
 #include <CCompatibilityChecker.h>
+#include "CWorldSaveMenu.h"
 
 #define SCR_NICKNAME_PORT_IP (70)
 
@@ -36,6 +37,10 @@ static inline void SetFontColor(bool bActive)
 
 void DrawCustomScreen_NicknamePortIp(CMenuManager* This)
 {
+	if (CWorldSaveMenu::Draw(This))
+	{
+		return;
+	}
 
 	CFont::SetBackground(0, 0);
 	CFont::SetProportional(1);
@@ -239,7 +244,7 @@ void DrawCustomScreen_NicknamePortIp(CMenuManager* This)
 				if (CNetwork::m_nPort != 0 && strlen(CLocalPlayer::m_Name) && CNetwork::IsValidIP(CNetwork::m_IpAddress))
 				{
 					CConfigLoader::Save();
-					This->SwitchToNewScreen(1);
+					CWorldSaveMenu::BeginConnect();
 				}
 			}
 			if (iActiveInputRow == ROW_UNSELECTED)
@@ -371,6 +376,7 @@ void __fastcall CMenuManager__SwitchToNewScreen_Hook(CMenuManager* This, SKIP_ED
 	{
 		if (page == -2)
 		{
+			CWorldSaveMenu::Cancel();
 			if (iActiveInputRow == ROW_UNSELECTED)
 			{
 				This->SwitchToNewScreen(This->m_bGameNotLoaded ? 0x22 : 0x29);

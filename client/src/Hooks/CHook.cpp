@@ -17,6 +17,7 @@
 #include "ShadowHooks.h"
 #include "CCarPedGenHooks.h"
 #include "CCutsceneSkipVote.h"
+#include "CWorldSaveSlots.h"
 
 void CHook::Init()
 {
@@ -32,6 +33,7 @@ void CHook::Init()
     CrashfixHooks::InjectHooks();
     MissionAudioHooks::InjectHooks();
     SaveLoadHooks::InjectHooks();
+    CWorldSaveSlots::InjectHooks();
     CRadarSync::InjectHooks();
     COnscreenTimerSync::InjectHooks();
     ProjectileHooks::InjectHooks();
