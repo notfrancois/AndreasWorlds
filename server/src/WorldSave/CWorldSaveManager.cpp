@@ -6,6 +6,7 @@
 void CWorldSaveManager::Init(const std::filesystem::path& serverDir)
 {
     const std::string name = CConfigManager::GetConfigWorldName();
+    ms_sWorldName = name;
     ms_bAutosave = CConfigManager::GetConfigWorldAutosave();
     ms_bAvailable = ms_store.Open(serverDir / "worlds", name, CConfigManager::GetConfigWorldBackups());
 
@@ -49,6 +50,18 @@ WorldSaveInfoPacket CWorldSaveManager::BuildInfo()
     info.size = meta.size;
     info.crc = meta.crc;
     return info;
+}
+
+void CWorldSaveManager::FillQuery(ServerQueryInfo& info)
+{
+    const WorldSaveInfoPacket world = BuildInfo();
+    const SWorldSaveMeta& meta = ms_store.GetMeta();
+    info.worldName = ms_sWorldName;
+    info.worldStatus = static_cast<uint8_t>(world.status);
+    info.autosave = world.autosave;
+    info.revision = world.revision;
+    info.savedAt = meta.savedAt;
+    info.savedBy = meta.savedBy;
 }
 
 void CWorldSaveManager::HandleDownloadRequest(ENetPeer* pPeer, const WorldSaveRequestPacket& request)

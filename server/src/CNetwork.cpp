@@ -10,6 +10,7 @@
 #include <network/packets/peds.h>
 #include <network/packets/scripts.h>
 #include "WorldSave/CWorldSaveManager.h"
+#include "CServerQuery.h"
 
 bool CNetwork::Init(unsigned short port)
 {
@@ -34,6 +35,7 @@ bool CNetwork::Init(unsigned short port)
         return false;
     }
 
+    CServerQuery::Attach(pENetHost);
     printf("[!] : Server started on port %d\n", port);
 
     ENetEvent eNetEvent{};

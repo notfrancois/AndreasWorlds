@@ -4,6 +4,7 @@
 
 #include "enet/enet.h"
 #include "network/packets/worldsave.h"
+#include "server_query.h"
 #include "WorldSave/CWorldSaveStore.h"
 #include "WorldSave/CWorldSaveUpload.h"
 
@@ -18,6 +19,7 @@ public:
     static void HandleUploadChunk(CNetworkPlayer* pPlayer, const WorldSaveChunkPacket& packet);
     static void OnPlayerJoined(CNetworkPlayer* pPlayer);
     static void OnPlayerLeft(CNetworkPlayer* pPlayer);
+    static void FillQuery(ServerQueryInfo& info);
 
 private:
     static WorldSaveInfoPacket BuildInfo();
@@ -25,6 +27,7 @@ private:
     static void Commit(CNetworkPlayer* pPlayer, CWorldSaveUpload& upload);
 
     inline static CWorldSaveStore ms_store;
+    inline static std::string ms_sWorldName;
     inline static bool ms_bAvailable = false;
     inline static bool ms_bAutosave = true;
     inline static std::unordered_map<CNetworkPlayer*, CWorldSaveUpload> ms_uploads;

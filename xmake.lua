@@ -284,3 +284,13 @@ target("world_tests", function ()
     add_includedirs("tests", "server/src", "shared", "third_party")
     add_defines("NOMINMAX", "_CRT_SECURE_NO_WARNINGS")
 end)
+
+target("query_tests", function ()
+    set_kind("binary")
+    set_arch("x86")
+    set_languages("c++17")
+    set_default(false)
+
+    add_files("tests/query_tests.cpp")
+    add_includedirs("shared")
+end)
