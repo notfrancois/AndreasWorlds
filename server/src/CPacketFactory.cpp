@@ -6,6 +6,8 @@
 #include "stdafx.h"
 #include "CPacketFactory.h"
 #include "WorldSave/CWorldSaveManager.h"
+#include "Access/CJoinGuard.h"
+#include "network/packets/access.h"
 
 static uint8_t packetBuffer[10 * 1024];
 
@@ -72,6 +74,52 @@ void CPacketFactory::SendToAll(Packet& packet, CNetworkPlayer* pNetworkPlayerToI
         pNetworkPlayerToIgnore);
 }
 
+static void LogPeer(const char* message, ENetPeer* pENetPeer)
+{
+    const uint32_t host = pENetPeer->address.host;
+    logger::warn("%s %i.%i.%i.%i:%u", message, host & 0xFF, (host >> 8) & 0xFF, (host >> 16) & 0xFF,
+        (host >> 24) & 0xFF, pENetPeer->address.port);
+}
+
+static void HandleJoinPassword(serialize::ReadStream& readStream, ENetPeer* pENetPeer)
+{
+    JoinPasswordPacket attempt{};
+    if (!attempt.SerializeRead(readStream))
+    {
+        return;
+    }
+
+    const eJoinVerdict verdict =
+        GetJoinGuard().Submit(pENetPeer, pENetPeer->address.host, attempt.password, CJoinGuard::Now());
+    if (verdict == eJoinVerdict::WRONG_PASSWORD)
+    {
+        LogPeer("Wrong server password from", pENetPeer);
+    }
+    else if (verdict == eJoinVerdict::THROTTLED)
+    {
+        LogPeer("Too many wrong passwords, dropping", pENetPeer);
+        enet_peer_disconnect_later(pENetPeer, 0);
+    }
+}
+
+static void RejectWithoutPassword(ePacketType packetType, ENetPeer* pENetPeer)
+{
+    if (packetType == ePacketType::WORLD_SAVE_REQUEST)
+    {
+        WorldSaveInfoPacket info{};
+        info.status = eWorldSaveStatus::WRONG_PASSWORD;
+        GetPacketFactory().SendPacketNoAuth_ENet(info, pENetPeer);
+    }
+    else
+    {
+        Packets::System::PlayerDisconnected playerDisconnected{};
+        playerDisconnected.payload.playerid = -1;
+        playerDisconnected.payload.reason = Packets::System::PlayerDisconnected::DISCONNECTION_REASON_WRONG_PASSWORD;
+        GetPacketFactory().SendPacketNoAuth_ENet(playerDisconnected, pENetPeer);
+    }
+    enet_peer_disconnect_later(pENetPeer, 0);
+}
+
 void CPacketFactory::ReceivePacketNoAuth_ENet(const uint8_t* data, int dataSize, ENetPeer* pENetPeer)
 {
     serialize::ReadStream readStream = serialize::ReadStream(data, dataSize);
@@ -84,6 +132,19 @@ void CPacketFactory::ReceivePacketNoAuth_ENet(const uint8_t* data, int dataSize,
     }
 
     ePacketType packetType = static_cast<ePacketType>(tempPacketType);
+    if (packetType == ePacketType::JOIN_PASSWORD)
+    {
+        HandleJoinPassword(readStream, pENetPeer);
+        return;
+    }
+
+    if ((packetType == ePacketType::WORLD_SAVE_REQUEST || packetType == ePacketType::PLAYER_CONNECTED) &&
+        !GetJoinGuard().IsAdmitted(pENetPeer))
+    {
+        RejectWithoutPassword(packetType, pENetPeer);
+        return;
+    }
+
     if (packetType == ePacketType::WORLD_SAVE_REQUEST)
     {
         WorldSaveRequestPacket request{};

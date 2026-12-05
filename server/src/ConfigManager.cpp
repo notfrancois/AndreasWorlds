@@ -31,6 +31,7 @@ void CConfigManager::CreateConfig()
 		file << key << " = " << value << "\n";
 	}
 	file << "world = " << ms_sDefaultWorldName << "\n";
+	file << "password = \n";
 }
 
 uint16_t CConfigManager::GetConfigPort()
@@ -57,4 +58,9 @@ uint32_t CConfigManager::GetConfigWorldBackups()
 bool CConfigManager::GetConfigWorldAutosave()
 {
 	return ms_pReader->GetBoolean("", "world_autosave", ms_umDefaultConfig.at("world_autosave") != 0);
+}
+
+std::string CConfigManager::GetConfigPassword()
+{
+	return ms_pReader->Get("", "password", "");
 }

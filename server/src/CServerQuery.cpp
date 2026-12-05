@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CServerQuery.h"
 #include "WorldSave/CWorldSaveManager.h"
+#include "Access/CJoinGuard.h"
 
 void CServerQuery::Attach(ENetHost* pHost)
 {
@@ -41,6 +42,7 @@ ServerQueryInfo CServerQuery::BuildInfo()
     info.version = semver_parse(COOPANDREAS_VERSION, nullptr);
     info.players = static_cast<uint8_t>(CNetworkPlayerManager::m_pPlayers.size());
     info.maxPlayers = static_cast<uint8_t>(Config::MAX_SERVER_PLAYERS);
+    info.password = GetJoinGuard().IsRequired();
 
     if (CNetworkPlayer* pHost = CNetworkPlayerManager::GetHost())
     {

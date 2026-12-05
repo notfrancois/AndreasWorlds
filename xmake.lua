@@ -294,3 +294,17 @@ target("query_tests", function ()
     add_files("tests/query_tests.cpp")
     add_includedirs("shared")
 end)
+
+target("access_tests", function ()
+    set_kind("binary")
+    set_arch("x86")
+    set_languages("c++17")
+    set_default(false)
+
+    add_files("tests/access_tests.cpp")
+    add_files("server/src/Access/CJoinGuard.cpp")
+
+    add_headerfiles("tests/*.h")
+    add_includedirs("tests", "server/src", "shared", "third_party")
+    add_defines("NOMINMAX", "_CRT_SECURE_NO_WARNINGS")
+end)

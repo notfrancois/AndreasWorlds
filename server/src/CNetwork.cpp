@@ -10,6 +10,7 @@
 #include <network/packets/peds.h>
 #include <network/packets/scripts.h>
 #include "WorldSave/CWorldSaveManager.h"
+#include "Access/CJoinGuard.h"
 #include "CServerQuery.h"
 
 bool CNetwork::Init(unsigned short port)
@@ -95,10 +96,13 @@ void CNetwork::HandlePeerConnected(ENetEvent& event)
 
     enet_peer_timeout(event.peer, 0, 30000, 60000);  // timeoutLimit, timeoutMinimum, timeoutMaximum
     event.peer->data = nullptr;
+    GetJoinGuard().Forget(event.peer);
 }
 
 void CNetwork::HandlePlayerDisconnected(ENetEvent& event)
 {
+    GetJoinGuard().Forget(event.peer);
+
     CNetworkPlayer* pNetworkPlayer = CNetworkPlayerManager::GetPlayer(event.peer);
 
     if (pNetworkPlayer == nullptr)

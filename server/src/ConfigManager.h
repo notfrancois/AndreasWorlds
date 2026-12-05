@@ -24,4 +24,5 @@ public:
     static std::string GetConfigWorldName();
     static uint32_t GetConfigWorldBackups();
     static bool GetConfigWorldAutosave();
+    static std::string GetConfigPassword();
 };

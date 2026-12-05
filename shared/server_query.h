@@ -12,6 +12,7 @@ struct ServerQueryInfo
     uint8_t maxPlayers = 0;
     uint8_t worldStatus = 0;
     bool autosave = false;
+    bool password = false;
     uint32_t revision = 0;
     int64_t savedAt = 0;
     std::string hostName;
@@ -32,6 +33,7 @@ struct ServerQuery
     static constexpr uint8_t REPLIES_PER_SOURCE = 4;
     static constexpr size_t MAX_TRACKED_SOURCES = 256;
     static constexpr uint8_t FLAG_AUTOSAVE = 1;
+    static constexpr uint8_t FLAG_PASSWORD = 2;
 
     static size_t WriteRequest(uint32_t nonce, uint8_t* out)
     {
@@ -63,7 +65,7 @@ struct ServerQuery
         out[at++] = info.players;
         out[at++] = info.maxPlayers;
         out[at++] = info.worldStatus;
-        out[at++] = info.autosave ? FLAG_AUTOSAVE : 0;
+        out[at++] = static_cast<uint8_t>((info.autosave ? FLAG_AUTOSAVE : 0) | (info.password ? FLAG_PASSWORD : 0));
         PutU32(out + at, info.revision);
         at += 4;
         PutU64(out + at, static_cast<uint64_t>(info.savedAt));
@@ -93,7 +95,8 @@ struct ServerQuery
         info.players = data[at++];
         info.maxPlayers = data[at++];
         info.worldStatus = data[at++];
-        info.autosave = (data[at++] & FLAG_AUTOSAVE) != 0;
+        info.autosave = (data[at] & FLAG_AUTOSAVE) != 0;
+        info.password = (data[at++] & FLAG_PASSWORD) != 0;
         info.revision = GetU32(data + at);
         at += 4;
         info.savedAt = static_cast<int64_t>(GetU64(data + at));

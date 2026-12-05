@@ -78,8 +78,23 @@ static void TestGoldenResponse()
     CHECK(nonce == 0xDEADBEEF);
     CHECK(info.version == 0x01020304);
     CHECK(info.players == 3 && info.maxPlayers == 8 && info.autosave);
+    CHECK(!info.password);
     CHECK(info.revision == 42 && info.savedAt == 1764960000);
     CHECK(info.hostName == "CJ" && info.worldName == "default" && info.savedBy == "Smoke");
+}
+
+static void TestPasswordFlag()
+{
+    ServerQueryInfo info = GoldenInfo();
+    info.password = true;
+    uint8_t buffer[ServerQuery::MAX_RESPONSE_SIZE];
+    const size_t size = ServerQuery::WriteResponse(7, info, buffer);
+    CHECK(buffer[ServerQuery::MAGIC_SIZE + 11] == (ServerQuery::FLAG_AUTOSAVE | ServerQuery::FLAG_PASSWORD));
+
+    uint32_t nonce = 0;
+    ServerQueryInfo out{};
+    CHECK(ServerQuery::ReadResponse(buffer, size, nonce, out));
+    CHECK(out.password && out.autosave);
 }
 
 static void TestHostileResponses()
@@ -126,6 +141,7 @@ int main()
     const std::vector<std::pair<const char*, std::function<void()>>> tests = {
         {"request", TestRequest},
         {"golden response", TestGoldenResponse},
+        {"password flag", TestPasswordFlag},
         {"hostile responses", TestHostileResponses},
         {"limits", TestLimits},
     };

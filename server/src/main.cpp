@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "WorldSave/CWorldSaveManager.h"
+#include "Access/CJoinGuard.h"
 
 #if defined(_WIN32)
 #pragma comment(lib, "ws2_32.lib")
@@ -61,6 +62,12 @@ int main(int argc, char* argv[])
 #endif
 
     CConfigManager::Init();
+    if (!GetJoinGuard().Configure(CConfigManager::GetConfigPassword()))
+    {
+        printf("[ERROR]: The password in server-config.ini must be 1 to 32 characters long, without spaces.\n");
+        return 1;
+    }
+    printf("[!] : Password : %s\n", GetJoinGuard().IsRequired() ? "required" : "none, anyone can join");
     CWorldSaveManager::Init(exeDir);
     CServerTime::Init();
 

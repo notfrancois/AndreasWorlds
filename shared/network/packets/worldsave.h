@@ -11,6 +11,7 @@ enum class eWorldSaveStatus : uint8_t
     EMPTY,
     UNAVAILABLE,
     VERSION_MISMATCH,
+    WRONG_PASSWORD,
 
     COUNT
 };
