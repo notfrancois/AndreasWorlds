@@ -6,6 +6,9 @@ key, then starts San Andreas already pointed at the chosen world.
 
 ![Launcher with a server selected](images/launcher-home.png)
 
+The screenshots use the placeholder art of the browser preview. The real
+launcher shows the loading screens of your own game.
+
 ## Getting the files
 
 Every run of the Quality workflow on GitHub (Actions, a green run, then
@@ -43,8 +46,26 @@ game/CoopAndreas/script.img
 
 The game skips the connect screen. It downloads the world and loads it
 directly. By default the launcher closes once the game starts, so it uses no
-memory while you play. "Reduce effects" in Settings turns off blur and
-motion for integrated graphics.
+memory while you play. "Reduce effects" in Settings stops the slideshow and
+the fades for integrated graphics.
+
+## Artwork and colors
+
+The big panel is a slideshow of the San Andreas loading screens, read from
+the player's own install: `models\txd\loadscs.txd`, the textures `title_pc_*`
+and `loadsc1` onwards, the same ones `CLoadingScreen::LoadSplashes`
+(0x5900B0) loads. `desktop/src-tauri/src/art.rs` decodes the RenderWare
+texture dictionary (DXT1/3/5, 8888, 888, 565, 1555, 4444, PAL8) and scales
+each screen to 4:3, as the game draws it. The launcher ships no Rockstar art.
+
+Every panel takes its color from the slide on screen: `desktop/src/lib/palette.ts`
+samples the image, keeps a light flat tone, a mid tone, a dark tone and the
+most saturated accent, and picks ink or paper text by contrast. Without art
+the launcher uses a sand, sage and lowrider orange palette.
+
+Type is Pirata One for headings and Barlow and Barlow Condensed for the
+rest, all under the SIL Open Font License. Pricedown is not used: its
+license does not allow embedding it in software.
 
 Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`. The
 PC id and the beta key stay where the old launcher kept them
@@ -77,7 +98,8 @@ npm run tauri dev
 tauri dev` opens the real window and needs Rust and the MSVC build tools.
 
 The browser preview runs at `http://127.0.0.1:1420`. Add `?fresh` to the URL to see
-the first-run screen. `scripts/ci.ps1 fast` runs svelte-check, the Vite
+the first-run screen. Images dropped in `desktop/preview-art/` (ignored by
+git) stand in for the game art; without them the preview draws placeholders. `scripts/ci.ps1 fast` runs svelte-check, the Vite
 build and `cargo fmt`. `full` also runs clippy, `cargo test` and a release
 build. The Quality workflow then uploads the bundle described in Getting
 the files.
