@@ -1,0 +1,299 @@
+@import "@fontsource/anton/400.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
+
+:root {
+  --bg: #09080d;
+  --bg-raised: #110f17;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.065);
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --line: rgba(255, 255, 255, 0.075);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --text: #f6f0ea;
+  --muted: #a59cb0;
+  --faint: #6d6578;
+  --amber: #ffb347;
+  --orange: #ff6a3d;
+  --magenta: #e8336f;
+  --violet: #7b3fe4;
+  --good: #5fe3a1;
+  --warn: #ffc857;
+  --bad: #ff5d6c;
+  --sunset: linear-gradient(100deg, var(--amber) 0%, var(--orange) 32%, var(--magenta) 68%, var(--violet) 100%);
+  --sunset-soft: linear-gradient(100deg, rgba(255, 179, 71, 0.16), rgba(232, 51, 111, 0.14), rgba(123, 63, 228, 0.16));
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 18px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-ui: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "Cascadia Mono", Consolas, monospace;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "cv11", "ss01", "tnum";
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+  cursor: default;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(255, 106, 61, 0.35);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero";
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-s);
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  font-weight: 560;
+  transition:
+    background 160ms var(--ease),
+    border-color 160ms var(--ease),
+    transform 160ms var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: var(--line-strong);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+}
+
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.btn.ghost:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.btn.accent {
+  background: var(--sunset);
+  border: 0;
+  color: #1a0b12;
+  font-weight: 700;
+}
+
+.btn.accent:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn.danger:hover:not(:disabled) {
+  color: var(--bad);
+  border-color: rgba(255, 93, 108, 0.35);
+}
+
+.btn.icon {
+  width: 36px;
+  padding: 0;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > span {
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--muted);
+}
+
+.input {
+  height: 40px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  outline: none;
+  user-select: text;
+  transition:
+    border-color 160ms var(--ease),
+    box-shadow 160ms var(--ease);
+}
+
+.input::placeholder {
+  color: var(--faint);
+}
+
+.input:focus {
+  border-color: rgba(255, 106, 61, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 106, 61, 0.14);
+}
+
+.input.invalid {
+  border-color: rgba(255, 93, 108, 0.55);
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--faint);
+}
+
+.hint.bad {
+  color: var(--bad);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.chip.good {
+  color: var(--good);
+  background: rgba(95, 227, 161, 0.08);
+  border-color: rgba(95, 227, 161, 0.22);
+}
+
+.chip.warn {
+  color: var(--warn);
+  background: rgba(255, 200, 87, 0.08);
+  border-color: rgba(255, 200, 87, 0.22);
+}
+
+.chip.bad {
+  color: var(--bad);
+  background: rgba(255, 93, 108, 0.08);
+  border-color: rgba(255, 93, 108, 0.22);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+  flex: none;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--surface-strong);
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.calm *,
+.calm *::before,
+.calm *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
