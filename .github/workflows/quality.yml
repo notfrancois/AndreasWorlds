@@ -35,11 +35,25 @@ jobs:
       - name: scripts/ci.ps1 full
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ci.ps1 full
-      - name: Upload launcher
+      - name: Stage the CoopAndreas bundle
+        if: success()
+        shell: powershell
+        run: |
+          $ErrorActionPreference = "Stop"
+          $out = "build/windows/x86/release"
+          $dist = "dist/CoopAndreas"
+          New-Item -ItemType Directory -Force "$dist/server", "$dist/game/CoopAndreas" | Out-Null
+          Copy-Item "$out/server.exe" "$dist/server/"
+          Copy-Item "$out/CoopAndreasSA.dll" "$dist/game/"
+          Copy-Item "$out/proxy.dll" "$dist/game/eax.dll"
+          Copy-Item "scm/main.scm", "scm/script.img" "$dist/game/CoopAndreas/"
+          Copy-Item "desktop/src-tauri/target/release/CoopAndreasLauncher.exe" "$dist/"
+          Get-ChildItem -Recurse -File $dist | ForEach-Object { "{0,10} {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $dist).Path.Length + 1) }
+      - name: Upload CoopAndreas
         if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: CoopAndreasLauncher
-          path: desktop/src-tauri/target/release/CoopAndreasLauncher.exe
+          name: CoopAndreas
+          path: dist/CoopAndreas
           if-no-files-found: error
           retention-days: 14

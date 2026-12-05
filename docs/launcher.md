@@ -6,10 +6,32 @@ key, then starts San Andreas already pointed at the chosen world.
 
 ![Launcher with a server selected](images/launcher-home.png)
 
+## Getting the files
+
+Every run of the Quality workflow on GitHub (Actions, a green run, then
+Artifacts) uploads a `CoopAndreas` bundle, kept for 14 days:
+
+```
+CoopAndreasLauncher.exe
+server/server.exe
+game/CoopAndreasSA.dll
+game/eax.dll
+game/CoopAndreas/main.scm
+game/CoopAndreas/script.img
+```
+
+- **Server**: put `server/server.exe` in any folder and run it. The first
+  start writes `server-config.ini` (port 6767) and `worlds/default/`. Allow
+  UDP 6767 through the firewall, and forward it on the router or use a
+  virtual LAN for friends outside your network.
+- **Game**: in the GTA San Andreas 1.0 US folder, first rename the
+  original `eax.dll` to `eax_orig.dll`. Then copy everything in `game/`
+  there. Copying first overwrites the original `eax.dll`, and the game
+  loses its audio library.
+
 ## For players
 
-1. Copy CoopAndreas into your GTA San Andreas 1.0 US folder as before
-   (`CoopAndreasSA.dll`, `eax.dll`, `eax_orig.dll`).
+1. Install the game files as above.
 2. Run `CoopAndreasLauncher.exe` from anywhere. It finds the game through the
    folder it runs from, the Rockstar registry keys or the usual install
    paths. You can also pick the folder in Settings.
@@ -57,8 +79,8 @@ tauri dev` opens the real window and needs Rust and the MSVC build tools.
 The browser preview runs at `http://127.0.0.1:1420`. Add `?fresh` to the URL to see
 the first-run screen. `scripts/ci.ps1 fast` runs svelte-check, the Vite
 build and `cargo fmt`. `full` also runs clippy, `cargo test` and a release
-build. The Quality workflow uploads the built `CoopAndreasLauncher.exe` as an
-artifact on every run.
+build. The Quality workflow then uploads the bundle described in Getting
+the files.
 
 Windows Smart App Control or an Application Control policy can block
 unsigned programs you build yourself, including Cargo build scripts. If
