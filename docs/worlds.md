@@ -37,7 +37,8 @@ worlds/
 
 ## Client
 
-1. Start Game, fill in nickname, IP and port, then Connect.
+1. Press Play in the launcher (`docs/launcher.md`), or in the game choose
+   Start Game, fill in nickname, IP and port, then Connect.
 2. The world downloads before the game starts and loads by itself.
 3. Coop saves live in `Documents\GTA San Andreas User Files\CoopAndreas\`,
    so single-player saves are never touched. Slot 8 there holds the last

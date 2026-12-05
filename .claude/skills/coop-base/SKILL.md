@@ -22,7 +22,12 @@ everyone loads it on join, and the host's saves land back on the server.
   and `patch::RedirectCall`/`RedirectJump`.
 - `server/`: standalone ENet UDP server, port 6767, 8 players.
 - `shared/`: packets (`shared/network/packets/*.h`), config, logger.
-- `launcher/`: starts the game with the serial key arguments.
+- `desktop/`: the launcher players use. Tauri 2 (Rust, `desktop/src-tauri`)
+  with a Svelte 5 + TypeScript UI (`desktop/src`). It queries servers over
+  the raw UDP status query (`shared/server_query.h`, `docs/server-query.md`)
+  and starts `gta_sa.exe --coop -id -serial -connect -nick`. `npm run dev`
+  previews the UI in a browser with a mock backend.
+- `launcher/`: the old Win32 launcher, kept until the new one ships.
 - `scm/`: mission scripts for Sanny Builder 4 with the opcodes in `sdk/`.
 
 ## Layout map
@@ -46,6 +51,8 @@ everyone loads it on join, and the host's saves land back on the server.
 - The client touches game state on the game thread only; the network thread
   only moves bytes (`CNetworkThread` queues).
 - Every server handler checks its sender and bounds every size it reads.
+- The launcher and `shared/server_query.h` share golden bytes: change both
+  tests together (`tests/query_tests.cpp`, `desktop/src-tauri/src/query.rs`).
 - A save file is valid only when the sum of all bytes but the last four equals
   the last four read as a little-endian `uint32`.
 - No comments in code. The why goes into the PR body.

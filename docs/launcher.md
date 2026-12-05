@@ -1,0 +1,60 @@
+# Launcher
+
+`desktop/` is the CoopAndreas launcher: the window players open first. It
+lists their servers with live status, checks the game install and the beta
+key, then starts San Andreas already pointed at the chosen world.
+
+## For players
+
+1. Copy CoopAndreas into your GTA San Andreas 1.0 US folder as before
+   (`CoopAndreasSA.dll`, `eax.dll`, `eax_orig.dll`).
+2. Run `CoopAndreasLauncher.exe` from anywhere. It finds the game through the
+   folder it runs from, the Rockstar registry keys or the usual install
+   paths. You can also pick the folder in Settings.
+3. Settings, Beta key: send the `/gen` command shown there to the bot in the
+   CoopAndreas Discord, then paste the key it gives you. The key is checked
+   against this PC right away.
+4. Add your crew's server (`host:port`, port 6767 if left out), pick a
+   nickname and press Play.
+
+The game skips the connect screen. It downloads the world and loads it
+directly. By default the launcher closes once the game starts, so it uses no
+memory while you play. "Reduce effects" in Settings turns off blur and
+motion for integrated graphics.
+
+Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`. The
+PC id and the beta key stay where the old launcher kept them
+(`HKCU\Software\CoopAndreas`), so the two launchers share them.
+
+## What it checks before Play
+
+| Check | Where |
+|---|---|
+| `gta_sa.exe` is 14,383,616 bytes (1.0 US). Another size warns but still launches; the Steam `gta-sa.exe` blocks | `desktop/src-tauri/src/game.rs` |
+| `CoopAndreasSA.dll`, `eax.dll` and `eax_orig.dll` are present | same |
+| Beta key matches this PC (same rule as `client/src/CLaunchManager.cpp`) | `beta.rs` |
+| Nickname uses letters, digits, `_`, `[`, `]` (up to 24) | `settings.rs` |
+| Server answers the status query and runs the same version | `query.rs`, `docs/server-query.md` |
+
+## For developers
+
+```powershell
+cd desktop
+npm install
+npm run dev
+npm run tauri dev
+```
+
+`npm run dev` shows only the UI, in a browser, with a mock backend. `npm run
+tauri dev` opens the real window and needs Rust and the MSVC build tools.
+
+The browser preview runs at `http://127.0.0.1:1420`. Add `?fresh` to the URL to see
+the first-run screen. `scripts/ci.ps1 fast` runs svelte-check, the Vite
+build and `cargo fmt`. `full` also runs clippy, `cargo test` and a release
+build. The Quality workflow uploads the built `CoopAndreasLauncher.exe` as an
+artifact on every run.
+
+Windows Smart App Control or an Application Control policy can block
+unsigned programs you build yourself, including Cargo build scripts. If
+`cargo` fails with `os error 4551`, build on CI or on a machine without
+that policy.

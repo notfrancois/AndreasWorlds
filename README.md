@@ -84,6 +84,8 @@ xmake --build launcher
 
 The server keeps the story world on disk and every player loads it on connect.
 Setup, backups and restore: [docs/worlds.md](docs/worlds.md).
+The launcher in `desktop/` shows each server and its world before you join:
+[docs/launcher.md](docs/launcher.md).
 
 ## Building Server on GNU/Linux
 
