@@ -1,0 +1,11 @@
+*
+!server
+!shared
+!tests
+!third_party/enet
+!third_party/INIReader
+!third_party/plugin-sdk/shared
+!third_party/plugin-sdk/plugin_sa
+!third_party/serialize.h
+!third_party/utf8.h
+!third_party/utf8

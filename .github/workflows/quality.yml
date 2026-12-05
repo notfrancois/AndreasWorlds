@@ -57,3 +57,49 @@ jobs:
           path: dist/CoopAndreas
           if-no-files-found: error
           retention-days: 14
+
+  linux-server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Tests on Linux
+        shell: pwsh
+        run: docker build --file docker/server.Dockerfile --target test .
+      - name: Server image
+        shell: pwsh
+        run: docker build --file docker/server.Dockerfile --tag coopandreas-server .
+      - name: Server answers the status query
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $data = New-Item -ItemType Directory -Force (Join-Path $env:RUNNER_TEMP "coop-data")
+          chmod 777 $data.FullName
+          $config = "port = 6767", "maxplayers = 8", "world = ci", "world_backups = 2", "world_autosave = 1", "password = ci-only-pass"
+          Set-Content -Path (Join-Path $data.FullName "server-config.ini") -Value $config
+          docker run --detach --name coop --publish 6767:6767/udp --volume "$($data.FullName):/data" coopandreas-server | Out-Null
+          try {
+              $udp = New-Object System.Net.Sockets.UdpClient
+              $udp.Client.ReceiveTimeout = 1000
+              $request = New-Object byte[] 64
+              [Text.Encoding]::ASCII.GetBytes("COOPANDQ").CopyTo($request, 0)
+              [BitConverter]::GetBytes([uint32]0x1234ABCD).CopyTo($request, 8)
+              $reply = $null
+              for ($i = 0; $i -lt 20 -and $null -eq $reply; $i++) {
+                  [void]$udp.Send($request, $request.Length, "127.0.0.1", 6767)
+                  try {
+                      $remote = New-Object System.Net.IPEndPoint([System.Net.IPAddress]::Any, 0)
+                      $reply = $udp.Receive([ref]$remote)
+                  } catch {
+                      Start-Sleep -Milliseconds 500
+                  }
+              }
+              if ($null -eq $reply) { throw "the server did not answer the status query" }
+              if ([Text.Encoding]::ASCII.GetString($reply, 0, 8) -ne "COOPANDR") { throw "wrong reply magic" }
+              if ([BitConverter]::ToUInt32($reply, 8) -ne 0x1234ABCD) { throw "the nonce was not echoed" }
+              if (($reply[19] -band 2) -eq 0) { throw "the password flag is missing" }
+              Write-Host "status reply: $($reply.Length) bytes, max players $($reply[17]), flags $($reply[19])"
+          } finally {
+              docker logs coop
+              docker rm --force coop | Out-Null
+          }
