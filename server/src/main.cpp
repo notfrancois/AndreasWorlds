@@ -37,7 +37,15 @@ int main(int argc, char* argv[])
     SetConsoleTitleW(L"CoopAndreas Server");
 #endif
 
+#if !defined(_WIN32)
+    std::setvbuf(stdout, nullptr, _IOLBF, 0);
+#endif
+
     std::filesystem::path exeDir = GetExecutableDir();
+    if (const char* dataDir = std::getenv("COOPANDREAS_DATA"); dataDir != nullptr && dataDir[0] != '\0')
+    {
+        exeDir = dataDir;
+    }
     std::error_code ec;
     std::filesystem::current_path(exeDir, ec);
 

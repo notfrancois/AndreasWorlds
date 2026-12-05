@@ -32,11 +32,21 @@ constexpr ePacketReliability GetChannelReliability(ePacketChannel channel)
     return aChannelReliability[static_cast<uint8_t>(channel)];
 }
 
+class CPacketFactory;
+CPacketFactory& GetPacketFactory();
+
 template <typename PacketT>
 class PacketRegistrar
 {
 public:
-    PacketRegistrar() { GetPacketFactory().RegisterPacket(new PacketT); }
+    PacketRegistrar() { Register(GetPacketFactory()); }
+
+private:
+    template <typename Factory>
+    static void Register(Factory& factory)
+    {
+        factory.RegisterPacket(new PacketT);
+    }
 };
 
 #define DEFINE_PACKET_TYPE(packet_class, type, channel)              \

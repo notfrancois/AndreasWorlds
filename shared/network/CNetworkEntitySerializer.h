@@ -1,6 +1,7 @@
 #pragma once
 
 #include "network/ids.h"
+#include "network/eNetworkEntityType.h"
 
 enum eNetworkEntityType : uint8_t;
 
