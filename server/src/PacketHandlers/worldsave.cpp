@@ -3,12 +3,12 @@
 #include "network/packets/worldsave.h"
 #include "WorldSave/CWorldSaveManager.h"
 
-PACKET_HANDLER(ePacketType::WORLD_SAVE_UPLOAD_BEGIN, WorldSaveUploadBeginPacket* pPacket, CNetworkPlayer* pNetworkPlayer)
+PACKET_HANDLER(ePacketType::WORLD_SAVE_UPLOAD_BEGIN, WorldSaveUploadBeginPacket* pPacket, CNetworkPlayer* pPlayer)
 {
-    CWorldSaveManager::HandleUploadBegin(pNetworkPlayer, *pPacket);
+    CWorldSaveManager::HandleUploadBegin(pPlayer, *pPacket);
 }
 
-PACKET_HANDLER(ePacketType::WORLD_SAVE_CHUNK, WorldSaveChunkPacket* pPacket, CNetworkPlayer* pNetworkPlayer)
+PACKET_HANDLER(ePacketType::WORLD_SAVE_CHUNK, WorldSaveChunkPacket* pPacket, CNetworkPlayer* pPlayer)
 {
-    CWorldSaveManager::HandleUploadChunk(pNetworkPlayer, *pPacket);
+    CWorldSaveManager::HandleUploadChunk(pPlayer, *pPacket);
 }
