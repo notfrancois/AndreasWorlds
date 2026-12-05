@@ -22,7 +22,7 @@ Response (at most 131 bytes, little-endian):
 | 1 | players |
 | 1 | max players |
 | 1 | world status: 0 ready, 1 empty, 2 unavailable |
-| 1 | flags: bit 0 autosave |
+| 1 | flags: bit 0 autosave, bit 1 password required |
 | 4 | world revision |
 | 8 | last save, unix seconds |
 | 1 + n | host nickname (n up to 32) |

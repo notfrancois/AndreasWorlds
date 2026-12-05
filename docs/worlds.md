@@ -13,7 +13,23 @@ anyone can be the host.
 world = default
 world_backups = 10
 world_autosave = 1
+password =
 ```
+
+`password` stays empty on a server for friends at home. Set it before the
+server faces the internet, for example on a VPS: the first player to join
+becomes the host, and the host's saves replace the world.
+
+- 1 to 32 characters: letters, digits and symbols, no spaces or accents.
+  The server refuses to start with anything else.
+- Players type it once in the launcher (edit the server). The launcher
+  shows a lock next to servers that ask for one.
+- It guards both the world download and the join. A wrong or missing
+  password gets "Wrong or missing server password" in the game.
+- Five wrong passwords from one IP lock that IP out for a minute.
+- It keeps strangers out; it does not encrypt the game traffic. The
+  launcher keeps it in plain text in `launcher.json`, so do not reuse a
+  password from another account.
 
 Files, next to `server.exe`:
 

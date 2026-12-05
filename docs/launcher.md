@@ -26,7 +26,8 @@ game/CoopAndreas/script.img
 - **Server**: put `server/server.exe` in any folder and run it. The first
   start writes `server-config.ini` (port 6767) and `worlds/default/`. Allow
   UDP 6767 through the firewall, and forward it on the router or use a
-  virtual LAN for friends outside your network.
+  virtual LAN for friends outside your network. A server open to the
+  internet needs a `password` (`docs/worlds.md`).
 - **Game**: in the GTA San Andreas 1.0 US folder, first rename the
   original `eax.dll` to `eax_orig.dll`. Then copy everything in `game/`
   there. Copying first overwrites the original `eax.dll`, and the game
