@@ -4,6 +4,7 @@
 #include "network/packet.h"
 #include "network/packet_types.h"
 #include "network/serializable_types.h"
+#include "network/wide_text.h"
 #include "serialize.h"
 #include <cassert>
 
@@ -154,7 +155,10 @@ private:
     bool Serialize(Stream& stream)
     {
         serialize_object(stream, senderPlayerid);
-        serialize_wstring(stream, message, Config::MAX_CHAT_MESSAGE_LENGTH+1);
+        if (!WideText::Serialize(stream, message, Config::MAX_CHAT_MESSAGE_LENGTH + 1))
+        {
+            return false;
+        }
 
         return true;
     }
