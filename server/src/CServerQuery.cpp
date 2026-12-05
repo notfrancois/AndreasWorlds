@@ -7,18 +7,30 @@ void CServerQuery::Attach(ENetHost* pHost)
     pHost->intercept = Intercept;
 }
 
-bool CServerQuery::TakeReplyToken()
+bool CServerQuery::TakeReplyToken(uint32_t source)
 {
     const uint32_t now = enet_time_get();
     if (now - ms_nWindowStart >= 1000)
     {
         ms_nWindowStart = now;
         ms_nTokens = ServerQuery::REPLIES_PER_SECOND;
+        ms_repliesBySource.clear();
     }
-    if (ms_nTokens == 0)
+
+    auto found = ms_repliesBySource.find(source);
+    if (found == ms_repliesBySource.end())
+    {
+        if (ms_repliesBySource.size() >= ServerQuery::MAX_TRACKED_SOURCES)
+        {
+            return false;
+        }
+        found = ms_repliesBySource.emplace(source, 0).first;
+    }
+    if (found->second >= ServerQuery::REPLIES_PER_SOURCE || ms_nTokens == 0)
     {
         return false;
     }
+    found->second++;
     ms_nTokens--;
     return true;
 }
@@ -46,7 +58,7 @@ int ENET_CALLBACK CServerQuery::Intercept(ENetHost* pHost, ENetEvent*)
     {
         return 0;
     }
-    if (!TakeReplyToken())
+    if (!TakeReplyToken(pHost->receivedAddress.host))
     {
         return 1;
     }

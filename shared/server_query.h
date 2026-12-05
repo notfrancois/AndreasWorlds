@@ -29,6 +29,8 @@ struct ServerQuery
     static constexpr size_t FIXED_RESPONSE_SIZE = MAGIC_SIZE + 4 + 4 + 4 + 4 + 8;
     static constexpr size_t MAX_RESPONSE_SIZE = FIXED_RESPONSE_SIZE + 3 * (1 + MAX_TEXT);
     static constexpr uint32_t REPLIES_PER_SECOND = 32;
+    static constexpr uint8_t REPLIES_PER_SOURCE = 4;
+    static constexpr size_t MAX_TRACKED_SOURCES = 256;
     static constexpr uint8_t FLAG_AUTOSAVE = 1;
 
     static size_t WriteRequest(uint32_t nonce, uint8_t* out)

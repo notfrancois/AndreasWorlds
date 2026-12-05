@@ -30,6 +30,6 @@ Response (at most 131 bytes, little-endian):
 | 1 + n | last saved by |
 
 The request is padded so a reply is never much larger than the datagram
-that asked for it. The server answers at most 32 queries per second in
-total. `tests/query_tests.cpp` pins the byte layout with a golden
+that asked for it. The server answers at most 4 queries per second per
+source address and 32 per second in total. `tests/query_tests.cpp` pins the byte layout with a golden
 response that the launcher's tests also decode.
