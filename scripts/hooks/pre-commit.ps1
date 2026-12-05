@@ -33,9 +33,12 @@ function Test-Comment([string]$path, [string]$line) {
     if ($path -match '\.(html|svelte)$' -and $line.Contains("<!--")) {
         return $true
     }
-    if ($path -match '\.(rs|ts|tsx|js|mjs|cjs|svelte|css)$') {
+    if ($path -match '\.(rs|ts|tsx|js|mjs|cjs|svelte|css|html|json)$') {
+        if ($path.EndsWith(".rs")) {
+            $line = [regex]::Replace($line, "'(?>[A-Za-z_]\w*)(?!')", "")
+        }
         $code = Remove-StringLiterals $line
-        return ($code -match '//' -or $code -match '/\*' -or $trimmed -match '^\*/')
+        return ($code -match '(?<![:\\])//' -or $code -match '/\*' -or $trimmed -match '^\*/')
     }
     if ($path -match '\.(ps1|psm1|psd1)$') {
         $code = Remove-StringLiterals $line
