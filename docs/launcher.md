@@ -50,7 +50,7 @@ Control settings. On some Windows versions it cannot be turned back on
 without resetting the PC.
 
 The game skips the connect screen. It downloads the world and loads it
-directly. By default the launcher closes once the game starts, so it uses no
+directly. In game, `T` or `F6` opens the chat and `F7` shows or hides it. By default the launcher closes once the game starts, so it uses no
 memory while you play. "Reduce effects" in Settings stops the slideshow and
 the fades for integrated graphics.
 

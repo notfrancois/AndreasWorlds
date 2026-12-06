@@ -7,6 +7,7 @@ std::vector<std::wstring> CChat::m_aPrevMessages{};
 
 std::wstring CChat::m_sInputText = L"";
 bool CChat::m_bInputActive = false;
+bool CChat::m_bHidden = false;
 size_t CChat::m_nCaretPos = 0;
 uint8_t CChat::m_nCurrentPrevMessageIndex = 0;
 
@@ -118,7 +119,7 @@ void CChat::MoveCaretDirection(bool isMoveRight)
 }
 
 void CChat::AddMessage(const std::vector<CTextSegment>& segs)
-{ m_aMessages.push_back(CChatMessage{segs, GetTickCount(), true}); }
+{ m_aMessages.push_back(CChatMessage{segs}); }
 
 void CChat::AddMessage(const std::string& str)
 {
@@ -155,7 +156,7 @@ void CChat::AddMessageFast(const char* format, ...)
     seg.text.assign(CUnicode::ConvertUtf8ToUtf16(buffer));
     seg.color = DEFAULT_CHAT_COLOR(255);
     segs.push_back(seg);
-    m_aMessages.push_back(CChatMessage{segs, GetTickCount(), true});
+    m_aMessages.push_back(CChatMessage{segs});
 }
 
 void CChat::AddMessageRich(const std::wstring& str, bool isSplit)
@@ -276,52 +277,21 @@ std::vector<std::vector<CTextSegment>> CChat::SplitSegmentsByLength(const std::v
 
 void CChat::Draw()
 {
-    if (!CDXFont::m_pD3DXFont || m_aMessages.empty())
+    if (!CDXFont::m_pD3DXFont || m_aMessages.empty() || (m_bHidden && !m_bInputActive))
         return;
 
-    int tickCount = GetTickCount();
     uint8_t drawnMessages = 0;
 
     for (int i = m_aMessages.size() - 1; i >= 0 && drawnMessages < MAX_MESSAGES; --i)
     {
-        auto& message = m_aMessages[i];
-
-        if (!message.m_bVisible && !m_bInputActive)
-            continue;
-
-        size_t fadeAlpha = 255;
-        if (!m_bInputActive)
-        {
-            DWORD messageAge = tickCount - message.m_nCreatedAt;
-            if (messageAge > MAX_MESSAGE_AGE)
-            {
-                size_t fadeTime = messageAge - MAX_MESSAGE_AGE;
-                if (fadeTime <= MESSAGE_DISAPPEAR_TIME)
-                {
-                    fadeAlpha = 255 - ((fadeTime * 255) / MESSAGE_DISAPPEAR_TIME);
-                }
-                else
-                {
-                    message.m_bVisible = false;
-                    continue;
-                }
-            }
-        }
+        const auto& message = m_aMessages[i];
 
         int x = 10;
         int y = RsGlobal.maximumHeight / 5 + (MAX_MESSAGES - drawnMessages) * CDXFont::m_fFontSize;
 
-        for (auto& seg : message.segments)
+        for (const auto& seg : message.segments)
         {
-            uint8_t r = (seg.color >> 16) & 0xFF;
-            uint8_t g = (seg.color >> 8) & 0xFF;
-            uint8_t b = seg.color & 0xFF;
-            uint8_t a = (seg.color >> 24) & 0xFF;
-
-            uint8_t blendedAlpha = (uint8_t)((a * fadeAlpha) / 255);
-            D3DCOLOR blendedColor = r << 16 | g << 8 | b & 0xFF | blendedAlpha << 24;
-
-            CDXFont::DrawSegmentWithShadow(x, y, seg.text.c_str(), blendedColor);
+            CDXFont::DrawSegmentWithShadow(x, y, seg.text.c_str(), seg.color);
             x += CDXFont::GetTextWidth(seg.text);
         }
 
@@ -506,6 +476,14 @@ void CChat::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         if (wParam == VK_F6)  // chat toggle
         {
             ToggleInput(!m_bInputActive);
+        }
+        else if (wParam == 'T' && !m_bInputActive)
+        {
+            ToggleInput(true);
+        }
+        else if (wParam == VK_F7 && !m_bInputActive)
+        {
+            m_bHidden = !m_bHidden;
         }
         else if (wParam == VK_ESCAPE && m_bInputActive)
         {

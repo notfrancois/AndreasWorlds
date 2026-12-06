@@ -7,8 +7,6 @@
 struct CChatMessage
 {
     std::vector<CTextSegment> segments;
-    DWORD m_nCreatedAt;
-    bool m_bVisible;
 };
 
 class CChat
@@ -16,8 +14,6 @@ class CChat
 public:
     inline static constexpr uint8_t MAX_MESSAGES = 15;
     inline static constexpr uint8_t MAX_PREV_MESSAGES = 10;
-    inline static constexpr size_t MAX_MESSAGE_AGE = 10000;
-    inline static constexpr size_t MESSAGE_DISAPPEAR_TIME = 1000;
     inline static constexpr size_t MESSAGE_CHUNK_SIZE = 64;
     inline static constexpr size_t CARET_BLINKING_INTERVAL = 500;
 
@@ -26,6 +22,7 @@ public:
     static uint8_t m_nCurrentPrevMessageIndex;
     static std::wstring m_sInputText;
     static bool m_bInputActive;
+    static bool m_bHidden;
     static size_t m_nCaretPos;
     static void EraseCharacter(std::wstring& text, size_t offCaretPos);
     static void MoveCaretDirection(bool isMoveRight);
