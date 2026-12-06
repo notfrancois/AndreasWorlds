@@ -12,9 +12,15 @@ enum class eWorldSaveStatus : uint8_t
     UNAVAILABLE,
     VERSION_MISMATCH,
     WRONG_PASSWORD,
+    SEEDING,
 
     COUNT
 };
+
+inline eWorldSaveStatus WorldSaveStatusForDownload(eWorldSaveStatus status, bool hostOnline)
+{
+    return status == eWorldSaveStatus::EMPTY && hostOnline ? eWorldSaveStatus::SEEDING : status;
+}
 
 enum class eWorldSaveUploadResult : uint8_t
 {

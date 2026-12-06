@@ -47,15 +47,21 @@ worlds/
   `world.b`. Then delete the `crc` line from `world.ini`, or set it to the
   file's CRC32.
 - **Seed from an existing save**: start the server with an empty world.
-  The first player to connect gets the Start Game menu and picks Load Game.
-  Their first save as host becomes revision 1.
+  The first player to connect gets the Start Game menu and picks Load Game
+  or New Game. About ten seconds after they join as host, once they are on
+  foot, outside interiors, with no mission and no wanted level, the client
+  saves and uploads it as revision 1. Players who ask for the world before
+  that wait in the menu and get it as soon as it exists.
 - If `world.b` is corrupt on start, the newest valid backup is used.
 
 ## Client
 
 1. Press Play in the launcher (`docs/launcher.md`), or in the game choose
    Start Game, fill in nickname, IP and port, then Connect.
-2. The world downloads before the game starts and loads by itself.
+2. The world downloads before the game starts and loads by itself. The
+   game then stays paused on a black screen, with no script running, until
+   the server has sent the other players and decided who hosts. Scripts
+   that check `Coop.IsHost()` once at start, like the intro, need that.
 3. Coop saves live in `Documents\GTA San Andreas User Files\CoopAndreas\`,
    so single-player saves are never touched. Slot 8 there holds the last
    downloaded world. If that path is too long for the game, world download

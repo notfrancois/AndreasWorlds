@@ -128,6 +128,9 @@ void CWorldSaveFetcher::HandleInfo(serialize::ReadStream& stream)
         case eWorldSaveStatus::WRONG_PASSWORD:
             Finish(eWorldFetchState::WRONG_PASSWORD);
             break;
+        case eWorldSaveStatus::SEEDING:
+            Finish(eWorldFetchState::SEEDING);
+            break;
         default:
             Finish(eWorldFetchState::UNAVAILABLE);
             break;

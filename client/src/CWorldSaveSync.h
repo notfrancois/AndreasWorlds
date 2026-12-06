@@ -19,6 +19,7 @@ public:
 private:
     static void Upload(const std::vector<uint8_t>& data);
     static void ProcessAutosave();
+    static void ProcessSeed();
     static bool CanAutosaveNow();
     static void ResetProgressBaseline();
 
@@ -27,6 +28,8 @@ private:
     inline static uint32_t ms_nLoadedRevision = 0;
     inline static uint32_t ms_nServerRevision = 0;
     inline static bool ms_bAutosavePending = false;
+    inline static bool ms_bSeedPending = false;
+    inline static uint32_t ms_nSeedDueAt = 0;
     inline static uint32_t ms_nAutosaveDueAt = 0;
     inline static float ms_fMissionsPassed = -1.0f;
     inline static float ms_fProgressMade = -1.0f;

@@ -6,6 +6,7 @@
 #include <CTimer.h>
 
 static constexpr uint32_t kAutosaveDelayMs = 5000;
+static constexpr uint32_t kSeedDelayMs = 10000;
 static constexpr char kTag[] = "{63c7e8}[World] ";
 
 void CWorldSaveSync::OnWorldLoaded(uint32_t revision, bool autosave, bool fromServer)
@@ -23,6 +24,8 @@ void CWorldSaveSync::OnServerInfo(const WorldSaveInfoPacket& info)
     ms_bServerSupportsWorld = supported;
     ms_nServerRevision = info.revision;
     ms_bAutosave = info.autosave;
+    ms_bSeedPending = info.status == eWorldSaveStatus::EMPTY;
+    ms_nSeedDueAt = GetTickCount() + kSeedDelayMs;
 }
 
 void CWorldSaveSync::OnBecameHost()
@@ -175,14 +178,35 @@ void CWorldSaveSync::ProcessAutosave()
     }
 }
 
+void CWorldSaveSync::ProcessSeed()
+{
+    if (!ms_bSeedPending || !ms_bServerSupportsWorld || !CLocalPlayer::m_bIsHost)
+    {
+        return;
+    }
+    if (static_cast<int32_t>(GetTickCount() - ms_nSeedDueAt) < 0 || !CanAutosaveNow())
+    {
+        return;
+    }
+
+    ms_bSeedPending = false;
+    CChat::AddMessage("%s{d6dce8}Creating this world on the server...", kTag);
+    if (!CWorldSaveSlots::SaveWorldSlotNow())
+    {
+        CChat::AddMessage("%s{f07878}Could not create the world. Save at a safehouse to create it.", kTag);
+    }
+}
+
 void CWorldSaveSync::Process()
 {
     if (!CNetwork::m_bAuthenticated)
     {
         ms_bServerSupportsWorld = false;
         ms_bAutosavePending = false;
+        ms_bSeedPending = false;
         ResetProgressBaseline();
         return;
     }
+    ProcessSeed();
     ProcessAutosave();
 }

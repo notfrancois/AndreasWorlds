@@ -73,6 +73,7 @@ void CWorldSaveManager::HandleDownloadRequest(ENetPeer* pPeer, const WorldSaveRe
     pPeer->data = &ms_store;
 
     WorldSaveInfoPacket info = BuildInfo();
+    info.status = WorldSaveStatusForDownload(info.status, CNetworkPlayerManager::GetHost() != nullptr);
     if (request.version != semver_parse(COOPANDREAS_VERSION, nullptr))
     {
         info = WorldSaveInfoPacket{};

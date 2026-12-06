@@ -274,6 +274,12 @@ static void TestPackets()
     CHECK(infoOut.status == eWorldSaveStatus::READY && infoOut.revision == 12);
     CHECK(infoOut.size == 202752 && infoOut.crc == 0xDEADBEEF && infoOut.autosave);
 
+    WorldSaveInfoPacket seeding{};
+    seeding.status = eWorldSaveStatus::SEEDING;
+    WorldSaveInfoPacket seedingOut{};
+    CHECK(RoundTrip(seeding, seedingOut));
+    CHECK(seedingOut.status == eWorldSaveStatus::SEEDING);
+
     WorldSaveUploadBeginPacket empty{};
     WorldSaveUploadBeginPacket emptyOut{};
     CHECK(!RoundTrip(empty, emptyOut));
@@ -286,6 +292,14 @@ static void TestPackets()
     CHECK(resultOut.result == eWorldSaveUploadResult::STALE && resultOut.revision == 5);
 }
 
+static void TestDownloadStatus()
+{
+    CHECK(WorldSaveStatusForDownload(eWorldSaveStatus::EMPTY, false) == eWorldSaveStatus::EMPTY);
+    CHECK(WorldSaveStatusForDownload(eWorldSaveStatus::EMPTY, true) == eWorldSaveStatus::SEEDING);
+    CHECK(WorldSaveStatusForDownload(eWorldSaveStatus::READY, true) == eWorldSaveStatus::READY);
+    CHECK(WorldSaveStatusForDownload(eWorldSaveStatus::UNAVAILABLE, true) == eWorldSaveStatus::UNAVAILABLE);
+}
+
 int main()
 {
     const std::vector<std::pair<const char*, std::function<void()>>> tests = {
@@ -296,6 +310,7 @@ int main()
         {"store lifecycle", TestStoreLifecycle},
         {"store without backups", TestStoreWithoutBackups},
         {"packets", TestPackets},
+        {"download status", TestDownloadStatus},
     };
 
     for (const auto& [name, test] : tests)

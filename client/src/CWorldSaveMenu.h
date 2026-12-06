@@ -18,8 +18,11 @@ private:
     static void SetNotice(const char* text);
     static void DrawNotice(CMenuManager* pMenu);
     static void DrawProgress(CMenuManager* pMenu);
+    static void WaitForSeed(CMenuManager* pMenu);
 
     inline static bool ms_bActive = false;
+    inline static bool ms_bWaitingForSeed = false;
+    inline static uint32_t ms_nRetryAt = 0;
     inline static std::string ms_sNotice;
     inline static uint32_t ms_nNoticeUntil = 0;
 };
