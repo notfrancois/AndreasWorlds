@@ -1,8 +1,9 @@
 # Launcher
 
 `desktop/` is the CoopAndreas launcher: the window players open first. It
-lists their servers with live status, checks the game install and the beta
-key, then starts San Andreas already pointed at the chosen world.
+lists their servers with live status, checks the game install, then starts
+San Andreas already pointed at the chosen world. It asks for no beta key: this
+fork dropped the key check from the launcher and the client.
 
 ![Launcher with a server selected](images/launcher-home.png)
 
@@ -39,11 +40,14 @@ game/CoopAndreas/script.img
 2. Run `CoopAndreasLauncher.exe` from anywhere. It finds the game through the
    folder it runs from, the Rockstar registry keys or the usual install
    paths. You can also pick the folder in Settings.
-3. Settings, Beta key: send the `/gen` command shown there to the bot in the
-   CoopAndreas Discord, then paste the key it gives you. The key is checked
-   against this PC right away.
-4. Add your crew's server (`host:port`, port 6767 if left out), pick a
+3. Add your crew's server (`host:port`, port 6767 if left out), pick a
    nickname and press Play.
+
+The builds are not code-signed yet. On Windows 11 with Smart App Control on,
+Windows blocks the launcher and the mod's DLLs, and allows no per-app
+exception. Turn it off in Windows Security, App & browser control, Smart App
+Control settings. On some Windows versions it cannot be turned back on
+without resetting the PC.
 
 The game skips the connect screen. It downloads the world and loads it
 directly. By default the launcher closes once the game starts, so it uses no
@@ -68,9 +72,7 @@ Type is Pirata One for headings and Barlow and Barlow Condensed for the
 rest, all under the SIL Open Font License. Pricedown is not used: its
 license does not allow embedding it in software.
 
-Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`. The
-PC id and the beta key stay where the old launcher kept them
-(`HKCU\Software\CoopAndreas`), so the two launchers share them.
+Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`.
 
 ![First run](images/launcher-welcome.png)
 
@@ -82,7 +84,6 @@ PC id and the beta key stay where the old launcher kept them
 |---|---|
 | `gta_sa.exe` is 14,383,616 bytes (1.0 US). Another size warns but still launches; the Steam `gta-sa.exe` blocks | `desktop/src-tauri/src/game.rs` |
 | `CoopAndreasSA.dll`, `eax.dll` and `eax_orig.dll` are present | same |
-| Beta key matches this PC (same rule as `client/src/CLaunchManager.cpp`) | `beta.rs` |
 | Nickname uses letters, digits, `_`, `[`, `]` (up to 24) | `settings.rs` |
 | Server runs the same version. A server that does not answer the query only warns, since the game can still join it | `query.rs`, `docs/server-query.md` |
 
