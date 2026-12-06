@@ -1,4 +1,4 @@
-# CoopAndreas
+# AndreasWorlds
 
 ![Remade in Ecuador](https://img.shields.io/badge/remade_in-ecuador-ffdd00.svg?labelColor=034ea2)
 
@@ -75,10 +75,11 @@ What still needs sync and which missions are adapted:
 GPL-3.0, see [LICENSE](LICENSE).
 
 > [!IMPORTANT]
-> **Credits.** The original idea and the co-op foundation this project builds
+> **Credits.** The original idea and the co-op foundation AndreasWorlds builds
 > on come from [CoopAndreas](https://github.com/Tornamic/CoopAndreas), created
 > by [Tornamic](https://github.com/Tornamic) together with its
 > [contributors](https://github.com/Tornamic/CoopAndreas/graphs/contributors):
-> the client, the server and the adapted story missions. Their community is on
-> [Discord](https://discord.gg/Z3ugSgFJMU) and
+> the client, the server and the adapted story missions. The game files keep
+> its name (`CoopAndreasSA.dll`, the `CoopAndreas` folder). Their community is
+> on [Discord](https://discord.gg/Z3ugSgFJMU) and
 > [YouTube](https://www.youtube.com/@CoopAndreas).
