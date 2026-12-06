@@ -244,13 +244,9 @@ public:
                 CEntryExitMarkerSync::ms_nLastUpdate = GetTickCount();
             }
 
-            /*if (GetAsyncKeyState(VK_F11) && CLocalPlayer::m_bIsHost)
-            {
-                CEntryExitMarkerSync::Send();
-            }*/
-
             CNetworkCheckpoint::Process();
             CNetworkPlayerNameTag::Process();
+            CJoinGate::Draw();
             CChat::Draw();
             CChat::DrawInput();
 

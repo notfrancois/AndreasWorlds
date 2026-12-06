@@ -113,6 +113,7 @@ using namespace plugin;
 #include "CNetworkObject.h"
 #include "network/packet_handler.h"
 #include "CNetwork.h"
+#include "CJoinGate.h"
 #include "CPacketFactory.h"
 #include "CNetworkPlayerStats.h"
 #include "CNetworkPlayer.h"
