@@ -9,6 +9,7 @@
 
 void CNetwork::Start()
 {
+    CJoinGate::Arm();
     m_networkThread.ClearQueues();
     m_networkThread.Start(InitAsync);
 }
