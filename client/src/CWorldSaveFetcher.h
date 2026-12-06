@@ -18,6 +18,7 @@ enum class eWorldFetchState
     UNAVAILABLE,
     VERSION_MISMATCH,
     WRONG_PASSWORD,
+    SEEDING,
     FAILED
 };
 

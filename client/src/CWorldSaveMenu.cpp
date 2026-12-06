@@ -6,11 +6,14 @@
 
 static constexpr uint32_t kNoticeDurationMs = 6000;
 static constexpr char kScreenStartGame = 1;
+static constexpr uint32_t kSeedRetryMs = 3000;
 
 void CWorldSaveMenu::BeginConnect()
 {
     ms_sNotice.clear();
     ms_bActive = true;
+    ms_bWaitingForSeed = false;
+    ms_nRetryAt = 0;
     CWorldSaveFetcher::Start(CNetwork::m_IpAddress, CNetwork::m_nPort);
 }
 
@@ -49,7 +52,11 @@ void CWorldSaveMenu::DrawProgress(CMenuManager* pMenu)
 {
     char text[96];
     const uint32_t total = CWorldSaveFetcher::GetTotal();
-    if (total == 0)
+    if (total == 0 && ms_bWaitingForSeed)
+    {
+        snprintf(text, sizeof(text), "Waiting for the host to create the world...");
+    }
+    else if (total == 0)
     {
         snprintf(text, sizeof(text), "Contacting the server...");
     }
@@ -74,6 +81,22 @@ void CWorldSaveMenu::DrawProgress(CMenuManager* pMenu)
     CFont::SetFontStyle(FONT_SUBTITLES);
     CFont::SetScale(pMenu->StretchX(0.5f), pMenu->StretchY(1.0f));
     CFont::PrintString(centerX, centerY + pMenu->StretchY(40.0f), "ESC: cancel");
+}
+
+void CWorldSaveMenu::WaitForSeed(CMenuManager* pMenu)
+{
+    const uint32_t now = GetTickCount();
+    if (!ms_bWaitingForSeed || ms_nRetryAt == 0)
+    {
+        ms_bWaitingForSeed = true;
+        ms_nRetryAt = now + kSeedRetryMs;
+    }
+    else if (static_cast<int32_t>(now - ms_nRetryAt) >= 0)
+    {
+        ms_nRetryAt = 0;
+        CWorldSaveFetcher::Start(CNetwork::m_IpAddress, CNetwork::m_nPort);
+    }
+    DrawProgress(pMenu);
 }
 
 void CWorldSaveMenu::Proceed(CMenuManager* pMenu, bool loadWorldSlot)
@@ -120,7 +143,7 @@ bool CWorldSaveMenu::Complete(CMenuManager* pMenu)
         }
         case eWorldFetchState::EMPTY:
             CWorldSaveSync::OnWorldLoaded(revision, autosave, true);
-            SetNotice("New world: start a new game or load a save to seed it.");
+            SetNotice("New world: start a new game or load a save to create it.");
             Proceed(pMenu, false);
             return true;
         case eWorldFetchState::VERSION_MISMATCH:
@@ -160,6 +183,12 @@ bool CWorldSaveMenu::Draw(CMenuManager* pMenu)
     if (CWorldSaveFetcher::GetState() == eWorldFetchState::RUNNING)
     {
         DrawProgress(pMenu);
+        return true;
+    }
+
+    if (CWorldSaveFetcher::GetState() == eWorldFetchState::SEEDING)
+    {
+        WaitForSeed(pMenu);
         return true;
     }
 
