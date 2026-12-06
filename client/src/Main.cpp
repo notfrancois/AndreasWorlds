@@ -246,7 +246,6 @@ public:
 
             CNetworkCheckpoint::Process();
             CNetworkPlayerNameTag::Process();
-            CJoinGate::Draw();
             CChat::Draw();
             CChat::DrawInput();
 

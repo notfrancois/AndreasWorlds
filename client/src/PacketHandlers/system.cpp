@@ -89,6 +89,7 @@ PACKET_HANDLER(ePacketType::PLAYER_HANDSHAKE, Packets::System::PlayerHandshake* 
     CNetworkPedManager::ResetIdAllocator();
     CNetworkObjectManager::ResetIdAllocator();
 
+    CLocalPlayer::m_bIsHost = false;
     CNetwork::m_bAuthenticated = true;
     CPlayerSkin::SendLocal();
     CPatch::RevertTemporaryPatches();
