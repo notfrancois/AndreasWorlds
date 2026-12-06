@@ -18,7 +18,13 @@ static void HandleSkin(const std::wstring& args)
     const bool parsed = end != args.c_str() && *end == L'\0';
     if (!parsed || model < 0 || model > SkinId::MAX || !CPlayerSkin::IsAvailable(static_cast<uint16_t>(model)))
     {
-        CChat::AddMessage("%s{e8b86d}No such skin. Use 0 for CJ or 7 to %d.", kTag, SkinId::MAX);
+        CChat::AddMessage("%s{e8b86d}No such skin. Use 0 for CJ or a ped id from data\\peds.ide.", kTag);
+        return;
+    }
+
+    if (CTheScripts::OnAMissionFlag && CTheScripts::ScriptSpace[CTheScripts::OnAMissionFlag])
+    {
+        CChat::AddMessage("%s{e8b86d}Change your skin between missions.", kTag);
         return;
     }
 

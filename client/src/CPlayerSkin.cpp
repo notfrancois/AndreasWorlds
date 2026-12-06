@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "CPlayerSkin.h"
 #include "CConfigLoader.h"
+#include "CPedModelInfo.h"
 
 bool CPlayerSkin::IsAvailable(uint16_t model)
 {
@@ -35,6 +36,10 @@ bool CPlayerSkin::Apply(CPlayerPed* pPed, uint16_t model)
     pPed->DeleteRwObject();
     pPed->SetModelIndex(model);
     CStreaming::SetModelIsDeletable(model);
+
+    const auto* pPedInfo = static_cast<CPedModelInfo*>(CModelInfo::GetModelInfo(model));
+    const bool female = pPedInfo->m_nPedType == PED_TYPE_CIVFEMALE || pPedInfo->m_nPedType == PED_TYPE_PROSTITUTE;
+    pPed->m_pedSpeech.m_nVoiceGender = female ? 1 : 0;
     return true;
 }
 
