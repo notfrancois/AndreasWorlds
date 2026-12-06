@@ -85,13 +85,7 @@ PACKET_HANDLER(ePacketType::REBUILD_PLAYER, Packets::Players::RebuildPlayer* pRe
 
 PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSkin, CNetworkPlayer* pNetworkPlayer)
 {
-    if (pPlayerSkin->model == pNetworkPlayer->m_nSkin)
-    {
-        return;
-    }
-
-    pNetworkPlayer->m_nSkin = pPlayerSkin->model;
-    pPlayerSkin->senderPlayerid = pNetworkPlayer->m_playerId;
-    GetPacketFactory().SendToAll(*pPlayerSkin, pNetworkPlayer);
+    pNetworkPlayer->m_skin.Submit(pPlayerSkin->model);
+    pNetworkPlayer->RelaySkin();
 }
 

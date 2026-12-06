@@ -26,7 +26,8 @@ RUN g++ $TESTFLAGS tests/wire_tests.cpp -o /out/wire_tests \
     && g++ $TESTFLAGS tests/query_tests.cpp -o /out/query_tests \
     && g++ $TESTFLAGS tests/access_tests.cpp server/src/Access/CJoinGuard.cpp -o /out/access_tests \
     && g++ $TESTFLAGS tests/world_tests.cpp server/src/WorldSave/CWorldSaveStore.cpp server/src/WorldSave/CWorldSaveUpload.cpp -o /out/world_tests \
-    && cd /tmp && for t in wire query access world; do /out/${t}_tests || exit 1; done
+    && g++ $TESTFLAGS tests/skin_tests.cpp -o /out/skin_tests \
+    && cd /tmp && for t in wire query access world skin; do /out/${t}_tests || exit 1; done
 
 FROM debian:trixie-slim
 

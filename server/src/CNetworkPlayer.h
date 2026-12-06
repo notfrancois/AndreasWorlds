@@ -8,6 +8,7 @@
 #include <network/ids.h>
 #include <network/packets/players.h>
 #include <CPedClothesDesc.h>
+#include "CSkinThrottle.h"
 class CNetworkPed;
 class CNetworkPlayer
 {
@@ -24,7 +25,7 @@ public:
     vehicleid_t m_vehicleId{};
     bool m_bCorrectVersion = false;
     float m_afStats[14]{};
-    uint16_t m_nSkin = SkinId::CJ;
+    CSkinThrottle m_skin{};
     Packets::Players::PlayerPlaceWaypoint m_waypointState{};
     CPedClothesDesc m_pPedClothesDesc{};
 
@@ -36,6 +37,7 @@ public:
     std::vector<CNetworkPed*> m_vPedClaims;
 
     void RemoveFromVehicle();
+    void RelaySkin();
 
     ~CNetworkPlayer();
 };

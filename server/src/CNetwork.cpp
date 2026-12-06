@@ -44,6 +44,10 @@ bool CNetwork::Init(unsigned short port)
     {
         CServerTime::Update();
         CRTTBroadcastManager::Update();
+        for (auto* pNetworkPlayer : CNetworkPlayerManager::m_pPlayers)
+        {
+            pNetworkPlayer->RelaySkin();
+        }
 
         while (enet_host_service(pENetHost, &eNetEvent, 1) > 0)
         {
@@ -241,11 +245,11 @@ void CNetwork::HandlePlayerConnected(ENetPeer* pENetPeer, Packets::System::Playe
             GetPacketFactory().Send(rebuildPacket, pNewNetworkPlayer);
         }
 
-        if (i->m_nSkin != SkinId::CJ)
+        if (i->m_skin.Visible() != SkinId::CJ)
         {
             Packets::Players::PlayerSkin skinPacket{};
             skinPacket.senderPlayerid = i->m_playerId;
-            skinPacket.model = i->m_nSkin;
+            skinPacket.model = i->m_skin.Visible();
             GetPacketFactory().Send(skinPacket, pNewNetworkPlayer);
         }
 

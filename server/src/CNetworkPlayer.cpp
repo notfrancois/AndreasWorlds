@@ -6,6 +6,18 @@ CNetworkPlayer::CNetworkPlayer(ENetPeer* peer, playerid_t playerid)
     m_playerId = playerid;
 }
 
+void CNetworkPlayer::RelaySkin()
+{
+    Packets::Players::PlayerSkin packet{};
+    if (!m_skin.Take(g_serverTime, packet.model))
+    {
+        return;
+    }
+
+    packet.senderPlayerid = m_playerId;
+    GetPacketFactory().SendToAll(packet, this);
+}
+
 std::string CNetworkPlayer::GetName()
 {
     if (m_Name[0])
