@@ -1,6 +1,7 @@
 #include "CEntryExitMarkerSync.h"
 #include "CRadarSync.h"
 #include "COnscreenTimerSync.h"
+#include "CPlayerSkin.h"
 #include "network/packet_types.h"
 #include "network/packets/system.h"
 #include "stdafx.h"
@@ -89,6 +90,7 @@ PACKET_HANDLER(ePacketType::PLAYER_HANDSHAKE, Packets::System::PlayerHandshake* 
     CNetworkObjectManager::ResetIdAllocator();
 
     CNetwork::m_bAuthenticated = true;
+    CPlayerSkin::SendLocal();
     CPatch::RevertTemporaryPatches();
     logger::info("Authenticated, playerid %s", to_string(pPlayerHandshake->yourid).c_str());
 }

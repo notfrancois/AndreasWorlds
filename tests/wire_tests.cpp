@@ -6,6 +6,7 @@
 #include <utility>
 #include <vector>
 
+#include "network/skin_id.h"
 #include "network/wide_text.h"
 
 static int g_failures = 0;
@@ -36,13 +37,25 @@ struct WideTextMessage
     }
 };
 
+struct SkinMessage
+{
+    uint16_t model = SkinId::CJ;
+
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        return SkinId::Serialize(stream, model);
+    }
+};
+
 struct WireBuffer
 {
     alignas(4) uint8_t bytes[64]{};
     int length = 0;
 };
 
-static bool Write(WideTextMessage& message, WireBuffer& out)
+template <typename Message>
+static bool Write(Message& message, WireBuffer& out)
 {
     serialize::WriteStream writer(out.bytes, sizeof(out.bytes));
     if (!message.Serialize(writer))
@@ -54,7 +67,8 @@ static bool Write(WideTextMessage& message, WireBuffer& out)
     return true;
 }
 
-static bool Read(const WireBuffer& in, int length, WideTextMessage& message)
+template <typename Message>
+static bool Read(const WireBuffer& in, int length, Message& message)
 {
     serialize::ReadStream reader(in.bytes, length);
     return message.Serialize(reader);
@@ -124,6 +138,34 @@ static void TestTruncatedRead()
     CHECK(!Read(wire, 3, back));
 }
 
+static void TestSkinRoundTrip()
+{
+    for (const uint16_t model : {SkinId::CJ, static_cast<uint16_t>(7), SkinId::MAX})
+    {
+        SkinMessage message{};
+        message.model = model;
+
+        WireBuffer wire{};
+        CHECK(Write(message, wire));
+
+        SkinMessage back{};
+        back.model = 1;
+        CHECK(Read(wire, wire.length, back));
+        CHECK(back.model == model);
+    }
+}
+
+static void TestSkinOutOfRange()
+{
+    WireBuffer wire{};
+    serialize::WriteStream writer(wire.bytes, sizeof(wire.bytes));
+    CHECK(writer.SerializeBits(SkinId::MAX + 1, 9));
+    writer.Flush();
+
+    SkinMessage back{};
+    CHECK(!Read(wire, writer.GetBytesProcessed(), back));
+}
+
 #if WCHAR_MAX <= 0xFFFF
 struct LegacyMessage
 {
@@ -166,6 +208,8 @@ int main()
         {"utf-16 units", TestUtf16Units},
         {"unterminated text", TestUnterminatedText},
         {"truncated read", TestTruncatedRead},
+        {"skin round trip", TestSkinRoundTrip},
+        {"skin out of range", TestSkinOutOfRange},
 #if WCHAR_MAX <= 0xFFFF
         {"legacy windows layout", TestMatchesLegacyWindowsLayout},
 #endif

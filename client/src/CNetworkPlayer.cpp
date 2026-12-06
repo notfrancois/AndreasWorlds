@@ -3,6 +3,7 @@
 #include <CCarEnterExit.h>
 #include <CTaskSimpleCarSetPedInAsPassenger.h>
 #include <CTaskComplexEnterCarAsPassenger.h>
+#include "CPlayerSkin.h"
 
 CNetworkPlayer::~CNetworkPlayer()
 {
@@ -46,7 +47,10 @@ void CNetworkPlayer::CreatePed(CVector position)
 
     *m_pPed->m_pPlayerData->m_pPedClothesDesc = m_pPedClothesDesc;
 
-    CClothes::RebuildPlayer(m_pPed, false);
+    if (!CPlayerSkin::Apply(m_pPed, m_nSkin))
+    {
+        CClothes::RebuildPlayer(m_pPed, false);
+    }
 
     // THIS IS AN EXPERIMENTAL SOLUTION FOR THE 0x4D68BA CRASH
     m_pPed->m_bStreamingDontDelete = true;

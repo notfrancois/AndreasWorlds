@@ -2,6 +2,7 @@
 #include "CConfigLoader.h"
 #include "CCustomMenuManager.h"
 #include "CLaunchArgs.h"
+#include "CPlayerSkin.h"
 
 void CConfigLoader::BuildPath()
 {
@@ -64,6 +65,8 @@ void CConfigLoader::Load()
     GetPrivateProfileString(CONFIG_SECTION.c_str(), "ip", "", CNetwork::m_IpAddress, 16, ms_sDataPath.c_str());
     CNetwork::m_nPort =
         GetPrivateProfileInt(CONFIG_SECTION.c_str(), "port", Config::DEFAULT_PORT, ms_sDataPath.c_str());
+    const UINT skin = GetPrivateProfileInt(CONFIG_SECTION.c_str(), "skin", SkinId::CJ, ms_sDataPath.c_str());
+    CPlayerSkin::ms_nLocalSkin = skin <= SkinId::MAX ? static_cast<uint16_t>(skin) : SkinId::CJ;
 
 #if DEBUG
     logger::info("CConfigLoader::Load - Name %s Address %s Port %d\n", CLocalPlayer::m_Name, CNetwork::m_IpAddress,
@@ -79,4 +82,6 @@ void CConfigLoader::Save()
     WritePrivateProfileString(CONFIG_SECTION.c_str(), "ip", CNetwork::m_IpAddress, ms_sDataPath.c_str());
     WritePrivateProfileString(
         CONFIG_SECTION.c_str(), "port", std::to_string(CNetwork::m_nPort).c_str(), ms_sDataPath.c_str());
+    WritePrivateProfileString(
+        CONFIG_SECTION.c_str(), "skin", std::to_string(CPlayerSkin::ms_nLocalSkin).c_str(), ms_sDataPath.c_str());
 }

@@ -16,6 +16,7 @@
 #include <network/eNetworkEntityType.h>
 #include <ePedBones.h>
 #include <CPedClothesDesc.h>
+#include <network/skin_id.h>
 
 // NOLINTBEGIN(readability-simplify-boolean-expr)
 // NOLINTBEGIN(readability-isolate-declaration)
@@ -467,6 +468,23 @@ private:
         serialize_object(stream, clothesDesc);
 
         return true;
+    }
+};
+
+class PlayerSkin : public Packet
+{
+    DEFINE_PACKET_TYPE(PlayerSkin, ePacketType::PLAYER_SKIN, ePacketChannel::EVENT);
+
+public:
+    SenderPlayerId senderPlayerid{};
+    uint16_t model = SkinId::CJ;
+
+private:
+    template <typename Stream>
+    bool Serialize(Stream& stream)
+    {
+        serialize_object(stream, senderPlayerid);
+        return SkinId::Serialize(stream, model);
     }
 };
 

@@ -28,6 +28,7 @@ public:
 
 	CNetworkPlayerStats m_stats{};
 	CPedClothesDesc m_pPedClothesDesc{};
+	uint16_t m_nSkin = SkinId::CJ;
 	bool m_bHasBeenConnectedBeforeMe = false;
 
 	bool m_bExtrapolating = false;

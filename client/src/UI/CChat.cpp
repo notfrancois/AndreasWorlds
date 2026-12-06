@@ -1,6 +1,7 @@
 #include "config.h"
 #include "stdafx.h"
 #include "CUnicode.h"
+#include "CChatCommands.h"
 
 std::vector<CChatMessage> CChat::m_aMessages{};
 std::vector<std::wstring> CChat::m_aPrevMessages{};
@@ -506,11 +507,14 @@ void CChat::WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 return;
             }
 
-            Packets::System::ChatMessage packet{};
-            wcscpy_s(packet.message, m_sInputText.c_str());
-            AddPlayerChatMessage(CLocalPlayer::m_Name, packet.message);
             AddPreviousMessage(m_sInputText);
-            GetPacketFactory().Send(packet);
+            if (!CChatCommands::Handle(m_sInputText))
+            {
+                Packets::System::ChatMessage packet{};
+                wcscpy_s(packet.message, m_sInputText.c_str());
+                AddPlayerChatMessage(CLocalPlayer::m_Name, packet.message);
+                GetPacketFactory().Send(packet);
+            }
 
             auto it = std::find(m_aPrevMessages.begin(), m_aPrevMessages.end(), m_sInputText);
             if (it != m_aPrevMessages.end())

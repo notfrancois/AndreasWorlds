@@ -83,6 +83,7 @@ enum class ePacketType : uint16_t
     WORLD_SAVE_UPLOAD_BEGIN,
     WORLD_SAVE_UPLOAD_RESULT,
     JOIN_PASSWORD,
+    PLAYER_SKIN,
     PACKET_ID_MAX
 };
 
@@ -108,7 +109,7 @@ extern inline const char* ePacketType_ToString(ePacketType packetType)
         "RADAR_TRACE_UPDATE", "UPDATE_ALL_RADAR_TRACES", "OBJECT_SPAWN", "OBJECT_REMOVE", "OBJECT_UPDATE",
         "OBJECT_DAMAGE_REQUEST", "OBJECT_DAMAGE", "ONSCREEN_TIMER_SYNC", "PLAYER_BUSTED",
         "WORLD_SAVE_REQUEST", "WORLD_SAVE_INFO", "WORLD_SAVE_CHUNK", "WORLD_SAVE_UPLOAD_BEGIN", "WORLD_SAVE_UPLOAD_RESULT",
-        "JOIN_PASSWORD"};
+        "JOIN_PASSWORD", "PLAYER_SKIN"};
     
     return array[(int)packetType];
 }

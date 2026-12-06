@@ -250,12 +250,27 @@ PACKET_HANDLER(ePacketType::REBUILD_PLAYER, Packets::Players::RebuildPlayer* pRe
         if (auto pPlayerPed = pNetworkPlayer->m_pPed)
         {
             *pPlayerPed->m_pPlayerData->m_pPedClothesDesc = pRebuildPlayer->clothesDesc;
-            if (pPlayerPed->m_pRwClump)
+            if (pPlayerPed->m_pRwClump && pPlayerPed->m_nModelIndex == SkinId::CJ)
             {
                 CClothes::RebuildPlayer(pPlayerPed, false);
             }
         }
 
         //CStatsSync::ApplyLocalContext();
+    }
+}
+
+PACKET_HANDLER(ePacketType::PLAYER_SKIN, Packets::Players::PlayerSkin* pPlayerSkin)
+{
+    auto pNetworkPlayer = CNetworkPlayerManager::GetPlayer(pPlayerSkin->senderPlayerid);
+    if (pNetworkPlayer == nullptr || pNetworkPlayer->m_nSkin == pPlayerSkin->model)
+    {
+        return;
+    }
+
+    pNetworkPlayer->m_nSkin = pPlayerSkin->model;
+    if (pNetworkPlayer->m_pPed)
+    {
+        pNetworkPlayer->Respawn();
     }
 }
