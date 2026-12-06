@@ -33,7 +33,7 @@ BEGIN
     EDITTEXT        IDC_CRASHLOG,6,18,360,288,ES_MULTILINE | ES_AUTOHSCROLL | ES_READONLY | WS_VSCROLL | WS_HSCROLL
     CTEXT           "Static",IDC_SAVEDTO,12,312,354,8
     PUSHBUTTON      "Save Dump (~100 MB)",IDC_SAVEDUMP,6,324,84,24
-    CTEXT           "PLEASE! share this log via a GitHub issue or on the Discord server to help improve the mod",IDC_STATIC,6,6,360,8
+    CTEXT           "This log stays on this PC. Share it in a GitHub issue to help fix the mod",IDC_STATIC,6,6,360,8
 END
 
 

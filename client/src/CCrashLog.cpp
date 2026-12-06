@@ -8,7 +8,6 @@
 #include <chrono>
 #include "../resources.h"
 #include <Psapi.h>
-#include <CCrashReporter.h>
 #pragma comment(lib, "Version.lib")
 #pragma comment(lib, "dbghelp.lib")
 
@@ -170,23 +169,36 @@ void WriteExceptionText(_EXCEPTION_POINTERS* exceptionInfo)
     }
 }
 
+static void BuildCrashPath(char* path, size_t size, const char* extension)
+{
+    const char* userDir = reinterpret_cast<const char*>(0xC92368);
+    char dir[MAX_PATH];
+    if (userDir[0] != '\0')
+    {
+        sprintf_s(dir, "%s\\CoopAndreas_crashes", userDir);
+    }
+    else
+    {
+        strcpy_s(dir, "CoopAndreas_crashes");
+    }
+    CreateDirectoryA(dir, NULL);
+
+    const tm& time = CCrashLog::ms_exceptionTime;
+    sprintf_s(path, size, "%s\\%04d-%02d-%02d_%02d-%02d-%02d.%s", dir, time.tm_year + 1900, time.tm_mon + 1,
+        time.tm_mday, time.tm_hour, time.tm_min, time.tm_sec, extension);
+}
+
 static INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam) {
     switch (message) {
     case WM_INITDIALOG:
     {
         ShowCursor(TRUE);
         SetDlgItemText(hDlg, IDC_CRASHLOG, CCrashLog::ms_szCrashMessage);
-        
-        CCrashReporter::PostCrashLog(std::string(CCrashLog::ms_szCrashMessage));
 
         if (CCrashLog::ms_bSuccessSavedLog)
         {
-            char filename[260+20] = "Crash log saved to ";
-            sprintf_s(filename, "%sCoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log", filename,
-                CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
-                CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
-            SetDlgItemText(hDlg, IDC_SAVEDTO, filename);
-        } 
+            SetDlgItemText(hDlg, IDC_SAVEDTO, ("Crash log saved to " + std::string(CCrashLog::ms_szLogPath)).c_str());
+        }
         else
         {
             SetDlgItemText(hDlg, IDC_SAVEDTO, "Failed to create a log file");
@@ -211,12 +223,8 @@ static INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
         }
         else if (LOWORD(wParam) == IDC_SAVEDUMP)
         {
-            CreateDirectoryA("CoopAndreas_crashes", NULL);
-
-            char filename[260];
-            sprintf_s(filename, "CoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.dmp",
-                CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
-                CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
+            char filename[MAX_PATH];
+            BuildCrashPath(filename, sizeof(filename), "dmp");
 
             HANDLE hFile = CreateFileA(filename, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
             if (hFile != INVALID_HANDLE_VALUE)
@@ -240,13 +248,6 @@ static INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
     {
     close_dialog:;
         EndDialog(hDlg, 0);
-        
-        // wait until the report is done or timed out
-        if (CCrashReporter::ms_bReportingEnabled && CCrashReporter::ms_bReady && CCrashReporter::ms_postThread.joinable())
-        {
-            CCrashReporter::ms_postThread.join();
-        }
-
         _exit(0);
         return (INT_PTR)TRUE;
     }
@@ -478,17 +479,13 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
     }
 
 
-    CreateDirectoryA("CoopAndreas_crashes", NULL);
+    BuildCrashPath(ms_szLogPath, sizeof(ms_szLogPath), "log");
 
-    char filename[260];
-    sprintf_s(filename, "CoopAndreas_crashes\\%04d-%02d-%02d_%02d-%02d-%02d.log",
-        CCrashLog::ms_exceptionTime.tm_year + 1900, CCrashLog::ms_exceptionTime.tm_mon + 1, CCrashLog::ms_exceptionTime.tm_mday,
-        CCrashLog::ms_exceptionTime.tm_hour, CCrashLog::ms_exceptionTime.tm_min, CCrashLog::ms_exceptionTime.tm_sec);
-
-    HANDLE hFile = CreateFileA(filename, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+    HANDLE hFile = CreateFileA(ms_szLogPath, GENERIC_WRITE, 0, NULL, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
     if (hFile != INVALID_HANDLE_VALUE)
     {
-        WriteFile(hFile, ms_szCrashMessage, strlen(ms_szCrashMessage), NULL, NULL);
+        DWORD written = 0;
+        WriteFile(hFile, ms_szCrashMessage, (DWORD)strlen(ms_szCrashMessage), &written, NULL);
         CloseHandle(hFile);
         ms_bSuccessSavedLog = true;
     }
