@@ -2,8 +2,8 @@
 
 `desktop/` is the CoopAndreas launcher: the window players open first. It
 lists their servers with live status, checks the game install, then starts
-San Andreas already pointed at the chosen world. It asks for no beta key: this
-fork dropped the key check from the launcher and the client.
+San Andreas already pointed at the chosen world. It asks for no beta key:
+neither the launcher nor the client has a key check.
 
 ![Launcher with a server selected](images/launcher-home.png)
 

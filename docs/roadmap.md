@@ -1,0 +1,180 @@
+# Roadmap
+
+What still needs co-op sync, and which story missions and side scripts are
+already adapted (`scm/`). If you are looking for something to contribute,
+also check the Issues tab.
+
+## Sync
+
+- [ ] fix proportion of the player radar blips
+- [ ] stats sync
+  - [ ] breath level bar
+  - [ ] max hp sync
+- [ ] cheat code sync
+- [ ] idle player anim sync
+- [ ] vehicle sync
+  - [ ] proper hydraulics sync
+- [ ] radio sync/fix
+- [ ] gang wars sync
+- [ ] proper parachute jump sync
+- [ ] stunt jumps collecting sync
+- [ ] chat gamepad support with on-screen keyboard
+- [ ] fire sync
+- [ ] pickup sync
+- [ ] wanted level sync
+
+## Story missions
+
+- [X] Big Smoke
+- [X] Ryder
+- [X] Tagging Up Turf
+- [X] Cleaning The Hood
+- [X] Drive-Thru
+- [X] Nines And AK's
+- [X] Drive-By
+- [X] Sweet's Girl
+- [ ] Cesar Vialpando
+- [X] OG Loc
+- [X] Running Dog
+- [ ] Wrong Side Of The Tracks
+- [ ] Just Business
+- [ ] Home Invasion
+- [ ] Catalyst
+- [ ] Robbing Uncle Sam
+- [ ] Life's A Beach
+- [ ] Madd Dogg's Rhymes
+- [ ] Management Issues
+- [ ] House Party
+- [ ] High Stakes, Low Rider
+- [ ] Burning Desire
+- [ ] Gray Imports
+- [ ] Doberman
+- [ ] Los Sepulcros
+- [ ] Reuniting The Families
+- [ ] The Green Sabre
+- [ ] Badlands
+- [ ] Tanker Commander
+- [ ] Body Harvest
+- [ ] Local Liquor Store
+- [ ] Against All Odds
+- [ ] Small Town Bank
+- [ ] Wu Zi Mu
+- [ ] Farewell, My Love...
+- [ ] Are You Going To San Fierro?
+- [ ] Wear Flowers In Your Hair
+- [ ] 555 WE TIP
+- [ ] Deconstruction
+- [ ] Air Raid
+- [ ] Supply Lines...
+- [ ] New Model Army
+- [ ] Photo Opportunity
+- [ ] Jizzy
+- [ ] T-Bone Mendez
+- [ ] Mike Toreno
+- [ ] Outrider
+- [ ] Snail Trail
+- [ ] Ice Cold Killa
+- [ ] Pier 69
+- [ ] Toreno's Last Flight
+- [ ] Mountain Cloud Boys
+- [ ] Ran Fa Li
+- [ ] Lure
+- [ ] Amphibious Assault
+- [ ] The Da Nang Thang
+- [ ] Yay Ka-Boom-Boom
+- [ ] Zeroing In
+- [ ] Test Drive
+- [ ] Customs Fast Track
+- [ ] Puncture Wounds
+- [ ] Monster
+- [ ] Highjack
+- [ ] Interdiction
+- [ ] Verdant Meadows
+- [ ] N.O.E.
+- [ ] Stowaway
+- [ ] Black Project
+- [ ] Green Goo
+- [ ] Fender Ketchup
+- [ ] Explosive Situation
+- [ ] You've Had Your Chips
+- [ ] Don Peyote
+- [ ] Architectural Espionage
+- [ ] Key To Her Heart
+- [ ] Dam And Blast
+- [ ] Cop Wheels
+- [ ] Up, Up And Away!
+- [ ] Intensive Care
+- [ ] The Meat Business
+- [ ] Fish In A Barrel
+- [ ] Misappropriation
+- [ ] Madd Dogg
+- [ ] Freefall
+- [ ] High Noon
+- [ ] Saint Mark's Bistro
+- [ ] A Home In The Hills
+- [ ] Vertical Bird
+- [ ] Home Coming
+- [ ] Beat Down On B Dup
+- [ ] Grove 4 Life
+- [ ] Cut Throat Business
+- [ ] Riot
+- [ ] Los Desperados
+- [ ] End Of The Line
+
+## Side scripts
+
+- [ ] Property purchase sync
+- [ ] Submissions
+  - [ ] Taxi driver
+  - [ ] Firefighter
+  - [ ] Vigilante
+  - [ ] Paramedic
+  - [ ] Pimp
+  - [ ] Freight Train Missions
+- [ ] Hidden races
+  - [ ] BMX
+  - [ ] NRG-500
+  - [ ] The Chiliad Challenge
+- [ ] Stadiums
+  - [ ] 8-Track
+  - [ ] Blood Bowl
+  - [ ] Dirt Track
+  - [ ] Kick Start
+- [ ] Ammu-nation challenge
+- [ ] Schools
+  - [ ] Driving school
+  - [ ] Flight school
+  - [ ] Bike school
+  - [ ] Boat school
+- [ ] Asset Missions
+  - [ ] Trucker (8 missions)
+  - [ ] Valet (5 missions)
+  - [ ] Career (7 missions)
+- [ ] Courier
+  - [ ] Los Santos - Roboi's Food Mart
+  - [ ] San Fierro - Hippy Shopper
+  - [ ] Las Venturas - Burger Shot
+- [ ] Street Racing (22)
+  - [ ] Little Loop
+  - [ ] Backroad Wanderer
+  - [ ] City Circuit
+  - [ ] Vinewood
+  - [ ] Freeway
+  - [ ] Into The Country
+  - [ ] Dirtbike Danger
+  - [ ] Bandito Country
+  - [ ] Go-Go Karting
+  - [ ] San Fierro Fastlane
+  - [ ] San Fierro Hills
+  - [ ] Country Endurance
+  - [ ] SF To LV
+  - [ ] Dam Rider
+  - [ ] Desert Tricks
+  - [ ] LV Ringroad
+  - [ ] World War Ace
+  - [ ] Barnstorming
+  - [ ] Win Military Service
+  - [ ] Chopper Checkpoint
+  - [ ] Whirly Bird Waypoint
+  - [ ] Heli Hell
+- [ ] Import / Export
