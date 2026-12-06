@@ -7,6 +7,7 @@
 static constexpr uint32_t kNoticeDurationMs = 6000;
 static constexpr char kScreenStartGame = 1;
 static constexpr uint32_t kSeedRetryMs = 3000;
+static constexpr uint32_t kSeedMaxRetries = 40;
 
 void CWorldSaveMenu::BeginConnect()
 {
@@ -14,6 +15,7 @@ void CWorldSaveMenu::BeginConnect()
     ms_bActive = true;
     ms_bWaitingForSeed = false;
     ms_nRetryAt = 0;
+    ms_nSeedRetries = 0;
     CWorldSaveFetcher::Start(CNetwork::m_IpAddress, CNetwork::m_nPort);
 }
 
@@ -94,9 +96,16 @@ void CWorldSaveMenu::WaitForSeed(CMenuManager* pMenu)
     else if (static_cast<int32_t>(now - ms_nRetryAt) >= 0)
     {
         ms_nRetryAt = 0;
+        ms_nSeedRetries++;
         CWorldSaveFetcher::Start(CNetwork::m_IpAddress, CNetwork::m_nPort);
     }
     DrawProgress(pMenu);
+}
+
+bool CWorldSaveMenu::ShouldWaitForSeed()
+{
+    const bool selfIsHost = CNetwork::m_bAuthenticated && CLocalPlayer::m_bIsHost;
+    return !selfIsHost && ms_nSeedRetries < kSeedMaxRetries;
 }
 
 void CWorldSaveMenu::Proceed(CMenuManager* pMenu, bool loadWorldSlot)
@@ -142,6 +151,7 @@ bool CWorldSaveMenu::Complete(CMenuManager* pMenu)
             return true;
         }
         case eWorldFetchState::EMPTY:
+        case eWorldFetchState::SEEDING:
             CWorldSaveSync::OnWorldLoaded(revision, autosave, true);
             SetNotice("New world: start a new game or load a save to create it.");
             Proceed(pMenu, false);
@@ -186,7 +196,7 @@ bool CWorldSaveMenu::Draw(CMenuManager* pMenu)
         return true;
     }
 
-    if (CWorldSaveFetcher::GetState() == eWorldFetchState::SEEDING)
+    if (CWorldSaveFetcher::GetState() == eWorldFetchState::SEEDING && ShouldWaitForSeed())
     {
         WaitForSeed(pMenu);
         return true;

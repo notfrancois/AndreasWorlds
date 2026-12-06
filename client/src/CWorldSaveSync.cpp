@@ -26,6 +26,10 @@ void CWorldSaveSync::OnServerInfo(const WorldSaveInfoPacket& info)
     ms_bAutosave = info.autosave;
     ms_bSeedPending = info.status == eWorldSaveStatus::EMPTY;
     ms_nSeedDueAt = GetTickCount() + kSeedDelayMs;
+    if (CLocalPlayer::m_bIsHost)
+    {
+        OnBecameHost();
+    }
 }
 
 void CWorldSaveSync::OnBecameHost()

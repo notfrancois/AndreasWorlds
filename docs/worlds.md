@@ -50,8 +50,10 @@ worlds/
   The first player to connect gets the Start Game menu and picks Load Game
   or New Game. About ten seconds after they join as host, once they are on
   foot, outside interiors, with no mission and no wanted level, the client
-  saves and uploads it as revision 1. Players who ask for the world before
-  that wait in the menu and get it as soon as it exists.
+  saves and uploads it as revision 1, even with `world_autosave = 0`: an
+  empty world has no progress to protect. Players who ask for the world
+  before that wait in the menu, up to two minutes, and get it as soon as it
+  exists; after that they get the Start Game menu as for an empty world.
 - If `world.b` is corrupt on start, the newest valid backup is used.
 
 ## Client
