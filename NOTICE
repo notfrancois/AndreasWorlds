@@ -1,0 +1,23 @@
+AndreasWorlds
+Copyright (C) 2026 AndreasWorlds contributors
+https://github.com/notfrancois/AndreasWorlds
+
+AndreasWorlds is a modified version of CoopAndreas.
+
+CoopAndreas
+Copyright (C) 2024-2026 Tornamic and the CoopAndreas contributors
+https://github.com/Tornamic/CoopAndreas
+
+The modifications started on 2026-12-05. They add persistent server-side
+worlds, a new launcher and server tooling, and rename the product from
+CoopAndreas to AndreasWorlds. The git history records every change.
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License version 3 as published by the
+Free Software Foundation. See the LICENSE file for the full text.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Third-party components in third_party/ remain under their own licenses.
