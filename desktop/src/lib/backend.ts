@@ -28,8 +28,6 @@ async function tauriBackend(): Promise<Backend> {
       const picked = await open({ directory: true, title: "Select your GTA San Andreas folder" });
       return typeof picked === "string" ? picked : null;
     },
-    betaKey: () => invoke("beta_key"),
-    setBetaKey: (key) => invoke("set_beta_key", { key }),
     launch: (serverId) => invoke("launch", { serverId }),
     openUrl: (url) => openUrl(url),
     copyText: (text) => navigator.clipboard.writeText(text),

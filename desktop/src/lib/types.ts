@@ -51,13 +51,6 @@ export interface GameStatus {
   missingFiles: string[];
 }
 
-export interface BetaKey {
-  machineId: string;
-  command: string;
-  key: string;
-  valid: boolean;
-}
-
 export interface ArtImage {
   name: string;
   url: string;
@@ -76,8 +69,6 @@ export interface Backend {
   setGameDir(dir: string): Promise<GameStatus>;
   gameArt(): Promise<ArtImage[]>;
   pickGameDir(): Promise<string | null>;
-  betaKey(): Promise<BetaKey>;
-  setBetaKey(key: string): Promise<BetaKey>;
   launch(serverId: string): Promise<void>;
   openUrl(url: string): Promise<void>;
   copyText(text: string): Promise<void>;

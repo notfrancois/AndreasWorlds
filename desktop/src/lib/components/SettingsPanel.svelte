@@ -3,11 +3,8 @@
   import { shortPath } from "../format";
   import Icon from "./Icon.svelte";
 
-  const DISCORD_URL = "https://discord.gg/Z3ugSgFJMU";
   const REPO_URL = "https://github.com/notfrancois/CoopAndreas";
 
-  let keyDraft = $state(launcher.key?.key ?? "");
-  let copied = $state(false);
   let checking = $state(false);
 
   const exeText = $derived.by(() => {
@@ -22,21 +19,6 @@
         return "gta_sa.exe not found in this folder";
     }
   });
-
-  async function copyCommand() {
-    if (!launcher.key) {
-      return;
-    }
-    await launcher.copy(launcher.key.command);
-    copied = true;
-    setTimeout(() => (copied = false), 1600);
-  }
-
-  async function saveKey() {
-    checking = true;
-    await launcher.setBetaKey(keyDraft);
-    checking = false;
-  }
 
   async function redetect() {
     checking = true;
@@ -95,47 +77,6 @@
     <section>
       <div class="section-head">
         <span class="num gothic">2</span>
-        <div>
-          <h3>Beta key</h3>
-          <p>Alpha builds need a free key. Send this command to the bot in the CoopAndreas Discord.</p>
-        </div>
-      </div>
-      <div class="command">
-        <span class="cond">{launcher.key?.command ?? "/gen"}</span>
-        <button class="btn bare" onclick={copyCommand}>
-          <Icon name={copied ? "check" : "copy"} size={14} />{copied ? "Copied" : "Copy"}
-        </button>
-      </div>
-      <button class="link" onclick={() => launcher.open(DISCORD_URL)}>
-        Open the CoopAndreas Discord <Icon name="external" size={13} />
-      </button>
-      <label class="field">
-        <span class="label">Key from the bot</span>
-        <span class="key-row">
-          <input
-            class="input cond"
-            class:invalid={!!keyDraft && launcher.key?.key === keyDraft.trim() && !launcher.keyReady}
-            bind:value={keyDraft}
-            maxlength="10"
-            spellcheck="false"
-            placeholder="10 characters"
-            onkeydown={(event) => event.key === "Enter" && saveKey()}
-          />
-          <button class="btn solid" disabled={checking || keyDraft.trim() === launcher.key?.key} onclick={saveKey}>
-            Verify
-          </button>
-        </span>
-        {#if launcher.keyReady}
-          <span class="hint ok"><span class="dot good"></span>Key matches this PC</span>
-        {:else if launcher.key?.key}
-          <span class="hint bad">This key belongs to another PC or has a typo.</span>
-        {/if}
-      </label>
-    </section>
-
-    <section>
-      <div class="section-head">
-        <span class="num gothic">3</span>
         <div>
           <h3>Launcher</h3>
           <p>Keep the game as light as possible on older PCs.</p>
@@ -290,22 +231,9 @@
     opacity: 0.35;
   }
 
-  .row,
-  .key-row {
+  .row {
     display: flex;
     gap: 8px;
-  }
-
-  .command {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 6px 6px 12px;
-    background: var(--ink);
-    color: var(--paper);
-    font-size: 17px;
-    --fg: var(--paper);
-    --bg: var(--ink);
   }
 
   .link {
@@ -321,13 +249,6 @@
 
   .link:hover {
     color: var(--accent);
-  }
-
-  .hint.ok {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    opacity: 1;
   }
 
   .toggle {

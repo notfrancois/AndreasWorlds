@@ -90,12 +90,6 @@
           ? "Game found, build not verified"
           : "Game folder needs attention"}
     </button>
-    <button class="check" onclick={() => (launcher.settingsOpen = true)}>
-      <span class="box" class:ok={launcher.keyReady}>
-        <Icon name={launcher.keyReady ? "check" : "alert"} size={12} />
-      </span>
-      {launcher.keyReady ? "Beta key verified" : "Beta key missing"}
-    </button>
   </footer>
 </aside>
 

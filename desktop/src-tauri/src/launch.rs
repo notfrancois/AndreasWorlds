@@ -1,6 +1,6 @@
 use crate::game::{self, GAME_EXE};
+use crate::query;
 use crate::settings::{is_valid_nickname, is_valid_password, Settings};
-use crate::{beta, query};
 use std::path::Path;
 use std::process::Command;
 
@@ -25,18 +25,9 @@ pub fn plan(settings: &Settings, server_id: &str) -> Result<LaunchPlan, String> 
         return Err("The game folder is not ready. Open settings to fix it.".into());
     }
 
-    let key = beta::load()?;
-    if !key.is_valid() {
-        return Err("Your beta key does not match this PC. Check it in settings.".into());
-    }
-
     let endpoint = query::resolve(&server.address)?;
     let mut args: Vec<String> = vec![
         "--coop".into(),
-        "-id".into(),
-        key.machine_id().into(),
-        "-serial".into(),
-        key.key().into(),
         "-connect".into(),
         endpoint.to_string(),
         "-nick".into(),

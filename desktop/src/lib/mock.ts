@@ -1,4 +1,4 @@
-import type { ArtImage, Backend, BetaKey, GameStatus, ServerStatus, Settings } from "./types";
+import type { ArtImage, Backend, GameStatus, ServerStatus, Settings } from "./types";
 
 const now = () => Math.floor(Date.now() / 1000);
 
@@ -67,8 +67,6 @@ let settings: Settings = {
   ],
 };
 
-let key: BetaKey = { machineId: "7F3A9C21", command: "/gen 7F3A9C21", key: "a7Kd2Qx9Lm", valid: true };
-
 const game: GameStatus = { dir: settings.gameDir, exe: "ok", modInstalled: true, missingFiles: [] };
 
 const previews = import.meta.glob<string>("../../preview-art/*.{jpg,jpeg,png,webp}", {
@@ -115,7 +113,6 @@ export function mockBackend(): Backend {
   const params = new URLSearchParams(location.search);
   if (params.has("fresh")) {
     settings = { ...settings, nickname: "", servers: [], selectedServer: null };
-    key = { ...key, key: "", valid: false };
     game.exe = "missing";
     game.modInstalled = false;
     game.missingFiles = ["gta_sa.exe", "CoopAndreasSA.dll", "eax.dll"];
@@ -140,11 +137,6 @@ export function mockBackend(): Backend {
       return delay({ ...game });
     },
     pickGameDir: () => delay("C:\\Program Files (x86)\\Rockstar Games\\GTA San Andreas"),
-    betaKey: () => delay({ ...key }),
-    setBetaKey: async (value) => {
-      key = { ...key, key: value, valid: value.length === 10 };
-      return delay({ ...key }, 80);
-    },
     launch: () => delay(undefined, 900),
     openUrl: async (url) => {
       window.open(url, "_blank");

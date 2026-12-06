@@ -1,7 +1,7 @@
 import { createBackend } from "./backend";
 import { isValidNickname } from "./format";
 import { DEFAULT_PALETTE, extractPalette, type Palette } from "./palette";
-import type { AppInfo, ArtImage, Backend, BetaKey, GameStatus, ServerEntry, ServerStatus, Settings } from "./types";
+import type { AppInfo, ArtImage, Backend, GameStatus, ServerEntry, ServerStatus, Settings } from "./types";
 
 export type DialogState = { mode: "add" } | { mode: "edit"; id: string } | null;
 
@@ -48,7 +48,6 @@ class Launcher {
   statuses = $state<Record<string, ServerStatus>>({});
   probing = $state<Record<string, boolean>>({});
   game = $state<GameStatus | null>(null);
-  key = $state<BetaKey | null>(null);
   launching = $state(false);
   launched = $state(false);
   notice = $state<{ tone: "bad" | "good"; text: string } | null>(null);
@@ -65,16 +64,12 @@ class Launcher {
     this.game !== null && (this.game.exe === "ok" || this.game.exe === "unknown") && this.game.modInstalled,
   );
   gameVerified = $derived(this.gameReady && this.game?.exe === "ok");
-  keyReady = $derived(this.key?.valid === true);
   nicknameReady = $derived(isValidNickname(this.settings.nickname));
-  setupDone = $derived(this.gameReady && this.keyReady);
+  setupDone = $derived(this.gameReady);
 
   blocker = $derived.by((): string | null => {
     if (!this.gameReady) {
       return "Point the launcher at your GTA San Andreas 1.0 US folder";
-    }
-    if (!this.keyReady) {
-      return "Add your beta key in settings";
     }
     if (!this.nicknameReady) {
       return "Pick a nickname: letters, digits, _ [ ]";
@@ -109,16 +104,14 @@ class Launcher {
   async init(): Promise<void> {
     try {
       this.backend = await createBackend();
-      const [info, settings, game, key] = await Promise.all([
+      const [info, settings, game] = await Promise.all([
         this.backend.appInfo(),
         this.backend.loadSettings(),
         this.backend.detectGame(),
-        this.backend.betaKey(),
       ]);
       this.info = info;
       this.settings = settings;
       this.game = game;
-      this.key = key;
       if (!this.selected && settings.servers.length > 0) {
         this.settings.selectedServer = sortServers(settings.servers)[0].id;
       }
@@ -276,12 +269,6 @@ class Launcher {
     if (this.backend) {
       this.game = await this.backend.detectGame();
       void this.loadArt();
-    }
-  }
-
-  async setBetaKey(value: string): Promise<void> {
-    if (this.backend) {
-      this.key = await this.backend.setBetaKey(value.trim());
     }
   }
 

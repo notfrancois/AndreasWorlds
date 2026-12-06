@@ -11,13 +11,6 @@
       cta: "Game folder",
     },
     {
-      done: launcher.keyReady,
-      title: "Unlock the alpha",
-      text: "A free beta key from the CoopAndreas Discord bot.",
-      action: () => (launcher.settingsOpen = true),
-      cta: "Beta key",
-    },
-    {
       done: launcher.servers.length > 0,
       title: "Join your crew",
       text: "Add the server that keeps your story.",

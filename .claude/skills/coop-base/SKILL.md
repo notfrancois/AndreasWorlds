@@ -25,7 +25,7 @@ everyone loads it on join, and the host's saves land back on the server.
 - `desktop/`: the launcher players use. Tauri 2 (Rust, `desktop/src-tauri`)
   with a Svelte 5 + TypeScript UI (`desktop/src`). It queries servers over
   the raw UDP status query (`shared/server_query.h`, `docs/server-query.md`)
-  and starts `gta_sa.exe --coop -id -serial -connect -nick`. `npm run dev`
+  and starts `gta_sa.exe --coop -connect -nick [-password]`. `npm run dev`
   previews the UI in a browser with a mock backend.
 - `launcher/`: the old Win32 launcher, kept until the new one ships.
 - `scm/`: mission scripts for Sanny Builder 4 with the opcodes in `sdk/`.

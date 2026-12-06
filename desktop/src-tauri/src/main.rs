@@ -1,7 +1,6 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod art;
-mod beta;
 mod game;
 mod launch;
 mod query;
@@ -106,16 +105,6 @@ async fn game_art_image(state: State<'_, AppState>, index: usize) -> Result<taur
 }
 
 #[tauri::command]
-fn beta_key() -> Result<beta::BetaKey, String> {
-    beta::load()
-}
-
-#[tauri::command]
-fn set_beta_key(key: String) -> Result<beta::BetaKey, String> {
-    beta::save(&key)
-}
-
-#[tauri::command]
 async fn launch(state: State<'_, AppState>, server_id: String) -> Result<(), String> {
     let snapshot = state.snapshot();
     let id = server_id.clone();
@@ -163,8 +152,6 @@ fn main() {
             set_game_dir,
             game_art,
             game_art_image,
-            beta_key,
-            set_beta_key,
             launch,
             quit
         ])
