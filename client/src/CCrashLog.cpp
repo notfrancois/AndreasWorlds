@@ -175,11 +175,11 @@ static void BuildCrashPath(char* path, size_t size, const char* extension)
     char dir[MAX_PATH];
     if (userDir[0] != '\0')
     {
-        sprintf_s(dir, "%s\\CoopAndreas_crashes", userDir);
+        sprintf_s(dir, "%s\\AndreasWorlds_crashes", userDir);
     }
     else
     {
-        strcpy_s(dir, "CoopAndreas_crashes");
+        strcpy_s(dir, "AndreasWorlds_crashes");
     }
     CreateDirectoryA(dir, NULL);
 
@@ -279,7 +279,7 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
 
     CCore::gvm.Detect();
     CCore::gvm.GetVersionText(ms_szCrashMessage);
-    WriteDumpf(", CoopAndreas v%s %s %s", COOPANDREAS_VERSION, __DATE__, __TIME__);
+    WriteDumpf(", AndreasWorlds v%s %s %s", ANDREASWORLDS_VERSION, __DATE__, __TIME__);
 
     WriteDumpf("\r\nUnhandled exception at 0x%p in %s", (void*)exceptionAddress, moduleName);
     if (baseAddress)
@@ -490,7 +490,7 @@ LONG __stdcall CCrashLog::ExceptionHandler(_EXCEPTION_POINTERS* exceptionInfo) {
         ms_bSuccessSavedLog = true;
     }
 
-    HMODULE instance = GetModuleHandle("CoopAndreasSA.dll");
+    HMODULE instance = GetModuleHandle("AndreasWorlds.dll");
     if (instance)
     {
         DialogBoxParam(instance, MAKEINTRESOURCE(IDD_CRASHREPORT), 0, DialogProc, 0);

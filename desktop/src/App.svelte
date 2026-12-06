@@ -54,7 +54,7 @@
     {/if}
   {:else}
     <div class="state" aria-label="Loading">
-      <span class="gothic boot">CoopAndreas</span>
+      <span class="gothic boot">AndreasWorlds</span>
     </div>
   {/if}
 </div>

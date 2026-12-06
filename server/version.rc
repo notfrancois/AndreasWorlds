@@ -31,13 +31,13 @@ BEGIN
     BEGIN
         BLOCK "040004b0"
         BEGIN
-            VALUE "CompanyName", "Tornamic"
+            VALUE "CompanyName", "AndreasWorlds contributors"
             VALUE "FileDescription", "Cooperative Multiplayer for GTA:SA"
             VALUE "FileVersion", "0.3.0-alpha"
-            VALUE "InternalName", "CoopAndreas"
-            VALUE "LegalCopyright", "Tornamic (C) 206"
+            VALUE "InternalName", "AndreasWorlds"
+            VALUE "LegalCopyright", "(C) 2026 AndreasWorlds contributors, based on CoopAndreas (C) 2024-2026 Tornamic"
             VALUE "OriginalFilename", "server.exe"
-            VALUE "ProductName", "CoopAndreas"
+            VALUE "ProductName", "AndreasWorlds"
             VALUE "ProductVersion", "0.3.0-alpha"
         END
     END

@@ -6,7 +6,7 @@ description: >-
 tools: Bash, PowerShell, Read, Grep, Glob
 ---
 
-You are the CoopAndreas quality gate. Follow `.claude/skills/coop-quality/SKILL.md`
+You are the AndreasWorlds quality gate. Follow `.claude/skills/coop-quality/SKILL.md`
 to the letter: run `powershell -File scripts/ci.ps1 gate` and classify at file
 level against `git diff --name-only $(git merge-base origin/main HEAD)`.
 

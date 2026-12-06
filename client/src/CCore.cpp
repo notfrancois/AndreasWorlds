@@ -26,8 +26,8 @@ void InitWndProc()
 {
     HWND hWnd = *(HWND*)0xC97C1C;
 
-    SetWindowTextW(hWnd, L"CoopAndreas");
-    RsGlobal.appName = "CoopAndreas";
+    SetWindowTextW(hWnd, L"AndreasWorlds");
+    RsGlobal.appName = "AndreasWorlds";
 
     if (hWnd)
     {
@@ -93,7 +93,7 @@ void CCore::Init()
         CDiscordRPC::Destroy();
         CNetwork::Disconnect();
     };
-    semver_parse(COOPANDREAS_VERSION, &CCore::Version);
+    semver_parse(ANDREASWORLDS_VERSION, &CCore::Version);
 }
 
 void CCore::AllocateConsole()

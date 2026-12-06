@@ -9,15 +9,15 @@ description: >-
 
 ## What this is
 
-CoopAndreas is a story-mode co-op mod for GTA San Andreas. This repo is the
-`notfrancois/CoopAndreas` fork of `Tornamic/CoopAndreas`. The fork adds
+AndreasWorlds is a story-mode co-op mod for GTA San Andreas. This repo is the
+`notfrancois/AndreasWorlds` fork of `Tornamic/CoopAndreas`. The fork adds
 persistent server-side worlds ("Minecraft-style"): the server owns the save,
 everyone loads it on join, and the host's saves land back on the server.
 
 ## The real stack
 
 - C++17, x86 only, MSVC through xmake (`xmake.lua` at the root).
-- `client/`: `CoopAndreasSA.dll`, injected into `gta_sa.exe` **1.0 US** by
+- `client/`: `AndreasWorlds.dll`, injected into `gta_sa.exe` **1.0 US** by
   `proxy/` (a fake `eax.dll`). Hooks through plugin-sdk (`third_party/plugin-sdk`)
   and `patch::RedirectCall`/`RedirectJump`.
 - `server/`: standalone ENet UDP server, port 6767, 8 players.
@@ -59,10 +59,10 @@ everyone loads it on join, and the host's saves land back on the server.
 
 ## Fork policy
 
-- `origin` is `notfrancois/CoopAndreas`; `upstream` is Tornamic, fetch only.
+- `origin` is `notfrancois/AndreasWorlds`; `upstream` is Tornamic, fetch only.
 - Sync: `git fetch upstream; git merge upstream/main` on a `chore/sync-upstream-*` branch.
 - Fork features live in new files where possible so upstream merges stay clean.
-- Pull requests target `notfrancois/CoopAndreas`. Never open one against
+- Pull requests target `notfrancois/AndreasWorlds`. Never open one against
   Tornamic unless the user asks for it.
 
 ## Verification

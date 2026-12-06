@@ -43,10 +43,10 @@ bool bBeenConnected;
 bool lastOnMissionFlag;
 uint32_t startTime;
 
-class CoopAndreas
+class AndreasWorlds
 {
 public:
-    CoopAndreas()
+    AndreasWorlds()
     {
         Events::gameProcessEvent.before += []
         {
@@ -257,7 +257,7 @@ public:
             if (FrontEndMenuManager.m_bPrefsShowHud && CCore::Version.stage != SEMVER_STAGE_RELEASE)
             {
                 CDXFont::Draw(0, RsGlobal.maximumHeight - CDXFont::m_fFontSize,
-                    std::string("CoopAndreas " + std::string(COOPANDREAS_VERSION)).c_str(),
+                    ("AndreasWorlds " + std::string(ANDREASWORLDS_VERSION)).c_str(),
                     D3DCOLOR_ARGB(255, 160, 160, 160));
             }
 
@@ -525,4 +525,4 @@ public:
         };
         CCore::Init();
     };
-} CoopAndreasPlugin;
+} AndreasWorldsPlugin;

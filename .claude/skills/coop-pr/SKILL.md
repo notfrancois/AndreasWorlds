@@ -14,7 +14,7 @@ disable-model-invocation: true
 ## Branch
 
 `feature|fix|chore|refactor/<slug>` in lowercase, from `main` back to `main`
-of `notfrancois/CoopAndreas`. When the work has an issue, its number leads:
+of `notfrancois/AndreasWorlds`. When the work has an issue, its number leads:
 `feature/12-world-backups`.
 
 ## Commits
@@ -37,7 +37,7 @@ previous branch) and list their order in each body.
 
 ## Close
 
-1. `gh pr create --repo notfrancois/CoopAndreas` with the template filled and
+1. `gh pr create --repo notfrancois/AndreasWorlds` with the template filled and
    the title equal to the main commit's subject.
 2. Reread the published PR.
 3. Offer the CI watch loop: `/loop 3m watch the PR's CI`.

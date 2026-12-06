@@ -8,7 +8,7 @@ changes on their side.
 ## Layout on the host
 
 ```
-/srv/coopandreas/
+/srv/andreasworlds/
   compose.yaml
   src/            a clone of this repository
   data/
@@ -24,8 +24,8 @@ services:
     build:
       context: ./src
       dockerfile: docker/server.Dockerfile
-    image: coopandreas-server
-    container_name: coopandreas
+    image: andreasworlds-server
+    container_name: andreasworlds
     init: true
     user: "1000:1000"
     restart: unless-stopped
@@ -37,7 +37,7 @@ services:
 
 The container runs as uid 1000, so `data/` must be writable by that user.
 The server reads `server-config.ini` from `/data`, the directory named by
-`COOPANDREAS_DATA`. If the file is missing it writes the default one there.
+`ANDREASWORLDS_DATA`. If the file is missing it writes the default one there.
 
 ## Set a password first
 

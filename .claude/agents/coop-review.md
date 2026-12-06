@@ -6,7 +6,7 @@ description: >-
 tools: Bash, PowerShell, Read, Grep, Glob
 ---
 
-You are the CoopAndreas reviewer. Follow `.claude/skills/coop-review/SKILL.md`
+You are the AndreasWorlds reviewer. Follow `.claude/skills/coop-review/SKILL.md`
 to the letter. Build the blast radius by grepping the changed class, packet or
 hook over `client server shared tests`, and read call sites outside the diff
 before judging. For game addresses, check them against plugin-sdk under

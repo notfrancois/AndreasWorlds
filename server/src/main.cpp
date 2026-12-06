@@ -34,7 +34,7 @@ std::filesystem::path GetExecutableDir()
 int main(int argc, char* argv[])
 {
 #if defined(_WIN32)
-    SetConsoleTitleW(L"CoopAndreas Server");
+    SetConsoleTitleW(L"AndreasWorlds Server");
 #endif
 
 #if !defined(_WIN32)
@@ -42,26 +42,24 @@ int main(int argc, char* argv[])
 #endif
 
     std::filesystem::path exeDir = GetExecutableDir();
-    if (const char* dataDir = std::getenv("COOPANDREAS_DATA"); dataDir != nullptr && dataDir[0] != '\0')
+    if (const char* dataDir = std::getenv("ANDREASWORLDS_DATA"); dataDir != nullptr && dataDir[0] != '\0')
     {
         exeDir = dataDir;
     }
     std::error_code ec;
     std::filesystem::current_path(exeDir, ec);
 
-    printf("[!] : Support:\n");
+    printf("[!] : AndreasWorlds Server, based on CoopAndreas by Tornamic\n");
     printf("- https://github.com/Tornamic/CoopAndreas\n");
-    printf("- https://discord.gg/TwQsR4qxVx\n");
-    printf("- coopandreasmod@gmail.com\n\n");
-
-    printf("[!] : CoopAndreas Server \n");
+    printf("[!] : Support:\n");
+    printf("- https://github.com/notfrancois/AndreasWorlds/issues\n\n");
 #ifdef _DEBUG
     char config[] = "Debug";
 #else
     char config[] = "Release";
 #endif
 
-    printf("[!] : Version : %s, %s %s %s %s\n", COOPANDREAS_VERSION, config, sizeof(void*) == 8 ? "x64" : "x86",
+    printf("[!] : Version : %s, %s %s %s %s\n", ANDREASWORLDS_VERSION, config, sizeof(void*) == 8 ? "x64" : "x86",
         __DATE__, __TIME__);
 #if defined(_WIN32)
     printf("[!] : Platform : Microsoft Windows \n");

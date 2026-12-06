@@ -398,9 +398,9 @@ bool IsFileExistsInModuleDir(const char* relativePath)
     return (attrs != INVALID_FILE_ATTRIBUTES) && !(attrs & FILE_ATTRIBUTE_DIRECTORY);
 }
 
-const char aScriptDir[] = "CoopAndreas";
-const char aScriptPath[] = "CoopAndreas\\main.scm";
-const char aImgPath[] = "CoopAndreas\\script.img";
+const char aScriptDir[] = "AndreasWorlds";
+const char aScriptPath[] = "AndreasWorlds\\main.scm";
+const char aImgPath[] = "AndreasWorlds\\script.img";
 
 uintptr_t CStreaming__AddImageToList_ptr = 0x0;
 uint32_t CStreaming__AddImageToList_Hook(const char* fileName, bool notPlayerFile)
@@ -411,8 +411,8 @@ uint32_t CStreaming__AddImageToList_Hook(const char* fileName, bool notPlayerFil
 
         if (!IsFileExistsInModuleDir(aImgPath))
         {
-            MessageBoxA(NULL, "'CoopAndreas\\script.img' is not found, try to reinstall the mod",
-                "CoopAndreas Fatal Error", MB_ICONERROR);
+            MessageBoxA(NULL, "'AndreasWorlds\\script.img' is not found, try to reinstall the mod",
+                "AndreasWorlds Fatal Error", MB_ICONERROR);
             exit(0);
         }
     }
@@ -429,7 +429,7 @@ void PatchSCM()
 
     if (!IsFileExistsInModuleDir(aScriptPath))
     {
-        MessageBoxA(NULL, "'CoopAndreas\\main.scm' is not found, try to reinstall the mod", "CoopAndreas Fatal Error",
+        MessageBoxA(NULL, "'AndreasWorlds\\main.scm' is not found, try to reinstall the mod", "AndreasWorlds Fatal Error",
             MB_ICONERROR);
         exit(0);
     }

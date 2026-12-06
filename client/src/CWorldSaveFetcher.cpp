@@ -87,7 +87,7 @@ void CWorldSaveFetcher::SendRequest(ENetPeer* pPeer)
     }
 
     WorldSaveRequestPacket request{};
-    request.version = semver_parse(COOPANDREAS_VERSION, nullptr);
+    request.version = semver_parse(ANDREASWORLDS_VERSION, nullptr);
     SendSystemPacket(pPeer, request);
 }
 
@@ -200,7 +200,7 @@ DWORD WINAPI CWorldSaveFetcher::Run(LPVOID)
     }
 
     const int channels = static_cast<int>(ePacketChannel::COUNT);
-    const uint32_t version = semver_parse(COOPANDREAS_VERSION, nullptr);
+    const uint32_t version = semver_parse(ANDREASWORLDS_VERSION, nullptr);
     ENetHost* pHost = enet_host_create(nullptr, 1, channels, 0, 0);
     ENetPeer* pPeer = nullptr;
     if (pHost != nullptr)

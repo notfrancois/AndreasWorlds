@@ -115,7 +115,7 @@ export function mockBackend(): Backend {
     settings = { ...settings, nickname: "", servers: [], selectedServer: null };
     game.exe = "missing";
     game.modInstalled = false;
-    game.missingFiles = ["gta_sa.exe", "CoopAndreasSA.dll", "eax.dll"];
+    game.missingFiles = ["gta_sa.exe", "AndreasWorlds.dll", "eax.dll"];
   }
 
   return {

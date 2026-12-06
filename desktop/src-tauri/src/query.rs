@@ -230,7 +230,7 @@ fn exchange(target: SocketAddrV4) -> Result<(u32, QueryInfo), String> {
 }
 
 fn describe(ping: u32, info: QueryInfo) -> ServerStatus {
-    let own = pack_version(env!("COOPANDREAS_VERSION"));
+    let own = pack_version(env!("ANDREASWORLDS_VERSION"));
     ServerStatus::Online(OnlineStatus {
         online: true,
         ping,

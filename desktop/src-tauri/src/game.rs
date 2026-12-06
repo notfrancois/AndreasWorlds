@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 pub const GAME_EXE: &str = "gta_sa.exe";
 const STEAM_EXE: &str = "gta-sa.exe";
 const US_10_SIZE: u64 = 14_383_616;
-const MOD_FILES: [&str; 3] = ["CoopAndreasSA.dll", "eax.dll", "eax_orig.dll"];
+const MOD_FILES: [&str; 3] = ["AndreasWorlds.dll", "eax.dll", "eax_orig.dll"];
 
 #[derive(Debug, Clone, Copy, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]

@@ -35,26 +35,26 @@ jobs:
       - name: scripts/ci.ps1 full
         shell: powershell
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/ci.ps1 full
-      - name: Stage the CoopAndreas bundle
+      - name: Stage the AndreasWorlds bundle
         if: success()
         shell: powershell
         run: |
           $ErrorActionPreference = "Stop"
           $out = "build/windows/x86/release"
-          $dist = "dist/CoopAndreas"
-          New-Item -ItemType Directory -Force "$dist/server", "$dist/game/CoopAndreas" | Out-Null
+          $dist = "dist/AndreasWorlds"
+          New-Item -ItemType Directory -Force "$dist/server", "$dist/game/AndreasWorlds" | Out-Null
           Copy-Item "$out/server.exe" "$dist/server/"
-          Copy-Item "$out/CoopAndreasSA.dll" "$dist/game/"
+          Copy-Item "$out/AndreasWorlds.dll" "$dist/game/"
           Copy-Item "$out/proxy.dll" "$dist/game/eax.dll"
-          Copy-Item "scm/main.scm", "scm/script.img" "$dist/game/CoopAndreas/"
-          Copy-Item "desktop/src-tauri/target/release/CoopAndreasLauncher.exe" "$dist/"
+          Copy-Item "scm/main.scm", "scm/script.img" "$dist/game/AndreasWorlds/"
+          Copy-Item "desktop/src-tauri/target/release/AndreasWorldsLauncher.exe" "$dist/"
           Get-ChildItem -Recurse -File $dist | ForEach-Object { "{0,10} {1}" -f $_.Length, $_.FullName.Substring((Resolve-Path $dist).Path.Length + 1) }
-      - name: Upload CoopAndreas
+      - name: Upload AndreasWorlds
         if: success()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: CoopAndreas
-          path: dist/CoopAndreas
+          name: AndreasWorlds
+          path: dist/AndreasWorlds
           if-no-files-found: error
           retention-days: 14
 
@@ -68,7 +68,7 @@ jobs:
         run: docker build --file docker/server.Dockerfile --target test .
       - name: Server image
         shell: pwsh
-        run: docker build --file docker/server.Dockerfile --tag coopandreas-server .
+        run: docker build --file docker/server.Dockerfile --tag andreasworlds-server .
       - name: Server answers the status query
         shell: pwsh
         run: |
@@ -77,7 +77,7 @@ jobs:
           chmod 777 $data.FullName
           $config = "port = 6767", "maxplayers = 8", "world = ci", "world_backups = 2", "world_autosave = 1", "password = ci-only-pass"
           Set-Content -Path (Join-Path $data.FullName "server-config.ini") -Value $config
-          docker run --detach --name coop --publish 6767:6767/udp --volume "$($data.FullName):/data" coopandreas-server | Out-Null
+          docker run --detach --name coop --publish 6767:6767/udp --volume "$($data.FullName):/data" andreasworlds-server | Out-Null
           try {
               $udp = New-Object System.Net.Sockets.UdpClient
               $udp.Client.ReceiveTimeout = 1000

@@ -12,25 +12,25 @@
 #pragma comment(linker, "/export:EAXDirectSoundCreate8=eax_orig.EAXDirectSoundCreate8,@6")
 #pragma comment(linker, "/export:GetCurrentVersion=eax_orig.GetCurrentVersion,@7")
 
-bool NeedToInjectCoopAndreas()
+bool NeedToInjectAndreasWorlds()
 {
     LPTSTR cmd = GetCommandLine();
     return strstr(cmd, "--coop") != nullptr;
 }
 
-HMODULE hCoopAndreas = NULL;
+HMODULE hAndreasWorlds = NULL;
 
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
     switch (ul_reason_for_call)
     {
         case DLL_PROCESS_ATTACH:
-            if (!NeedToInjectCoopAndreas())
+            if (!NeedToInjectAndreasWorlds())
             {
                 break;
             }
-            hCoopAndreas = LoadLibrary("CoopAndreasSA.dll");
-            if (!hCoopAndreas)
+            hAndreasWorlds = LoadLibrary("AndreasWorlds.dll");
+            if (!hAndreasWorlds)
             {
                 DWORD dwError = GetLastError();
                 char msg[512];
@@ -38,7 +38,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
                 {
                     case ERROR_MOD_NOT_FOUND:
                         sprintf(msg,
-                            "Failed to load CoopAndreasSA.dll.\n\n"
+                            "Failed to load AndreasWorlds.dll.\n\n"
                             "GetLastError() == %u\n\n"
                             "Some of the dependencies are missing.\n\n"
                             "Installing DirectX End-User Runtimes (June 2010) may fix this error.\n"
@@ -47,27 +47,27 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
                         break;
                     default:
                         sprintf(msg,
-                            "Failed to load CoopAndreasSA.dll.\n\n"
-                            "To uninstall CoopAndreas properly:\n"
+                            "Failed to load AndreasWorlds.dll.\n\n"
+                            "To uninstall AndreasWorlds properly:\n"
                             "1. Delete 'eax.dll'.\n"
                             "2. Rename 'eax_orig.dll' back to 'eax.dll'.\n\n"
-                            "To play CoopAndreas again:\n"
+                            "To play AndreasWorlds again:\n"
                             "Reinstall the mod.\n\nGetLastError() == %u",
                             dwError);
                         break;
                 }
 
-                MessageBox(0, msg, "CoopAndreas Loader", MB_OK | MB_ICONERROR);
+                MessageBox(0, msg, "AndreasWorlds Loader", MB_OK | MB_ICONERROR);
             }
             break;
         case DLL_PROCESS_DETACH:
-            if (!NeedToInjectCoopAndreas())
+            if (!NeedToInjectAndreasWorlds())
             {
                 break;
             }
-            if (hCoopAndreas)
+            if (hAndreasWorlds)
             {
-                FreeLibrary(hCoopAndreas);
+                FreeLibrary(hAndreasWorlds);
             }
             break;
     }

@@ -3,7 +3,8 @@
   import { shortPath } from "../format";
   import Icon from "./Icon.svelte";
 
-  const REPO_URL = "https://github.com/notfrancois/CoopAndreas";
+  const REPO_URL = "https://github.com/notfrancois/AndreasWorlds";
+  const UPSTREAM_URL = "https://github.com/Tornamic/CoopAndreas";
 
   let checking = $state(false);
 
@@ -44,7 +45,7 @@
         <span class="num gothic">1</span>
         <div>
           <h3>Game folder</h3>
-          <p>Your GTA San Andreas 1.0 US install with CoopAndreas copied into it.</p>
+          <p>Your GTA San Andreas 1.0 US install with AndreasWorlds copied into it.</p>
         </div>
       </div>
       <div class="path cond" title={launcher.game?.dir}>
@@ -58,8 +59,8 @@
         <li class:ok={launcher.game?.modInstalled}>
           <span class="dot" class:good={launcher.game?.modInstalled} class:bad={!launcher.game?.modInstalled}></span>
           {launcher.game?.modInstalled
-            ? "CoopAndreas files installed"
-            : `Missing: ${launcher.game?.missingFiles.join(", ") || "CoopAndreas files"}`}
+            ? "AndreasWorlds files installed"
+            : `Missing: ${launcher.game?.missingFiles.join(", ") || "AndreasWorlds files"}`}
         </li>
         <li class:ok={launcher.art.length > 0}>
           <span class="dot" class:good={launcher.art.length > 0}></span>
@@ -110,10 +111,15 @@
   </div>
 
   <footer>
-    <span class="cond">CoopAndreas {launcher.info.version}</span>
-    <button class="link" onclick={() => launcher.open(REPO_URL)}>
-      Source <Icon name="external" size={13} />
-    </button>
+    <span class="cond">AndreasWorlds {launcher.info.version}</span>
+    <span class="links">
+      <button class="link" onclick={() => launcher.open(UPSTREAM_URL)}>
+        Based on CoopAndreas <Icon name="external" size={13} />
+      </button>
+      <button class="link" onclick={() => launcher.open(REPO_URL)}>
+        Source <Icon name="external" size={13} />
+      </button>
+    </span>
   </footer>
 </aside>
 
@@ -320,5 +326,10 @@
     padding: 12px 24px;
     border-top: 2px solid var(--ink);
     font-size: 13px;
+  }
+
+  .links {
+    display: flex;
+    gap: 18px;
   }
 </style>

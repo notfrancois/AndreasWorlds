@@ -44,5 +44,5 @@ export async function createBackend(): Promise<Backend> {
     const { mockBackend } = await import("./mock");
     return mockBackend();
   }
-  throw new Error("CoopAndreas Launcher must run inside its desktop shell.");
+  throw new Error("AndreasWorlds Launcher must run inside its desktop shell.");
 }

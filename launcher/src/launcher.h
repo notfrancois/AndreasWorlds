@@ -72,7 +72,7 @@ public:
                                       "If this keeps happening, ask for help in our Discord server!";
                     break;
             }
-            MessageBox(NULL, outErrorMessage.c_str(), "CoopAndreas Launcher Error", MB_ICONERROR | MB_OK);
+            MessageBox(NULL, outErrorMessage.c_str(), "AndreasWorlds Launcher Error", MB_ICONERROR | MB_OK);
         }
     }
 };

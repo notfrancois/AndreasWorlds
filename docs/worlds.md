@@ -64,7 +64,7 @@ worlds/
    game then stays paused on a black screen, with no script running, until
    the server has sent the other players and decided who hosts. Scripts
    that check `Coop.IsHost()` once at start, like the intro, need that.
-3. Coop saves live in `Documents\GTA San Andreas User Files\CoopAndreas\`,
+3. Coop saves live in `Documents\GTA San Andreas User Files\AndreasWorlds\`,
    so single-player saves are never touched. Slot 8 there holds the last
    downloaded world. If that path is too long for the game, world download
    and autosave are refused instead of falling back to the regular folder.

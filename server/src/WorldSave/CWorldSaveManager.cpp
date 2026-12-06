@@ -74,7 +74,7 @@ void CWorldSaveManager::HandleDownloadRequest(ENetPeer* pPeer, const WorldSaveRe
 
     WorldSaveInfoPacket info = BuildInfo();
     info.status = WorldSaveStatusForDownload(info.status, CNetworkPlayerManager::GetHost() != nullptr);
-    if (request.version != semver_parse(COOPANDREAS_VERSION, nullptr))
+    if (request.version != semver_parse(ANDREASWORLDS_VERSION, nullptr))
     {
         info = WorldSaveInfoPacket{};
         info.status = eWorldSaveStatus::VERSION_MISMATCH;

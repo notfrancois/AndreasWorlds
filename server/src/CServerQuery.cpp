@@ -39,7 +39,7 @@ bool CServerQuery::TakeReplyToken(uint32_t source)
 ServerQueryInfo CServerQuery::BuildInfo()
 {
     ServerQueryInfo info{};
-    info.version = semver_parse(COOPANDREAS_VERSION, nullptr);
+    info.version = semver_parse(ANDREASWORLDS_VERSION, nullptr);
     info.players = static_cast<uint8_t>(CNetworkPlayerManager::m_pPlayers.size());
     info.maxPlayers = static_cast<uint8_t>(Config::MAX_SERVER_PLAYERS);
     info.password = GetJoinGuard().IsRequired();

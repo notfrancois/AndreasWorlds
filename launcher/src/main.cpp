@@ -19,10 +19,10 @@ INT_PTR CALLBACK DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lPara
         case WM_INITDIALOG:
         {
             SetDlgItemText(hDlg, ID_LABELSERIALTUTORIAL,
-                "IMPORTANT: You are playing the alpha/beta version\r\n"
-                "of CoopAndreas, this version needs a beta test serial key."
+                "IMPORTANT: AndreasWorlds runs on the CoopAndreas alpha/beta\r\n"
+                "by Tornamic, which needs a beta test serial key."
                 "\r\nDon't worry, the mod as well as the serial key are completely free.\r\n"
-                "Go to our Discord server, and type in the command below into any"
+                "Go to the CoopAndreas Discord, type the command below into any "
                 "channel. Note: serial keys are unique for everyone.");
 
             HINSTANCE hInstance = GetModuleHandle(NULL);
@@ -104,8 +104,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE, LPSTR, int)
     {
         wchar_t buffer[128 + MAX_PATH];
         wsprintfW(buffer,
-            L"Could not find %s.\n\nCoopAndreas Launcher won't run.\n\nReinstall the mod to play CoopAndreas.", path);
-        MessageBoxW(NULL, buffer, L"CoopAndreas Launcher Error", MB_ICONERROR | MB_OK);
+            L"Could not find %s.\n\nAndreasWorlds Launcher won't run.\n\nReinstall the mod to play AndreasWorlds.", path);
+        MessageBoxW(NULL, buffer, L"AndreasWorlds Launcher Error", MB_ICONERROR | MB_OK);
         return 1;
     }
 

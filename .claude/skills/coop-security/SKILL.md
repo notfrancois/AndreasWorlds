@@ -1,7 +1,7 @@
 ---
 name: coop-security
 description: >-
-  Threat surface of the CoopAndreas server and client protocol, and the loop to
+  Threat surface of the AndreasWorlds server and client protocol, and the loop to
   lock a finding with a test. Invoke when a change touches packets, handlers,
   world storage or anything a remote peer can reach.
 ---

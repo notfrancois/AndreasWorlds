@@ -1,12 +1,12 @@
 [package]
-name = "coopandreas-launcher"
+name = "andreasworlds-launcher"
 version = "0.3.0"
 edition = "2021"
 rust-version = "1.82"
 publish = false
 
 [[bin]]
-name = "CoopAndreasLauncher"
+name = "AndreasWorldsLauncher"
 path = "src/main.rs"
 
 [build-dependencies]

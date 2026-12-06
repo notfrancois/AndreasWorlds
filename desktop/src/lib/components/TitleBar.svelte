@@ -5,7 +5,7 @@
 
 <header class="titlebar" data-tauri-drag-region>
   <div class="brand" data-tauri-drag-region>
-    <span class="word gothic" data-tauri-drag-region>CoopAndreas</span>
+    <span class="word gothic" data-tauri-drag-region>AndreasWorlds</span>
     {#if launcher.info.version}
       <span class="version cond" data-tauri-drag-region>v{launcher.info.version}</span>
     {/if}

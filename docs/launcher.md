@@ -1,6 +1,6 @@
 # Launcher
 
-`desktop/` is the CoopAndreas launcher: the window players open first. It
+`desktop/` is the AndreasWorlds launcher: the window players open first. It
 lists their servers with live status, checks the game install, then starts
 San Andreas already pointed at the chosen world. It asks for no beta key:
 neither the launcher nor the client has a key check.
@@ -13,15 +13,15 @@ launcher shows the loading screens of your own game.
 ## Getting the files
 
 Every run of the Quality workflow on GitHub (Actions, a green run, then
-Artifacts) uploads a `CoopAndreas` bundle, kept for 14 days:
+Artifacts) uploads an `AndreasWorlds` bundle, kept for 14 days:
 
 ```
-CoopAndreasLauncher.exe
+AndreasWorldsLauncher.exe
 server/server.exe
-game/CoopAndreasSA.dll
+game/AndreasWorlds.dll
 game/eax.dll
-game/CoopAndreas/main.scm
-game/CoopAndreas/script.img
+game/AndreasWorlds/main.scm
+game/AndreasWorlds/script.img
 ```
 
 - **Server**: put `server/server.exe` in any folder and run it. The first
@@ -37,7 +37,7 @@ game/CoopAndreas/script.img
 ## For players
 
 1. Install the game files as above.
-2. Run `CoopAndreasLauncher.exe` from anywhere. It finds the game through the
+2. Run `AndreasWorldsLauncher.exe` from anywhere. It finds the game through the
    folder it runs from, the Rockstar registry keys or the usual install
    paths. You can also pick the folder in Settings.
 3. Add your crew's server (`host:port`, port 6767 if left out), pick a
@@ -57,7 +57,7 @@ the fades for integrated graphics.
 
 `/skin <id>` in the chat picks the ped other players see you as: `0` is CJ,
 any other id must be a ped listed in `data\peds.ide` (7 to 288, with gaps).
-You keep seeing CJ yourself. The choice is saved in `coopandreas.ini`, can
+You keep seeing CJ yourself. The choice is saved in `andreasworlds.ini`, can
 only change between missions, and reaches the others at most once a second.
 
 ## Artwork and colors
@@ -78,7 +78,7 @@ Type is Pirata One for headings and Barlow and Barlow Condensed for the
 rest, all under the SIL Open Font License. Pricedown is not used: its
 license does not allow embedding it in software.
 
-Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`.
+Settings live in `%APPDATA%\dev.notfrancois.andreasworlds\launcher.json`.
 
 ![First run](images/launcher-welcome.png)
 
@@ -89,7 +89,7 @@ Settings live in `%APPDATA%\dev.notfrancois.coopandreas\launcher.json`.
 | Check | Where |
 |---|---|
 | `gta_sa.exe` is 14,383,616 bytes (1.0 US). Another size warns but still launches; the Steam `gta-sa.exe` blocks | `desktop/src-tauri/src/game.rs` |
-| `CoopAndreasSA.dll`, `eax.dll` and `eax_orig.dll` are present | same |
+| `AndreasWorlds.dll`, `eax.dll` and `eax_orig.dll` are present | same |
 | Nickname uses letters, digits, `_`, `[`, `]` (up to 24) | `settings.rs` |
 | Server runs the same version. A server that does not answer the query only warns, since the game can still join it | `query.rs`, `docs/server-query.md` |
 

@@ -12,7 +12,7 @@
 
 static constexpr uintptr_t kDefaultPcSaveFileNameAddress = 0xC16F18;
 static constexpr size_t kLoadFileNameCapacity = 104;
-static constexpr char kCoopFolder[] = "CoopAndreas";
+static constexpr char kCoopFolder[] = "AndreasWorlds";
 static constexpr char kSavePrefix[] = "GTASAsf";
 static constexpr char kScreenLoadFirstSave = 13;
 static bool s_bUsingCoopFolder = false;

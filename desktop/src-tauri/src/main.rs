@@ -42,7 +42,7 @@ struct AppInfo {
 #[tauri::command]
 fn app_info() -> AppInfo {
     AppInfo {
-        version: env!("COOPANDREAS_VERSION"),
+        version: env!("ANDREASWORLDS_VERSION"),
     }
 }
 
@@ -156,5 +156,5 @@ fn main() {
             quit
         ])
         .run(tauri::generate_context!())
-        .expect("CoopAndreas Launcher failed to start");
+        .expect("AndreasWorlds Launcher failed to start");
 }

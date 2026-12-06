@@ -6,7 +6,7 @@
     {
       done: launcher.gameReady,
       title: "Find your game",
-      text: "GTA San Andreas 1.0 US with CoopAndreas in its folder.",
+      text: "GTA San Andreas 1.0 US with AndreasWorlds in its folder.",
       action: () => (launcher.settingsOpen = true),
       cta: "Game folder",
     },

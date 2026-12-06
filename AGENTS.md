@@ -1,9 +1,12 @@
-# CoopAndreas (notfrancois fork)
+# AndreasWorlds
 
 Story-mode co-op for GTA San Andreas 1.0 US: a client DLL injected into the
 game, an ENet server, a launcher, a proxy loader and adapted mission scripts.
-This fork adds persistent worlds: the server owns the save, every player loads
-it on join, and the host's saves go back to the server.
+AndreasWorlds is a fork of CoopAndreas by Tornamic that adds persistent
+worlds: the server owns the save, every player loads it on join, and the
+host's saves go back to the server. Product names say AndreasWorlds; the
+CoopAndreas name stays only where it credits upstream (README, NOTICE,
+copyright lines, the launcher footer, the server banner).
 
 ## How work happens here
 

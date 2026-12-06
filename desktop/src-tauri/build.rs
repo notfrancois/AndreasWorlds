@@ -7,9 +7,9 @@ fn main() {
     let header = fs::read_to_string(CONFIG_HEADER).expect("shared/config.h must be readable");
     let version = header
         .lines()
-        .find_map(|line| line.trim().strip_prefix("#define COOPANDREAS_VERSION "))
+        .find_map(|line| line.trim().strip_prefix("#define ANDREASWORLDS_VERSION "))
         .map(|value| value.trim().trim_matches('"').to_string())
-        .expect("shared/config.h must define COOPANDREAS_VERSION");
-    println!("cargo:rustc-env=COOPANDREAS_VERSION={version}");
+        .expect("shared/config.h must define ANDREASWORLDS_VERSION");
+    println!("cargo:rustc-env=ANDREASWORLDS_VERSION={version}");
     tauri_build::build();
 }

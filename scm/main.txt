@@ -1,5 +1,5 @@
 DEFINE OBJECTS 389
-DEFINE OBJECT SANNY BUILDER 3.6.2     
+DEFINE OBJECT SANNY BUILDER 3.6.2
 DEFINE OBJECT INFO                     // Object number -1
 DEFINE OBJECT KEYCARD                  // Object number -2
 DEFINE OBJECT AD_FLATDOOR              // Object number -3
@@ -610,7 +610,7 @@ DEFINE UNKNOWN_EMPTY_SEGMENT 0
 
 DEFINE UNKNOWN_THREADS_MEMORY 574
 
-{$USE CoopAndreas}
+{$USE AndreasWorlds}
 {$USE debug}
 
 var

@@ -41,10 +41,10 @@ END
 
 IDD_DIALOG1 DIALOGEX 0, 0, 233, 137
 STYLE DS_SETFONT | DS_MODALFRAME | DS_FIXEDSYS | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
-CAPTION "CoopAndreas Launcher"
+CAPTION "AndreasWorlds Launcher"
 FONT 8, "MS Shell Dlg", 400, 0, 0x1
 BEGIN
-    PUSHBUTTON      "Launch CoopAndreas",ID_BTNLAUNCH,7,92,219,38
+    PUSHBUTTON      "Launch AndreasWorlds",ID_BTNLAUNCH,7,92,219,38
     LTEXT           "set manually from src/main.cpp",ID_LABELSERIALTUTORIAL,7,28,219,44
     EDITTEXT        ID_TEXTSERIALPC,7,76,88,14,ES_AUTOHSCROLL | WS_DISABLED
     PUSHBUTTON      "Copy",ID_BTNCOPYSERIAL,96,76,78,14
@@ -106,13 +106,13 @@ BEGIN
     BEGIN
         BLOCK "040004b0"
         BEGIN
-            VALUE "CompanyName", "Tornamic"
+            VALUE "CompanyName", "AndreasWorlds contributors"
             VALUE "FileDescription", "Cooperative Multiplayer for GTA:SA"
             VALUE "FileVersion", "0.3.0-alpha"
-            VALUE "InternalName", "CoopAndreas"
-            VALUE "LegalCopyright", "Tornamic (C) 2026"
-            VALUE "OriginalFilename", "LaunchCoopAndreas.exe"
-            VALUE "ProductName", "CoopAndreas"
+            VALUE "InternalName", "AndreasWorlds"
+            VALUE "LegalCopyright", "(C) 2026 AndreasWorlds contributors, based on CoopAndreas (C) 2024-2026 Tornamic"
+            VALUE "OriginalFilename", "LaunchAndreasWorlds.exe"
+            VALUE "ProductName", "AndreasWorlds"
             VALUE "ProductVersion", "0.3.0-alpha"
         END
     END

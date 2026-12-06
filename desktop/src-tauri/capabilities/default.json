@@ -10,7 +10,11 @@
     "dialog:allow-open",
     {
       "identifier": "opener:allow-open-url",
-      "allow": [{ "url": "https://discord.gg/*" }, { "url": "https://github.com/notfrancois/*" }]
+      "allow": [
+        { "url": "https://discord.gg/*" },
+        { "url": "https://github.com/notfrancois/*" },
+        { "url": "https://github.com/Tornamic/CoopAndreas" }
+      ]
     }
   ]
 }

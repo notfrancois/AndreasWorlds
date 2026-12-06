@@ -1,4 +1,4 @@
-# CoopAndreas (notfrancois fork)
+# AndreasWorlds
 
 Read @AGENTS.md first. Hard rules:
 
@@ -13,6 +13,6 @@ Read @AGENTS.md first. Hard rules:
 - Windows first: scripts are Windows PowerShell 5.1 (`powershell.exe`), no
   bash-only tooling in the workflow.
 - Game addresses come from plugin-sdk or gta-reversed and are cited in the PR.
-- Pull requests target `notfrancois/CoopAndreas`, never Tornamic.
+- Pull requests target `notfrancois/AndreasWorlds`, never Tornamic.
 - `scripts/ci.ps1` green before declaring anything done; a skipped build is
   named, with the Quality workflow run that covers it.

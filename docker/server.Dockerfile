@@ -31,9 +31,9 @@ RUN g++ $TESTFLAGS tests/wire_tests.cpp -o /out/wire_tests \
 
 FROM debian:trixie-slim
 
-COPY --from=build /out/server /opt/coopandreas/server
-ENV COOPANDREAS_DATA=/data
+COPY --from=build /out/server /opt/andreasworlds/server
+ENV ANDREASWORLDS_DATA=/data
 WORKDIR /data
 USER 1000:1000
 EXPOSE 6767/udp
-ENTRYPOINT ["/opt/coopandreas/server"]
+ENTRYPOINT ["/opt/andreasworlds/server"]
