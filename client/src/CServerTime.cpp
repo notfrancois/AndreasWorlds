@@ -7,19 +7,26 @@ server_time_t g_serverTime = 0;
 uint32_t CServerTime::m_requestTick = 0;
 uint32_t CServerTime::m_lastUpdated = 0;
 int32_t CServerTime::m_serverTimeOffset = 0;
+bool CServerTime::m_bPreciseOffset = false;
 
 void CServerTime::Process()
 {
     RecalculateServerTime();
+}
 
-    if (CNetwork::m_bAuthenticated)
+void CServerTime::ProcessRequest()
+{
+    if (!CNetwork::m_bAuthenticated)
     {
-        uint32_t clientTick = GetTickCount();
-        if (clientTick - m_lastUpdated > REQUEST_FREQUENCY)
-        {
-            SendRequest();
-            m_lastUpdated = clientTick;
-        }
+        return;
+    }
+
+    uint32_t clientTick = GetTickCount();
+    bool waiting = m_requestTick != 0 && clientTick - m_requestTick < REQUEST_TIMEOUT;
+    if (!waiting && clientTick - m_lastUpdated > REQUEST_FREQUENCY)
+    {
+        SendRequest();
+        m_lastUpdated = clientTick;
     }
 }
 
@@ -30,11 +37,12 @@ void CServerTime::RecalculateServerTime()
     CWeatherSync::ServerTimeRecalculated(g_serverTime);
 }
 
-void CServerTime::RecalculateOffset(int32_t newOffset)
+void CServerTime::RecalculateOffset(int32_t newOffset, bool precise)
 {
-    if (m_serverTimeOffset == 0)
+    if (!m_bPreciseOffset)
     {
         m_serverTimeOffset = newOffset;
+        m_bPreciseOffset = precise;
         return;
     }
 
@@ -60,16 +68,18 @@ PACKET_HANDLER(ePacketType::SERVER_TIME_REQUEST, Packets::System::ServerTimeRequ
 
     uint32_t clientTick = GetTickCount();
     uint32_t rtt = clientTick - CServerTime::m_requestTick;
+    CServerTime::m_requestTick = 0;
+
+    bool precise = rtt <= CServerTime::MAX_PRECISE_RTT;
+    if (!precise && CServerTime::m_bPreciseOffset)
+    {
+        return;
+    }
 
     uint32_t serverTime = pServerTimeRequest->serverTimeRespond + rtt / 2;
 
     int32_t newOffset = static_cast<int32_t>(static_cast<int64_t>(serverTime) - static_cast<int64_t>(clientTick));
 
-    CServerTime::RecalculateOffset(newOffset);
+    CServerTime::RecalculateOffset(newOffset, precise);
     CServerTime::RecalculateServerTime();
-
-    // logger::info("tick %u, rtt %u, serverTime(r) %u, newOffset %d, offset %d, serverTime %d", clientTick, rtt,
-    //     serverTime, newOffset, CServerTime::m_serverTimeOffset, g_serverTime);
-
-    CServerTime::m_requestTick = 0;
 }

@@ -48,10 +48,6 @@ class CoopAndreas
 public:
     CoopAndreas()
     {
-        Events::shutdownRwEvent += []
-			{
-				
-			};
         Events::gameProcessEvent.before += []
         {
             if (CNetwork::m_bConnected)
@@ -60,6 +56,7 @@ public:
 
                 CServerTime::Process();
                 CNetwork::ProcessReceive();
+                CServerTime::ProcessRequest();
                 GetPacketBuffer().Process();
 
                 uint32_t currentTime = GetTickCount();
